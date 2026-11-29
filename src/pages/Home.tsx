@@ -3,12 +3,10 @@ import { Link } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { InviteThumb } from "../components/InviteThumb"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
-import { readLast } from "../lib/storage"
 import { useLanguage } from "../lib/language"
 
 export function Home() {
   const { isEnglish } = useLanguage()
-  const last = readLast()
   const heroDraft = { ...draftFor(getTemplate("magnolia-ivory")!), groom: "محمد", bride: "سلمى", venue: "قصر رويال ماكسيم", date: "2026-12-17" }
 
   useEffect(() => {
