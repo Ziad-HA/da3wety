@@ -3645,146 +3645,7 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 }
 
 
-/* ===== Lavender Floral Card (الظرف العنابي المخملي - كارت الورد البنفسجي) ===== */
-.lavender-card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 726 / 1024;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.lavender-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.lavender-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.lavender-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: #3b2f3d;
-  font-family: var(--invite-font-ar, "Cairo", sans-serif);
-  pointer-events: auto;
-  user-select: text;
-}
-
-.lavender-header {
-  position: absolute;
-  top: 27.5%;
-  left: 14%;
-  right: 14%;
-  font-size: clamp(0.6rem, 2.3vw, 0.9rem);
-  font-weight: 600;
-  line-height: 1.45;
-  color: #4b3d4f;
-  white-space: pre-line;
-}
-
-.lavender-names-row {
-  position: absolute;
-  top: 35.6%;
-  left: 17%;
-  right: 17%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--invite-font-ar, "Aref Ruqaa"), "Amiri", serif;
-  font-size: clamp(1.15rem, 4.4vw, 1.85rem);
-  font-weight: 700;
-  color: #2b1f2e;
-}
-
-.lavender-name {
-  flex: 1;
-  text-align: center;
-}
-
-.lavender-amp-space {
-  width: clamp(24px, 7vw, 44px);
-  flex-shrink: 0;
-}
-
-.lavender-date-row {
-  position: absolute;
-  top: 59.1%;
-  left: 19%;
-  right: 19%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: clamp(0.65rem, 2.2vw, 0.88rem);
-  font-weight: 700;
-  color: #403244;
-}
-
-.lavender-date-col {
-  flex: 1;
-  text-align: center;
-}
-
-.lavender-venue-box {
-  position: absolute;
-  top: 72.2%;
-  left: 15%;
-  right: 15%;
-  font-size: clamp(0.65rem, 2.2vw, 0.85rem);
-  font-weight: 600;
-  color: #4e3f52;
-  line-height: 1.35;
-}
-
-.lavender-footer {
-  position: absolute;
-  top: 80.2%;
-  left: 18%;
-  right: 18%;
-  font-size: clamp(0.68rem, 2.4vw, 0.92rem);
-  font-weight: 600;
-  color: #453648;
-}
-
-
 /* Lavender invitation: full-height artwork, clearer typography and soft edges */
-.lavender-card {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 726 / 1024;
-  border-radius: 0;
-  overflow: hidden;
-  background: #fff;
-}
-.lavender-wrapper {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 726 / 1024;
-  overflow: hidden;
-}
-.lavender-bg { object-fit: contain; }
-.lavender-header { font-size: clamp(0.88rem, 3.1vw, 1.2rem); line-height: 1.55; }
-.lavender-names-row { font-size: clamp(1.55rem, 5.8vw, 2.45rem); line-height: 1.25; }
-.lavender-date-row { font-size: clamp(0.82rem, 3vw, 1.12rem); }
-.lavender-venue-box { font-size: clamp(0.86rem, 3vw, 1.12rem); line-height: 1.5; }
-.lavender-footer { font-size: clamp(0.9rem, 3.1vw, 1.18rem); line-height: 1.5; }
-.lavender-hosts, .lavender-name, .lavender-date-val, .lavender-time-val,
-.lavender-venue, .lavender-address, .lavender-msg {
-  text-shadow: 0 0.5px 0 rgba(255,255,255,.35);
-}
 .vaux-lavender-hero {
   height: auto;
   aspect-ratio: 726 / 1024;
@@ -3792,7 +3653,6 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
   border-radius: 22px;
   box-shadow: 0 18px 48px rgba(50, 35, 20, .13);
 }
-.vaux-lavender-hero > .lavender-card { width: 100%; height: auto; aspect-ratio: 726 / 1024; }
 .vaux-site .vaux-sec { padding-block: clamp(2.4rem, 8vw, 3.4rem); }
 .vaux-site .vaux-location-card { border-radius: 22px; }
 
@@ -3810,10 +3670,6 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 .real-env-card-slot.card-raised { transform: translate(-50%, -92%) scale(1.04); }
 .real-env-card-inner { width: 100%; height: 100%; border-radius: 7px; overflow: hidden; }
 @media (max-width: 480px) {
-  .lavender-header { font-size: clamp(0.78rem, 3.4vw, 1rem); }
-  .lavender-names-row { font-size: clamp(1.4rem, 6vw, 2rem); }
-  .lavender-date-row, .lavender-venue-box { font-size: clamp(0.75rem, 3.1vw, 0.95rem); }
-  .lavender-footer { font-size: clamp(0.8rem, 3.2vw, 1rem); }
   .vaux-lavender-hero { border-radius: 16px; }
 }
 
@@ -4115,23 +3971,6 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
   width: min(100%, 920px);
   margin-inline: auto;
 }
-.lavender-names-row {
-  font-size: clamp(1.55rem, 5.4vw, 2.35rem);
-}
-.lavender-parents-row {
-  position: absolute;
-  top: 44.5%;
-  left: 12%;
-  right: 12%;
-  display: grid;
-  gap: .35rem;
-  color: #403244;
-  font-size: clamp(.72rem, 2.5vw, 1rem);
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-}
-.lavender-parents-row p { margin: 0; }
 .royal-blue-opening .real-env-card-slot {
   inset: 3% 4% 3% 4%;
 }
@@ -4141,8 +3980,6 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 @media (max-width: 640px) {
   .royal-invite { max-width: 100%; }
   .royal-invite-card { width: 100%; }
-  .lavender-names-row { font-size: clamp(1.35rem, 5.8vw, 1.8rem); }
-  .lavender-parents-row { font-size: clamp(.62rem, 2.7vw, .8rem); }
 }
 
 
@@ -4233,53 +4070,11 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 
 
 /* Royal-blue parents sit inside the invitation artwork, directly above its date. */
-.lavender-parents-inline {
-  position: absolute;
-  top: 40.5%;
-  left: 12%;
-  right: 12%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem;
-  color: #403244;
-  text-align: center;
-  line-height: 1.35;
-}
-.lavender-parent-inline {
-  display: grid;
-  flex: 1 1 0;
-  min-width: 0;
-  justify-items: center;
-  gap: .08rem;
-}
-.lavender-parent-inline span {
-  color: #5e7894;
-  font-size: clamp(.52rem, 1.8vw, .76rem);
-  font-weight: 700;
-}
-.lavender-parent-inline strong {
-  color: #173b60;
-  font-family: var(--invite-font-ar, "Amiri"), serif;
-  font-size: clamp(.82rem, 2.8vw, 1.12rem);
-  font-weight: 800;
-}
-.lavender-parents-inline-heart {
-  flex: 0 0 auto;
-  color: #7899bb;
-  font-size: clamp(.9rem, 2.7vw, 1.2rem);
-}
-@media (max-width: 480px) {
-  .lavender-parents-inline { top: 41.5%; left: 10%; right: 10%; gap: .2rem; }
-  .lavender-parent-inline span { font-size: clamp(.48rem, 2.1vw, .66rem); }
-  .lavender-parent-inline strong { font-size: clamp(.72rem, 3vw, .95rem); }
-}
 
 
 /* Match the shared floral parent ornament to each envelope's color identity. */
 .invite-additions-estate img,
 .invite-additions-emerald-fern img { filter: hue-rotate(75deg) saturate(.82) drop-shadow(0 3px 7px rgba(25,70,45,.12)); }
-.invite-additions-burgundy-velvet img { filter: hue-rotate(285deg) saturate(.78) drop-shadow(0 3px 7px rgba(70,20,40,.12)); }
 .invite-additions-magnolia-ivory img { filter: grayscale(.55) sepia(.18) saturate(.7) drop-shadow(0 3px 7px rgba(100,80,50,.10)); }
 .invite-additions-chateau img { filter: hue-rotate(80deg) saturate(.72) drop-shadow(0 3px 7px rgba(35,75,50,.12)); }
 

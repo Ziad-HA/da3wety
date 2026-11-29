@@ -3,7 +3,7 @@ import type { InviteDraft, Template } from "../types"
 import { Invitation } from "./Invitation"
 
 type Props = {
-  themeId: "royal-blue" | "emerald-fern" | "burgundy-velvet" | "magnolia-ivory"
+  themeId: "royal-blue" | "emerald-fern" | "magnolia-ivory"
   draft: InviteDraft
   template: Template
   onOpen?: () => void
@@ -21,11 +21,6 @@ const themeData: Record<Props["themeId"], { name: string; bg: string; sealTop: s
     name: "أخضر زمردي وسرخس",
     bg: "#10281b",
     sealTop: "49.3%",
-  },
-  "burgundy-velvet": {
-    name: "عنابي مخملي وورد",
-    bg: "#2b0f1a",
-    sealTop: "48.6%",
   },
   "magnolia-ivory": {
     name: "Magnolia Ivory",

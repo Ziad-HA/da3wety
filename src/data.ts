@@ -143,8 +143,8 @@ export const templates: Template[] = [
   },
   {
     id: "burgundy-velvet",
-    name: "الظرف العنابي المخملي",
-    blurb: "ظرف عنابي فاخر بورود بارزة وختم كريمي",
+    name: "الستارة العنابية",
+    blurb: "ستارة مخمل بتتفتح على عرسان بيرقصوا وكارت كريمي بإطار دهبي",
     category: "خطوبة",
     isNew: true,
     frame: "envelope",

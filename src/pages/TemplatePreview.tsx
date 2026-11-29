@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
-import { CurtainHero, CurtainOpening, curtainThemes } from "../components/Curtain"
+import { CurtainOpening, curtainThemes } from "../components/Curtain"
+import { CurtainInvite } from "../components/CurtainInvite"
 import { EstateOpening } from "../components/EstateOpening"
 import { ChateauOpening } from "../components/ChateauOpening"
 import { GardenOpening } from "../components/GardenOpening"
@@ -175,7 +176,7 @@ export function TemplatePreview() {
       {/* Opening Envelope Screens */}
       {!introSkipped && introStep < 3 && curtainThemes[template.id] ? (
         <CurtainOpening templateId={template.id} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
-      ) : !introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "burgundy-velvet" || template.id === "magnolia-ivory") ? (
+      ) : !introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "magnolia-ivory") ? (
         <RealisticEnvelopeOpening
           themeId={template.id}
           draft={draft}
@@ -266,6 +267,10 @@ export function TemplatePreview() {
             تخطي المقدمة ←
           </button>
         </main>
+      ) : curtainThemes[template.id] ? (
+        <main className="curtain-main curtain-main-preview">
+          <CurtainInvite draft={draft} language={isEnglish ? "en" : "ar"} preview shareUrl={window.location.href} />
+        </main>
       ) : (
         /* Full Invitation View once envelope is opened */
         <main
@@ -315,7 +320,6 @@ export function TemplatePreview() {
               <StripInvite draft={draft} template={template} autoScroll />
             ) : (
               <>
-                <CurtainHero draft={draft} en={isEnglish} />
                 <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full max-w-[390px] overflow-hidden rounded-[24px] shadow-2xl"}>
                   <Invitation draft={draft} en={isEnglish} />
                 </div>

@@ -16,7 +16,7 @@ const formatTime = (value: string, locale = "ar-EG") => {
   return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(2000, 0, 1, hour, minute))
 }
 
-function downloadIcs(draft: InviteDraft) {
+export function downloadIcs(draft: InviteDraft) {
   const [y, m, d] = draft.date.split("-").map(Number)
   const [hh, mm] = (draft.time || "18:00").split(":").map(Number)
   const start = String(y) + pad(m) + pad(d) + "T" + pad(hh) + pad(mm) + "00"

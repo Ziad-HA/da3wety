@@ -6,7 +6,8 @@ import { Invitation } from "../components/Invitation"
 import { getTemplate } from "../data"
 import { isLight } from "../lib/color"
 import { mapLink } from "../lib/maps"
-import { CurtainHero, CurtainOpening, curtainThemes } from "../components/Curtain"
+import { CurtainOpening, curtainThemes } from "../components/Curtain"
+import { CurtainInvite } from "../components/CurtainInvite"
 import { EstateOpening } from "../components/EstateOpening"
 import { RealisticEnvelopeOpening } from "../components/RealisticEnvelopeOpening"
 import { GardenInvite } from "../components/GardenInvite"
@@ -87,7 +88,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   useEffect(() => {
     if (!hasDraft || introSkipped || introStep < 1 || introStep >= 3) return
     // Realistic envelopes manage their own shorter animation timeline.
-    if (["royal-blue", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId)) return
+    if (curtainThemes[draft.templateId] || ["royal-blue", "emerald-fern", "magnolia-ivory"].includes(draft.templateId)) return
     const timer = window.setTimeout(() => setIntroStep((step) => Math.min(3, step + 1)), introStep === 1 ? 500 : 650)
     return () => window.clearTimeout(timer)
   }, [hasDraft, introSkipped, introStep, draft.templateId])
@@ -139,7 +140,6 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     if (
       draft.templateId === "royal-blue" ||
       draft.templateId === "emerald-fern" ||
-      draft.templateId === "burgundy-velvet" ||
       draft.templateId === "magnolia-ivory"
     ) {
       return (
@@ -182,14 +182,33 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     )
   }
 
-  const isCardPage = ["emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId)
+  const rsvpWhatsapp = rsvpLink ? <a href={rsvpLink} target="_blank" rel="noreferrer">{language === "en" ? "Confirm on WhatsApp" : "أكد حضورك على واتساب"}</a> : null
+
+  if (curtainThemes[draft.templateId]) {
+    return (
+      <>
+        {audio}
+        <main className="curtain-main">
+          <CurtainInvite draft={draft} language={language} inviteId={inviteId} guestName={guestName} shareUrl={window.location.href} />
+          <div className="curtain-extra">
+            {rsvpWhatsapp}
+            <StoryActions draft={draft} code={code} language={language} />
+            <Link to="/">دعوة من دعوتي</Link>
+          </div>
+          {musicUrl ? <button type="button" onClick={toggleMusic} className="invite-music-toggle" aria-pressed={musicOn} aria-label={musicOn ? "إيقاف موسيقى الدعوة" : "تشغيل موسيقى الدعوة"}>{musicOn ? "♫" : "♪"}</button> : null}
+        </main>
+      </>
+    )
+  }
+
+  const isCardPage = ["emerald-fern", "magnolia-ivory"].includes(draft.templateId)
 
   return (
     <>
     {audio}
     <main className={`tpl-clean tpl-${draft.templateId} invite-public-page invite-floral-flow min-h-dvh px-4 py-8${isStrip ? " strip-page" : ""}${isSite ? " site-page" : ""}${draft.templateId === "royal-blue" ? " royal-blue-page" : ""}${draft.templateId === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`} style={{ background: isStrip ? "#4b4e30" : isSite ? (draft.templateId === "chateau" ? "#F5F2EA" : draft.templateId === "royal-blue" ? "#EAF0F7" : draft.templateId === "magnolia-ivory" ? "#F7F1E8" : "#EFE7D1") : template.vars.shell, color: isStrip ? "#f4efe2" : isSite ? (draft.templateId === "chateau" ? "#1E4030" : draft.templateId === "magnolia-ivory" ? "#59483D" : "#5E1C2A") : isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"`, "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`, "--flow-paper": template.vars.paper, "--flow-ink": template.vars.ink, "--flow-gold": template.vars.gold, "--flow-shell": template.vars.shell, "--opening-ink": isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--opening-accent": isLight(template.vars.shell) ? template.vars.gold : "#f2d9a4" } as CSSProperties}>
       <RomanticPetals />
-      {!["estate", "estate-classic", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId) ? <button type="button" onClick={toggleLanguage} className="fixed right-4 top-4 z-[80] rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-extrabold text-[#a64257] shadow-lg" aria-label={language === "ar" ? "Switch to English" : "التبديل للعربية"}>{language === "ar" ? "EN" : "عربي"}</button> : null}
+      {!["estate", "estate-classic", "emerald-fern", "magnolia-ivory"].includes(draft.templateId) ? <button type="button" onClick={toggleLanguage} className="fixed right-4 top-4 z-[80] rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-extrabold text-[#a64257] shadow-lg" aria-label={language === "ar" ? "Switch to English" : "التبديل للعربية"}>{language === "ar" ? "EN" : "عربي"}</button> : null}
       {guestName ? <p className="w-full rounded-2xl border border-white/60 bg-white/75 px-4 py-3 text-center font-bold text-[#633c47] shadow-sm">{`أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا ♡`}</p> : null}
       <div className={`mx-auto grid w-full ${isSite ? (draft.templateId === "royal-blue" ? "max-w-5xl" : "max-w-6xl") : "max-w-md"} justify-items-center gap-5`}>
         {isGarden ? (
@@ -240,7 +259,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 language={language}
                 onToggleLanguage={toggleLanguage}
                 endingAdditions={<>
-                  {["estate", "estate-classic", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId) ? (
+                  {["estate", "estate-classic", "emerald-fern", "magnolia-ivory"].includes(draft.templateId) ? (
                     <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
                   ) : null}
                   <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
@@ -255,7 +274,6 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           </>
         ) : (
           <>
-        <CurtainHero draft={draft} en={language === "en"} />
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
           <Invitation draft={draft} en={language === "en"} />
         </div>

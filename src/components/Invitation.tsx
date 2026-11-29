@@ -1,5 +1,6 @@
 import { useId, type CSSProperties } from "react"
 import { getTemplate } from "../data"
+import { BurgundyCard } from "./BurgundyCard"
 import { FernCard } from "./FernCard"
 import { MagnoliaCard } from "./MagnoliaCard"
 import { RoyalCard } from "./RoyalCard"
@@ -86,77 +87,7 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
   }
 
   if (template.id === "burgundy-velvet") {
-    const eventDate = draft.date ? new Date(`${draft.date}T00:00:00`) : null
-    const dayName = eventDate && !isNaN(eventDate.getTime())
-      ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { weekday: "long" }).format(eventDate)
-       : (en ? "Friday" : "الجمعة")
-    const dateFormatted = draft.date
-      ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { day: "numeric", month: "long" }).format(new Date(`${draft.date}T00:00:00`))
-       : (en ? "December 18" : "١٨ ديسمبر")
-    const timeFormatted = draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : (en ? "9:00 PM" : "9:00 م")
-
-    return (
-      <article className="invite lavender-card" style={vars} dir={en ? "ltr" : "rtl"}>
-        <div className="lavender-wrapper">
-          <img src="/cards/burgundy_blank.jpg" alt="" className="lavender-bg" />
-          <div className="lavender-content">
-            {/* Top message */}
-            <div className="lavender-header">
-              <Line field="hosts" className="lavender-hosts" active={activeField} onSelect={onSelect}>
-                {draft.hosts || (en ? "On a night filled with joy, we invite you to celebrate our wedding." : "في ليلة يتكللها الفرح والسرور\nنتشرف بدعوتكم لحضور حفل زفاف")}
-              </Line>
-            </div>
-
-            {/* Couple names */}
-            <div className="lavender-names-row">
-              <Line field="groom" className="lavender-name groom" active={activeField} onSelect={onSelect}>
-                {draft.groom || (en ? "Groom" : "محمد")}
-              </Line>
-              <span className="lavender-amp-space" aria-hidden="true" />
-              <Line field="bride" className="lavender-name bride" active={activeField} onSelect={onSelect}>
-                {draft.bride || (en ? "Bride" : "ليلى")}
-              </Line>
-            </div>
-
-            {/* Date line: Day | Date | Time */}
-            <div className="lavender-date-row">
-              <span className="lavender-date-col day">
-                {dayName}
-              </span>
-              <span className="lavender-date-col date">
-                <Line field="date" className="lavender-date-val" active={activeField} onSelect={onSelect}>
-                  {dateFormatted}
-                </Line>
-              </span>
-              <span className="lavender-date-col time">
-                <Line field="time" className="lavender-time-val" active={activeField} onSelect={onSelect}>
-                  {timeFormatted}
-                </Line>
-              </span>
-            </div>
-
-            {/* Venue & Location */}
-            <div className="lavender-venue-box">
-              <Line field="venue" className="lavender-venue" active={activeField} onSelect={onSelect}>
-                {draft.venue || (en ? "Sofitel El Gezirah" : "فندق سوفيتيل الجزيرة")}
-              </Line>
-              {draft.venueAddress ? (
-                <Line field="venueAddress" className="lavender-address" active={activeField} onSelect={onSelect}>
-                  {draft.venueAddress}
-                </Line>
-              ) : null}
-            </div>
-
-            {/* Footer */}
-            <div className="lavender-footer">
-              <Line field="message" className="lavender-msg" active={activeField} onSelect={onSelect}>
-                {draft.message || (en ? "Your presence completes our joy" : "بحضوركم تكتمل فرحتنا")}
-              </Line>
-            </div>
-          </div>
-        </div>
-      </article>
-    )
+    return <BurgundyCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
 
   if (template.layout === "site" && template.frame === "arch") {

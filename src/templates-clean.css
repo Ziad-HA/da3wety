@@ -4,7 +4,6 @@
 .tpl-chateau { --c-bg: #f7f4ea; --c-ink: #243b30; --c-accent: #3f614c; }
 .tpl-royal-blue { --c-bg: #f6f8fc; --c-ink: #1c3150; --c-accent: #2f4e7d; }
 .tpl-emerald-fern { --c-bg: #f6f2e6; --c-ink: #24382b; --c-accent: #425f49; }
-.tpl-burgundy-velvet { --c-bg: #fbf5f3; --c-ink: #43161f; --c-accent: #7a2032; }
 .tpl-magnolia-ivory { --c-bg: #fdf1ef; --c-ink: #54202c; --c-accent: #8b2f45; }
 
 html body main.tpl-clean.tpl-clean.tpl-clean { background: var(--c-bg) !important; color: var(--c-ink) !important; }
@@ -93,10 +92,8 @@ html body .tpl-chateau .chx-countdown-content { position: static !important; pad
 html body .tpl-clean.tpl-clean.tpl-clean :is(.royal-count-date, .chx-subhead, .chx-roses-bg, .chx-lights-divider) { display: none !important; }
 
 /* كارت المخملي النبيتي */
-.lavender-card .lavender-header { top: 22.5%; font-size: clamp(.72rem, 2.9vw, 1rem); }
-.lavender-card .lavender-name { color: #6b1a2c; }
 
-html body .tpl-clean.tpl-clean.tpl-clean:is(.tpl-estate, .tpl-chateau, .tpl-emerald-fern, .tpl-burgundy-velvet) section.invite-additions-parents > img { display: none !important; }
+html body .tpl-clean.tpl-clean.tpl-clean:is(.tpl-estate, .tpl-chateau, .tpl-emerald-fern) section.invite-additions-parents > img { display: none !important; }
 
 /* كارت ڤاليري: الأسماء والتاريخ والمكان في المساحة الفاضية فوق القصر */
 .chx-hero-inner { container-type: inline-size; }
@@ -107,15 +104,11 @@ html body .tpl-clean.tpl-clean.tpl-clean:is(.tpl-estate, .tpl-chateau, .tpl-emer
 .chx-hero-date { padding: 1.4cqw 5cqw; border-block: 1px solid #c9ad72; color: #243b30; font: 700 4.6cqw/1.7 "Amiri", serif; }
 .chx-hero-venue { color: #3f614c; font: 400 4cqw/1.7 "Amiri", serif; }
 
-.lavender-card .lavender-header { left: 20%; right: 20%; }
-.lavender-card .lavender-footer { transform: translateY(-1.2em); }
 
 .chx-hero-inner .chx-hero-names { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 3cqw; }
 .chateau-thumb.chx-site { width: 100%; height: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; overflow: hidden; }
 .chateau-thumb .chx-hero-inner { width: 100%; height: 100%; }
 .chateau-thumb .chx-hero-bg { width: 100%; height: 100%; object-fit: cover; }
-.lavender-card .lavender-venue-box { margin-top: -1.4em; }
-.lavender-card .lavender-footer { transform: translateY(-2.4em); }
 
 /* صور العروسين */
 .photo-moments-frame { width: 100%; max-width: 19rem; margin: 0 auto; }
@@ -130,7 +123,6 @@ html body .tpl-clean.tpl-clean.tpl-clean .photo-moments-note { margin: .8rem 0 0
 .tpl-chateau { --floral: url("/florals/ivory.webp"); --petal: #e4d3b8; }
 .tpl-royal-blue { --floral: url("/florals/blue.webp"); --petal: #8fb0dc; }
 .tpl-emerald-fern { --floral: url("/florals/ivory.webp"); --petal: #e4d3b8; }
-.tpl-burgundy-velvet { --floral: url("/florals/wine.webp"); --petal: #a63d57; }
 .tpl-magnolia-ivory { --floral: url("/florals/peach.webp"); --petal: #f0a58f; }
 
 /* باقة ورد فوق أهم عنوانين بس (الميعاد وتأكيد الحضور) علشان الصفحة متبقاش زحمة */
@@ -159,17 +151,8 @@ html body .rose-petals.rose-petals i { position: absolute; display: block; top: 
 @media (prefers-reduced-motion: reduce) { .rose-petals { display: none; } }
 
 /* صورة مصغرة لكارت المخملي (نسبته أعرض من الموبايل) */
-.burgundy-thumb { display: flex; align-items: center; width: 100%; height: 100%; background: linear-gradient(180deg, #f3dfe0, #fbf5f3 50%, #f3dfe0); }
-.burgundy-thumb > .lavender-card { width: 100%; height: auto; aspect-ratio: 726 / 1024; box-shadow: 0 8px 24px rgba(67,22,31,.18); }
 
 /* كارت المخملي: المقاسات بقت نسبة من عرض الكارت، فشكله من برا زي جوه بالظبط */
-html body .lavender-card { container-type: inline-size; }
-html body .lavender-card .lavender-header { font-size: 3.2cqw !important; }
-html body .lavender-card .lavender-names-row { font-size: 6.9cqw !important; }
-html body .lavender-card .lavender-amp-space { width: 10cqw; }
-html body .lavender-card .lavender-date-row { font-size: 3.5cqw !important; }
-html body .lavender-card .lavender-venue-box { font-size: 3.7cqw !important; }
-html body .lavender-card .lavender-footer { font-size: 3.7cqw !important; }
 
 /* دعوة الستارة */
 .curtain-screen { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #1c0509; }
@@ -202,6 +185,34 @@ html body .lavender-card .lavender-footer { font-size: 3.7cqw !important; }
 /* ألوان النص ثابتة فوق الفيديو مهما كان لون صفحة القالب */
 html body .curtain-hero :is(span, h1, p, strong, small) { color: #f6dfae !important; }
 html body .curtain-hero h1 i { color: #d9b46b !important; }
-html body .tpl-clean .curtain-hero { max-width: min(430px, calc((100svh - 190px) * 9 / 16)) !important; min-width: min(100%, 270px); margin-inline: auto; }
-/* العداد موجود فوق الفيديو، فبنخفي المكرر */
-.tpl-clean .curtain-hero ~ * .royal-countdown-section { display: none !important; }
+
+.curtain-main { min-height: 100dvh; padding: 16px 14px 48px; background: radial-gradient(circle at 50% 0, #4a0f1c, #1c0509 45%); }
+.curtain-main-preview { padding-top: 72px; padding-bottom: 150px; }
+.curtain-page, .curtain-extra { display: grid; justify-items: center; gap: 28px; width: 100%; max-width: 430px; margin-inline: auto; }
+.curtain-page > * { width: 100%; }
+.curtain-page > .curtain-hero { max-width: min(430px, calc((100svh - 190px) * 9 / 16)); min-width: min(100%, 270px); }
+.curtain-guest { border: 1px solid rgba(217,180,107,.5); border-radius: 16px; padding: 12px; color: #f6dfae; text-align: center; }
+.curtain-panel, .curtain-closing { border: 1px solid rgba(217,180,107,.45); border-radius: 22px; padding: 24px 18px; background: rgba(60,8,18,.6); color: #f3e3bd; text-align: center; font-family: "Amiri", serif; line-height: 2; }
+.curtain-panel h2, .curtain-closing h2 { color: #d9b46b; font-size: 28px; }
+.curtain-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.curtain-actions > *, .curtain-extra > a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid #d9b46b; border-radius: 999px; padding: 6px 20px; color: #f6dfae; background: transparent; cursor: pointer; }
+.curtain-extra { margin-top: 28px; }
+.curtain-extra .btn-ghost { border: 1px solid #d9b46b; color: #f6dfae; justify-content: center; }
+
+/* الكارت الكريمي: مقاسه 9:16 زي باقي الكروت، وكل حاجة جواه بتتحسب من عرضه */
+html body .invite.bv-card { display: flex; width: 100%; padding: 2.8cqw; border-radius: 7cqw; background: #f8efdc; color: #4d101c; font-family: var(--invite-font-ar), "Amiri", serif; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+html body .invite.bv-card[dir="ltr"] { font-family: var(--invite-font-en), "Cormorant Garamond", serif; }
+.bv-frame { flex: 1; align-self: stretch; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; border: .4cqw solid #b8904f; border-radius: 5cqw; outline: 1px solid rgba(184,144,79,.45); outline-offset: -1.6cqw; padding: 5cqw 5cqw; }
+:where(html body) .bv-card :where(p, button.edit-line) { margin: 0; max-width: 100%; overflow-wrap: anywhere; white-space: pre-line; line-height: 1.65; font-size: 4.2cqw; }
+html body .bv-card .bv-basmala { font-family: "Amiri", serif; font-size: 6.4cqw; color: #7a1b2c; }
+.bv-divider { color: #b8904f; font-size: 5cqw; line-height: 1; }
+.bv-parents { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2cqw; width: 100%; font-weight: 700; }
+.bv-parents i, .bv-names i { color: #b8904f; font-style: normal; }
+html body .bv-card .bv-hosts, html body .bv-card .bv-message { color: #7d5a52; }
+.bv-names { display: flex; flex-direction: column; align-items: center; max-width: 100%; color: #7a1b2c; font-size: 6cqw; line-height: 1; }
+html body .bv-card .bv-name { font-size: 11cqw; font-weight: 700; line-height: 1.45; }
+.bv-details { width: 100%; font-size: 4.2cqw; border-top: 1px solid rgba(184,144,79,.6); padding-top: 2.5cqw; font-weight: 700; }
+
+.curtain-page .clean-share { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.curtain-page .clean-share button { min-height: 44px; border: 1px solid #b8904f; border-radius: 999px; padding: 6px 22px; background: #4d101c; color: #f8efdc; cursor: pointer; }
+.curtain-page .photo-moments { width: 100%; }
