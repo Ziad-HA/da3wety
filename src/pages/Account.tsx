@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import type { Session } from "@supabase/supabase-js"
-import { claimAccountOrder, fetchAccount, updateAccountInviteDate, type AccountOrder } from "../lib/api"
+import { claimAccountOrder, fetchAccount, type AccountOrder } from "../lib/api"
 import { readOwnerToken, writeOwnerToken } from "../lib/storage"
 import { supabase } from "../lib/supabase"
 import { useLanguage } from "../lib/language"
@@ -100,23 +100,6 @@ export function Account() {
     await refresh(session.access_token)
   }
 
-  async function saveDate(inviteId: string) {
-    if (!session) return
-    const date = dates[inviteId]
-    if (!date) return
-    setBusy(inviteId)
-    setError("")
-    setNotice("")
-    const result = await updateAccountInviteDate(session.access_token, inviteId, date)
-    setBusy("")
-    if (!result.ok) {
-      setError(result.status === 400 ? "التاريخ غير صحيح أو أبعد من 3 شهور." : "مقدرناش نحفظ التاريخ. حاول تاني.")
-      return
-    }
-    setNotice("تم تحديث تاريخ المناسبة.")
-    await refresh(session.access_token)
-  }
-
   async function copyInvite(id: string) {
     try {
       await navigator.clipboard.writeText(`${window.location.origin}/i/${id}`)
@@ -137,7 +120,7 @@ export function Account() {
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#fff0f2] text-3xl text-[#b83250]">♡</div>
           <p className="mt-5 text-[10px] font-extrabold tracking-[.25em] text-[#b46b7a]">DA3WETY · MY ACCOUNT</p>
           <h1 className="mt-3 font-display text-3xl text-[#482a32]">{isEnglish ? "Your invitations, together" : "كل دعواتك في مكان واحد"}</h1>
-          <p className="mt-3 text-sm leading-7 text-[#88747a]">{isEnglish ? "Sign in to see your orders, invitations, payment status and event details." : "سجّل دخولك علشان تشوف كل طلباتك ودعواتك وحالة الدفع وتعدّل تاريخ مناسبتك."}</p>
+          <p className="mt-3 text-sm leading-7 text-[#88747a]">{isEnglish ? "Sign in to see your orders, invitations, payment status and event details." : "سجّل دخولك علشان تشوف كل طلباتك ودعواتك وحالة الدفع وتتابع حالة طلبك."}</p>
           <Link to="/auth" className="btn-gold mt-6 w-full">{isEnglish ? "Sign in / Create account" : "تسجيل الدخول أو إنشاء حساب"}</Link>
           <p className="mt-4 text-xs leading-6 text-[#9a8187]">لو عندك طلب قديم، احتفظ بلينك لوحة الطلب عشان تربطه بحسابك بعد الدخول.</p>
         </section>
