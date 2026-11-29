@@ -51,7 +51,7 @@ alter table public.invite_opens enable row level security;
 
 revoke all on table public.orders, public.invites, public.rsvps, public.invite_opens from anon, authenticated;
 grant all on table public.orders, public.invites, public.rsvps, public.invite_opens to service_role;
-grant usage, select on sequence public.rsvps_id_seq to service_role;
+grant usage, select on sequence public.rsvps_id_seq, public.invite_opens_id_seq to service_role;
 
 -- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
 alter table public.orders add column if not exists expires_at timestamptz;
