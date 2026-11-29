@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Session } from "@supabase/supabase-js"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
 
@@ -23,7 +23,7 @@ export function Auth() {
     return () => subscription.unsubscribe()
   }, [])
 
-  async function signInWith(provider: "google" | "facebook") {
+  useEffect(() => {\n    if (session) navigate("/account", { replace: true })\n  }, [session, navigate])\n\n  async function signInWith(provider: "google" | "facebook") {
     if (!supabase) {
       setError(isEnglish ? "Sign-in is not configured yet. Please try again later." : "إعداد تسجيل الدخول لسه مش مكتمل. جرّب تاني بعد شوية.")
       return
