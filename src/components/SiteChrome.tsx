@@ -150,6 +150,7 @@ function Footer() {
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/faq">الأسئلة الشائعة</Link>
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/partners">شراكات دعوتي</Link>
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/privacy">سياسة الخصوصية</Link>
+            <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/terms">شروط الاستخدام</Link>
           </div>
 
           <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-[11px] sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">

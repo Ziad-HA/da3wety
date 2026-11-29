@@ -18,14 +18,14 @@ export const packages = [
     price: 250,
     oldPrice: 400,
     discount: "خصم 38%",
-    description: "لمناسبة واحدة — دعوة واحدة بالمحرر الكامل، صالحة لمدة 30 يومًا من التفعيل.",
+    description: "لمناسبة واحدة — دعوة واحدة بالمحرر الكامل، صالحة لحد أسبوع بعد الفرح.",
     features: [
       "أكتر من 10 خطوط عربي وإنجليزي",
-      "تغيير أي صورة في الدعوة",
+      "صورة للعروسين (اختيارية)",
       "موسيقى من اختيارك",
-      "إخفاء أي قسم مش عايزه",
+      "تأكيد حضور ولوكيشن وعد تنازلي",
     ],
-    benefits: ["صلاحية الدعوة 30 يومًا من التفعيل", "لينك خاص قابل للمشاركة طوال مدة الصلاحية"],
+    benefits: ["الدعوة صالحة لحد أسبوع بعد الفرح", "الطلب متاح لو الفرح خلال 3 شهور", "لينك خاص قابل للمشاركة طوال مدة الصلاحية"],
     paymentNote: "تحويل يدوي — بنفعّلها أول ما نشوف إيصال",
     label: "",
   },
@@ -46,3 +46,13 @@ export function isWalletMethodAvailable(method: "vodafone" | "instapay") {
 
 export const walletsArePlaceholders =
   !isWalletMethodAvailable("vodafone") && !isWalletMethodAvailable("instapay")
+
+/** الطلب متاح للأفراح اللي ميعادها خلال المدة دي بس. */
+export const MAX_MONTHS_AHEAD = 3
+export const DATE_TOO_FAR_MESSAGE = "الطلب متاح للأفراح اللي ميعادها خلال 3 شهور. ارجع اطلب لما الميعاد يقرب."
+
+export function isDateTooFar(date: string, now = new Date()) {
+  const limit = new Date(now)
+  limit.setMonth(limit.getMonth() + MAX_MONTHS_AHEAD)
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > limit.toISOString().slice(0, 10)
+}

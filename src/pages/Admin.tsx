@@ -8,6 +8,12 @@ export function Admin() {
   const [orders, setOrders] = useState<AdminOrder[] | null>(null)
   const [error, setError] = useState("")
   const [busy, setBusy] = useState("")
+  const [copied, setCopied] = useState("")
+
+  async function copyLink(id: string, token: string) {
+    const link = `${window.location.origin}/dashboard/${token}`
+    try { await navigator.clipboard.writeText(link); setCopied(id) } catch { window.prompt("انسخ لينك العميل", link) }
+  }
 
   async function load(k = key) {
     setError("")
@@ -41,8 +47,9 @@ export function Admin() {
               <span className="font-mono text-xs text-[#a64257]">{o.id}</span>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${o.status === "paid" ? "bg-[#edf7ef] text-[#38764a]" : o.status === "rejected" ? "bg-red-50 text-red-800" : "bg-[#fff4de] text-[#795a2d]"}`}>{o.status}</span>
             </div>
-            <p className="mt-2 text-sm text-[#4a2d33]">{o.invites.map((i) => `${i.draft.groom} و${i.draft.bride}`).join("، ")}</p>
+            <p className="mt-2 text-sm text-[#4a2d33]">{o.invites.map((i) => `${i.draft.groom} و${i.draft.bride}${i.draft.date ? ` (الفرح ${i.draft.date})` : ""}`).join("، ")}</p>
             <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>
+            <button type="button" onClick={() => copyLink(o.id, o.ownerToken)} className="mt-3 min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك العميل ✓" : "نسخ لينك لوحة العميل"}</button>
             {o.status === "pending" ? (
               <div className="mt-3 flex gap-2">
                 <button disabled={busy === o.id} onClick={() => act(o.id, "approve")} className="min-h-10 rounded-full bg-[#08745d] px-5 text-sm font-bold text-white">تفعيل</button>

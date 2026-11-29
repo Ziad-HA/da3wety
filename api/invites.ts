@@ -1,5 +1,7 @@
+import { isDateTooFar } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
+import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
 import { inviteId } from "./_lib/ids.js"
 
@@ -36,6 +38,7 @@ async function add(req: Req, res: Res) {
   const token = String(b.token ?? "")
   const draft = sanitizeDraft(b.draft)
   if (token.length < 20 || !draft) return send(res, 400, { error: "bad_request" })
+  if (isDateTooFar(draft.date)) return send(res, 400, { error: "date_too_far" })
   const orders = await db<OrderRow[]>(`orders?owner_token=${eq(token)}&select=*`)
   const order = orders[0]
   if (!order) return send(res, 404, { error: "not_found" })
@@ -45,5 +48,8 @@ async function add(req: Req, res: Res) {
   if (existing.length >= order.quantity) return send(res, 409, { error: "package_full" })
   const id = inviteId()
   await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  // دعوة جديدة بتاريخ أبعد بتمد صلاحية الباقة (بنفس القاعدة)
+  const next = expiresAt(new Date(order.paid_at ?? order.created_at), [draft.date])
+  if (Date.parse(next) > Date.parse(order.expires_at)) await db(`orders?id=${eq(order.id)}`, { method: "PATCH", body: { expires_at: next }, prefer: "return=minimal" })
   return send(res, 201, { inviteId: id, remaining: order.quantity - existing.length - 1 })
 }

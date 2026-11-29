@@ -1,4 +1,5 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
+import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
 
 /** لوحة الإدارة: مراجعة التحويلات اليدوية. محمية بمفتاح ADMIN_KEY في إعدادات Vercel. */
@@ -14,7 +15,7 @@ export default async function handler(req: Req, res: Res) {
       const invites = ids.length ? await db<InviteRow[]>(`invites?order_id=in.(${ids.join(",")})&select=id,order_id,draft`) : []
       return send(res, 200, {
         orders: orders.map((o) => ({
-          id: o.id, packageId: o.package_id, amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no, createdAt: o.created_at, paidAt: o.paid_at,
+          id: o.id, ownerToken: o.owner_token, packageId: o.package_id, amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no, createdAt: o.created_at, paidAt: o.paid_at,
           invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft })),
         })),
       })
@@ -28,8 +29,9 @@ export default async function handler(req: Req, res: Res) {
       if (!current.length) return send(res, 404, { error: "not_found" })
       if (current[0].status !== "pending") return send(res, 409, { error: "order_not_pending" })
       const now = new Date()
+      const drafts = await db<InviteRow[]>(`invites?order_id=${eq(id)}&select=draft`)
       const patch = action === "approve"
-        ? { status: "paid", paid_at: now.toISOString(), expires_at: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString() }
+        ? { status: "paid", paid_at: now.toISOString(), expires_at: expiresAt(now, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)) }
         : { status: "rejected" }
       const rows = await db<OrderRow[]>(`orders?id=${eq(id)}`, { method: "PATCH", body: patch })
       return rows.length ? send(res, 200, { ok: true, status: rows[0].status }) : send(res, 404, { error: "not_found" })

@@ -27,7 +27,7 @@ export function Done() {
     return (
       <main id="main" className="mx-auto max-w-lg px-4 py-20 text-center">
         <h1 className="font-display text-4xl text-[#4a2d33]">انتهت صلاحية الدعوة</h1>
-        <p className="mt-3 leading-8 text-[#806b70]">صلاحية الدعوة 30 يومًا من التفعيل. تواصل مع صاحب الدعوة لو محتاج نسخة محدثة.</p>
+        <p className="mt-3 leading-8 text-[#806b70]">مدة تشغيل اللينك ده خلصت. تواصل مع صاحب الدعوة لو محتاج نسخة محدثة.</p>
       </main>
     )
   }

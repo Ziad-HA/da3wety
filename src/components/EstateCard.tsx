@@ -15,7 +15,7 @@ export function EstateCard({ draft, en = false }: { draft: InviteDraft; en?: boo
     <div className={`vaux-hero-inner estate-card ${isEstate ? "estate-hero" : ""}`} style={nameFont}>
       <img src="/vaux/hero_card_blank.jpg" alt="" className="vaux-hero-bg" />
       <div className="vaux-hero-content">
-        <img src="/vaux/monogram_rose.png" alt="" className="vaux-hero-monogram" />
+        <img src="/vaux/rings.png" alt="" className="vaux-hero-monogram" />
         {isEstate ? <p className="estate-hero-line">{en ? "United by one love" : "جمعنا الحب بقلبٍ واحد"}</p> : null}
         <h1 className="vaux-hero-names">
           <span>{draft.groom}</span><span className="vaux-amp">و</span><span>{draft.bride}</span>

@@ -10,7 +10,7 @@ Avoid claiming that a feature, reward, offer, or partner commission is active un
 ## Short-form content pillars
 1. Invitation reveal: show the envelope opening and the full invitation experience.
 2. Customization: show names, date, venue, colors, photos, and music changing in the preview.
-3. Practical value: one link to share; edits available for 30 days after activation.
+3. Practical value: one link to share; the link stays live until a week after the wedding; orders open up to 3 months before it.
 4. Occasion inspiration: wedding, engagement, katb ketab, henna.
 5. Trust: real customer feedback and real delivered invitations, only with permission.
 

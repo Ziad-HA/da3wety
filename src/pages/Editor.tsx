@@ -12,6 +12,7 @@ import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { draftReady, initDraft, readSelectedPackage, writeDraft } from "../lib/storage"
+import { DATE_TOO_FAR_MESSAGE, isDateTooFar } from "../config"
 import type { FieldKey, InviteDraft } from "../types"
 
 const fields: { key: FieldKey; label: string; kind: "text" | "select" | "date" | "time"; max?: number }[] = [
@@ -224,6 +225,7 @@ export function Editor() {
                       onChange={(event) => update({ [field.key]: event.target.value })}
                     />
                   )}
+                  {field.key === "date" && isDateTooFar(draft.date) ? <small className="mt-1 block text-xs font-bold leading-6 text-[#9a5a2d]" role="alert">{DATE_TOO_FAR_MESSAGE}</small> : null}
                 </label>
               ))}
             </div>

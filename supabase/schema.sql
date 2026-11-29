@@ -44,3 +44,7 @@ alter table public.rsvps enable row level security;
 revoke all on table public.orders, public.invites, public.rsvps from anon, authenticated;
 grant all on table public.orders, public.invites, public.rsvps to service_role;
 grant usage, select on sequence public.rsvps_id_seq to service_role;
+
+-- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
+alter table public.orders add column if not exists expires_at timestamptz;
+alter table public.rsvps add column if not exists phone text;

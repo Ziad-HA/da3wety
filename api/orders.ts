@@ -1,7 +1,8 @@
-import { getPackage, isWalletMethodAvailable } from "../src/config.js"
+import { getPackage, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
+import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
 
 const PACKAGES = ["single", "basic", "plus", "premium"]
@@ -24,6 +25,7 @@ async function create(req: Req, res: Res) {
   const draft = sanitizeDraft(b.draft)
   const method = String(b.method ?? "")
   if (!draft) return send(res, 400, { error: "bad_draft" })
+  if (isDateTooFar(draft.date)) return send(res, 400, { error: "date_too_far" })
   if (!PACKAGES.includes(String(b.packageId))) return send(res, 400, { error: "bad_package" })
   if (method !== "vodafone" && method !== "instapay") return send(res, 400, { error: "bad_method" })
   if (!isWalletMethodAvailable(method)) return send(res, 400, { error: "payment_method_unavailable" })
@@ -48,6 +50,7 @@ async function create(req: Req, res: Res) {
 
   const id = inviteId()
   await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  await notifyOwner(`طلب جديد ${order.id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method} — عملية ${refNo}`)
   return send(res, 201, { orderId: order.id, ownerToken: token, inviteId: id, status: order.status })
 }
 

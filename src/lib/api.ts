@@ -16,7 +16,7 @@ export type Dashboard = {
   invites: DashboardInvite[]
 }
 export type AdminOrder = {
-  id: string; packageId: string; amount: number; method: string; status: "pending" | "paid" | "rejected"
+  id: string; ownerToken: string; packageId: string; amount: number; method: string; status: "pending" | "paid" | "rejected"
   refNo: string | null; createdAt: string; paidAt: string | null
   invites: { id: string; draft: InviteDraft }[]
 }

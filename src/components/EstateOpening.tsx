@@ -106,7 +106,7 @@ export function EstateOpening({ draft, step, onOpen, onComplete, onSkip, colorwa
           aria-hidden={!showNames}
         >
           <img
-            src="/vaux/monogram_rose.png"
+            src="/vaux/rings.png"
             alt=""
             className="vaux-overlay-monogram"
           />

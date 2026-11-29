@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { IconBank, IconWallet } from "../components/Icons"
-import { getPackage, isWalletMethodAvailable, site, walletsArePlaceholders } from "../config"
+import { DATE_TOO_FAR_MESSAGE, getPackage, isDateTooFar, isWalletMethodAvailable, site, walletsArePlaceholders } from "../config"
 import { getTemplate } from "../data"
 import { encodeDraft } from "../lib/codec"
 import { addInvite, createOrder, fetchDashboard, getHealth, type Health } from "../lib/api"
@@ -54,6 +54,7 @@ export function Checkout() {
 
   const cont = continuing || Boolean(paidToken)
   const dbOn = Boolean(health?.db)
+  const tooFar = isDateTooFar(draft.date)
   const methodsShown = methods.filter((m) => isWalletMethodAvailable(m.id as "vodafone" | "instapay"))
 
   async function pay() {
@@ -144,6 +145,8 @@ export function Checkout() {
             </p>
           </div>
 
+          {tooFar ? <p className="mt-4 rounded-xl bg-[#fff9ed] px-4 py-3 text-sm font-bold leading-7 text-[#795a2d]" role="alert">{DATE_TOO_FAR_MESSAGE} متحوّلش أي مبلغ دلوقتي.</p> : null}
+
           {submitted && !cont ? (
             <div className="mt-5 rounded-2xl border border-[#e8c9a4] bg-[#fff9ed] p-5">
               <h2 className="font-bold text-[#795a2d]">طلبك مستني مراجعة التحويل</h2>
@@ -204,7 +207,7 @@ export function Checkout() {
           {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
           {!submitted || cont ? <div className="fixed inset-x-0 bottom-0 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3e6e9] bg-white/95 px-4 py-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur sm:static sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
             <div><p className="text-xs text-[#806b70]">{cont ? "المطلوب الآن" : "إجمالي الباقة"}</p><p className="text-xl font-bold text-[#4a2d33]">{cont ? "بدون دفع إضافي" : money(bundle.price)}</p></div>
-            <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay")))}>
+            <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || tooFar || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay")))}>
               {busy ? "بنجهّز الدعوة..." : cont ? "أضف الدعوة للباقة" : !dbOn ? "الطلبات غير متاحة مؤقتًا" : walletsArePlaceholders ? "الدفع غير متاح حاليًا" : "إرسال طلب التفعيل"}
             </button>
           </div> : null}
