@@ -1,10 +1,16 @@
 export const templateIds = [
+  "estate",
+  "estate-classic",
   "calla",
   "envelope",
   "estate-rose",
   "garden-classic",
+  "chateau",
+  "royal-blue",
+  "emerald-fern",
   "burgundy-velvet",
   "magnolia-ivory",
+  "trial-envelope",
   "pearl-shell",
   "garden-gate",
 ] as const
