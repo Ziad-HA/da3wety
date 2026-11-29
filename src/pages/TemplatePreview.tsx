@@ -16,8 +16,10 @@ import { StripInvite } from "../components/StripInvite"
 import { draftFor, getTemplate } from "../data"
 import { isLight } from "../lib/color"
 import { clearDraft } from "../lib/storage"
+import { useLanguage } from "../lib/language"
 
 export function TemplatePreview() {
+  const { isEnglish, toggleLanguage } = useLanguage()
   const { id } = useParams()
   const navigate = useNavigate()
   const template = getTemplate(id)
@@ -148,6 +150,7 @@ export function TemplatePreview() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button type="button" onClick={toggleLanguage} className="inline-flex min-h-9 items-center rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white">{isEnglish ? "عربي" : "EN"}</button>
           <button type="button" onClick={toggleMusic} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/25" aria-label={musicPlaying ? "إيقاف الموسيقى" : "تشغيل الموسيقى"}>
             <span aria-hidden="true">{musicPlaying ? "Ⅱ" : "♫"}</span>
             <span>{musicPlaying ? "إيقاف الأغنية" : "تشغيل الأغنية"}</span>
