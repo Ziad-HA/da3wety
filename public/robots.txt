@@ -4,6 +4,8 @@ Disallow: /admin
 Disallow: /account
 Disallow: /auth
 Disallow: /checkout
+Disallow: /editor/
+Disallow: /pay-result
 Disallow: /done/
 Disallow: /dashboard/
 Disallow: /guests/
