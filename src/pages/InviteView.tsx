@@ -213,6 +213,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
             ) : draft.templateId === "royal-blue" ? (
               <>
                 <RoyalBlueInvite
+                  language={language}
                   draft={draft}
                   endingAdditions={<>
                     <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
