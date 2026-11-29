@@ -242,6 +242,20 @@ export function Editor() {
             </div>
           </div>
 
+          {step === 2 && template.id !== "garden-classic" ? (
+            <section className="mt-5 rounded-[26px] border-2 border-[#d98b9b] bg-gradient-to-br from-[#fff5f6] via-white to-[#fff0f2] p-4 shadow-[0_8px_28px_rgba(166,66,87,0.12)]">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#a64257] text-xl text-white">📷</span>
+                <div>
+                  <h3 className="text-base font-extrabold text-[#713443]">{isEnglish ? "Add your photo" : "ضيف صورتكم للدعوة"}</h3>
+                  <p className="mt-1 text-xs leading-5 text-[#806b70]">{isEnglish ? "Make your invitation more personal. This is optional." : "خلي دعوتكم مميزة بصورة ليكم — الإضافة اختيارية."}</p>
+                </div>
+              </div>
+              <MediaUploadField label={isEnglish ? "Choose your photo" : "اختار صورة من جهازك"} kind="image" value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
+              <p className="mt-2 text-[11px] font-medium text-[#9a626f]">{isEnglish ? "One photo, up to 8 MB. The photo section appears only if you upload an image." : "صورة واحدة بحد أقصى ٨ ميجابايت — قسم الصورة هيظهر في الدعوة بعد رفعها."}</p>
+            </section>
+          ) : null}
+
           {step === 2 && template.id !== "garden-classic" ? <div className="mt-4"><NasheedPicker value={draft.musicUrl} onChange={(file) => update({ musicUrl: file })} /></div> : null}
 
           {step === 2 && template.id !== "garden-classic" ? <details className="mt-4 rounded-[22px] border border-[#f0dce1] bg-white p-4 transition open:bg-[#fffdfd]">
@@ -266,8 +280,7 @@ export function Editor() {
                 <p className="text-xs leading-6 text-[#806b70]">اختيار القاعة من نتائج البحث بيحفظ اسمها وعنوانها وإحداثياتها تلقائيًا. وتقدر تحرك العلامة على الخريطة لتصحيح المكان.</p>
                 {draft.mapUrl ? <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Review selected location on map ↗" : "راجع المكان المختار على الخريطة ↗"}</a> : null}
               </div>
-              <p className="text-xs leading-6 text-[#806b70]">{isEnglish ? "One optional photo. If you don’t add one, the photo section stays hidden." : "صورة واحدة اختيارية: لو ما ضفتش صورة، مكانها مش هيظهر في الدعوة."}</p>
-              <MediaUploadField label={isEnglish ? "Your photo (optional)" : "صورتكم (اختياري)"} kind="image" value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
+
             </div>
             {template.layout === "strip" || template.layout === "site" ? (
               <div className="mt-5 grid gap-4 border-t border-[#f3e6e9] pt-5">
