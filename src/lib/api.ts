@@ -3,6 +3,7 @@ import type { Session } from "@supabase/supabase-js"
 
 export type Health = { db: boolean; paymob: boolean }
 export type LinkedOrder = { id: string; owner_token: string; package_id: string; status: string; created_at: string; amount: number; quantity: number }
+export type SavedDesign = { id: string; title: string; template_id: string; draft: InviteDraft; created_at: string; updated_at: string }
 
 export type Rsvp = { id: number; name: string; phone: string; attending: boolean; guests: number; note: string | null; createdAt: string }
 export type DashboardInvite = {
@@ -59,6 +60,15 @@ export const linkOrderToAccount = (session: Session, ownerToken: string) =>
 
 export const fetchLinkedOrders = (session: Session) =>
   call<{ orders: LinkedOrder[]; error?: string }>("/api/account", { headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const fetchSavedDesigns = (session: Session) =>
+  call<{ designs: SavedDesign[]; error?: string }>("/api/designs", { headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const saveSavedDesign = (session: Session, design: { id: string; draft: InviteDraft }) =>
+  call<{ ok?: boolean; id?: string; error?: string }>("/api/designs", { method: "POST", json: { ...design, title: [design.draft.groom, design.draft.bride].filter(Boolean).join(" و ") || "تصميم محفوظ" }, headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const deleteSavedDesign = (session: Session, id: string) =>
+  call<{ ok?: boolean; error?: string }>("/api/designs", { method: "DELETE", json: { id }, headers: { Authorization: `Bearer ${session.access_token}` } })
 
 export const addInvite = (token: string, draft: InviteDraft) =>
   call<{ inviteId: string; remaining: number; error?: string }>("/api/invites", { method: "POST", json: { token, draft } })
