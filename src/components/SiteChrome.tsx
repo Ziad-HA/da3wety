@@ -86,6 +86,13 @@ function Header() {
           )}
         </nav>
         <div className="flex items-center gap-2">
+          <NavLink
+            to="/account"
+            className={({ isActive }) => `inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-extrabold transition ${isActive ? "border-[#e7bdc6] bg-[#fff0f2] text-[#a64257]" : "border-[#f0dce1] bg-white text-[#65434b] hover:border-[#d9aab5] hover:bg-[#fff8f8]"}`}
+          >
+            <BottomIcon type="account" />
+            <span>{isEnglish ? "My account" : "حسابي"}</span>
+          </NavLink>
           <button type="button" onClick={toggleLanguage} className="inline-flex h-9 items-center rounded-full border border-[#f0dce1] bg-white px-3 text-xs font-extrabold text-[#a64257]" aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "عربي" : "EN"}</button>
           <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(isEnglish ? "Hello, I need help with Da3wety" : "السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="hidden h-10 items-center gap-2 rounded-full border border-[#d8eadf] bg-[#f2faf5] px-4 text-sm font-bold text-[#247747] transition hover:-translate-y-0.5 hover:bg-[#e9f7ee] lg:inline-flex">
             <WhatsAppIcon className="h-4 w-4" /> {isEnglish ? "WhatsApp" : "واتساب"}
