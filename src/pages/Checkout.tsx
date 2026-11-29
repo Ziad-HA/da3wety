@@ -84,32 +84,8 @@ export function Checkout() {
       setSubmitted(true)
       return
     }
-    // الطلبات الجديدة لازم تتسجل في قاعدة البيانات؛ ما نعرضش نجاحًا وهميًا لو الخدمة واقفة.
-    if (!continuing) { setError("تسجيل الطلبات مش متاح مؤقتًا. حاول تاني بعد شوية أو تواصل معانا."); return }
-    // --- المسار القديم للباقة المحلية الموجودة مسبقًا ---
-    if (!continuing && walletsArePlaceholders) {
-      setError("بيانات التحويل لسه تجريبية. تواصل مع خدمة العملاء أو انتظر تحديث بيانات الدفع قبل التحويل.")
-      return
-    }
-    if (!continuing && refNo.trim().length < 4) {
-      setError("اكتب رقم عملية التحويل، وأقله ٤ أرقام.")
-      return
-    }
-    if (!continuing) {
-      setSubmitted(true)
-      return
-    }
-    setBusy(true)
-    await new Promise((resolve) => setTimeout(resolve, 700))
-    const next = consumePackageInvite()
-    if (!next) {
-      setBusy(false)
-      setError("الباقة خلصت. اختار باقة جديدة لإضافة دعوات.")
-      return
-    }
-    const code = encodeDraft(draft)
-    writeLast({ id: orderId, method, refNo: refNo.trim(), at: Date.now(), code, packageId: bundle.id })
-    navigate(`/done/${code}`)
+    setError("تسجيل الطلبات غير متاح مؤقتًا. مفيش أي مبلغ هيتخصم، حاول تاني بعد شوية أو تواصل معانا.")
+    return
   }
 
   const destination = method === "instapay" ? site.instapay : site.vodafoneCash
