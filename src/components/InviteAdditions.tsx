@@ -22,6 +22,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
   const title = en ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
+  const en = language === "en"
   const style = {
     "--add-paper": palette?.paper || "#fffaf5",
     "--add-ink": palette?.ink || "#633c47",
@@ -58,16 +59,16 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
 
   return (
     <div className={`invite-additions invite-additions-${draft.templateId}`} style={style} dir={en ? "ltr" : "rtl"} lang={language}>
-      {showParents && (preview || draft.groomFather?.trim() || draft.brideFather?.trim()) ? <section className="invite-additions-parents" aria-label="والدا العروسين">
+      {showParents && (preview || draft.groomFather?.trim() || draft.brideFather?.trim()) ? <section className="invite-additions-parents" aria-label={en ? "Couple’s parents" : "والدا العروسين"}>
         <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
-        <p className="invite-additions-parents-intro">بكل الحب يتشرفان بدعوتكم</p>
+        <p className="invite-additions-parents-intro">{en ? "Together with their families" : "بكل الحب يتشرفان بدعوتكم"}</p>
         <div className="invite-additions-parent">
-          <span>والد العريس الأستاذ</span>
+          <span>{en ? "Groom’s father" : "والد العريس الأستاذ"}</span>
           <strong>{draft.groomFather || "—"}</strong>
         </div>
         <span className="invite-additions-parents-heart" aria-hidden="true">♡</span>
         <div className="invite-additions-parent">
-          <span>والد العروسة الأستاذ</span>
+          <span>{en ? "Bride’s father" : "والد العروسة الأستاذ"}</span>
           <strong>{draft.brideFather || "—"}</strong>
         </div>
         <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
@@ -81,16 +82,16 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
           <RsvpForm inviteId={inviteId} language={language} initialName={guestName} />
         ) : preview ? (
           <form className="invite-additions-preview-form" onSubmit={(event) => event.preventDefault()}>
-            <label>الاسم<input disabled placeholder="الاسم بالكامل" /></label>
-            <label>رقم الهاتف<input disabled placeholder="01xxxxxxxxx" /></label>
-            <div className="invite-additions-choice"><span>سأحضر بإذن الله</span><span>أعتذر عن الحضور</span></div>
-            <label>عدد الحضور<input disabled value="1" readOnly /></label>
-            <label>رسالة للعروسين<textarea disabled placeholder="اكتب رسالتك هنا..." /></label>
-            <button type="button" disabled>إرسال تأكيد الحضور ♡</button>
-            <small>نموذج معاينة — يتم تفعيل الإرسال بعد إنشاء الدعوة</small>
+            <label>{en ? "Name" : "الاسم"}<input disabled placeholder={en ? "Full name" : "الاسم بالكامل"} /></label>
+            <label>{en ? "Phone number" : "رقم الهاتف"}<input disabled placeholder={en ? "+201xxxxxxxxx" : "01xxxxxxxxx"} /></label>
+            <div className="invite-additions-choice"><span>{en ? "I’ll attend" : "سأحضر بإذن الله"}</span><span>{en ? "I can’t attend" : "أعتذر عن الحضور"}</span></div>
+            <label>{en ? "Number of guests" : "عدد الحضور"}<input disabled value="1" readOnly /></label>
+            <label>{en ? "A message for the couple" : "رسالة للعروسين"}<textarea disabled placeholder={en ? "Write your message..." : "اكتب رسالتك هنا..."} /></label>
+            <button type="button" disabled>{en ? "Send RSVP ♡" : "إرسال تأكيد الحضور ♡"}</button>
+            <small>{en ? "Preview only — responses are enabled after publishing." : "نموذج معاينة — يتم تفعيل الإرسال بعد إنشاء الدعوة"}</small>
           </form>
         ) : (
-          <p className="invite-additions-description">سيظهر نموذج تأكيد الحضور عند نشر الدعوة.</p>
+          <p className="invite-additions-description">{en ? "The RSVP form will appear after the invitation is published." : "سيظهر نموذج تأكيد الحضور عند نشر الدعوة."}</p>
         )}
       </section> : null}
 
@@ -110,7 +111,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
 }
 
 
-export function InviteClosingSections({ palette }: { palette?: { paper?: string; ink?: string; gold?: string; soft?: string } }) {
+export function InviteClosingSections({ palette, language = "ar" }: { palette?: { paper?: string; ink?: string; gold?: string; soft?: string }; language?: "ar" | "en" }) {
   const style = {
     "--add-paper": palette?.paper || "#fffaf5",
     "--add-ink": palette?.ink || "#633c47",
@@ -118,10 +119,10 @@ export function InviteClosingSections({ palette }: { palette?: { paper?: string;
     "--add-soft": palette?.soft || "#927b7f",
   } as CSSProperties
   return (
-    <div className="invite-additions invite-closing-only" style={style} dir="rtl" lang="ar">
+    <div className="invite-additions invite-closing-only" style={style} dir={en ? "ltr" : "rtl"} lang={language}>
       <section className="invite-additions-closing" aria-label="في انتظاركم">
-        <h2>في انتظاركم</h2>
-        <p>وجودكم وسطنا هو أجمل هدية لينا</p>
+        <h2>{en ? "We can’t wait to see you" : "في انتظاركم"}</h2>
+        <p>{en ? "Having you with us is the best gift." : "وجودكم وسطنا هو أجمل هدية لينا"}</p>
       </section>
     </div>
   )
