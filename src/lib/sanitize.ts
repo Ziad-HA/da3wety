@@ -33,6 +33,18 @@ function multiline(value: unknown, max: number, lines: number): string {
   return value.replace(/\r/g, "").split("\n").map((l) => text(l, 80)).filter(Boolean).slice(0, lines).join("\n").slice(0, max)
 }
 
+function validDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false
+  const parsed = new Date(`${value}T00:00:00.000Z`)
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+}
+
+function validTime(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\\d{2}:\\d{2}$/.test(value)) return false
+  const [hours, minutes] = value.split(":").map(Number)
+  return hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59
+}
+
 function coordinate(value: unknown, min: number, max: number): number | null {
   return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max ? value : null
 }
