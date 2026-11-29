@@ -9,7 +9,6 @@ import { useLanguage } from "../lib/language"
 const links = (en: boolean) => [
   { href: "/templates", label: en ? "Invitations" : "الدعوات" },
   { href: "/how", label: en ? "How it works" : "طريقة الاستخدام" },
-  { href: "/packages", label: en ? "Packages" : "الباقات" },
   { href: "/faq", label: en ? "FAQs" : "الأسئلة الشائعة" },
   { href: "/partners", label: en ? "Partners" : "شراكات" },
 ]
@@ -158,7 +157,6 @@ function Footer() {
             <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Quick links" : "روابط سريعة"}</p>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/templates">كل الدعوات</Link>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/how">طريقة الاستخدام</Link>
-            <Link className="text-[11px] leading-5 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/packages">الباقات</Link>
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/faq">الأسئلة الشائعة</Link>
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/partners">شراكات دعوتي</Link>
             <Link className="text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257]" to="/privacy">سياسة الخصوصية</Link>
@@ -241,9 +239,6 @@ function BottomNavigation() {
           </NavLink>
           <NavLink to="/templates" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
             <BottomIcon type="invite" /><span>{isEnglish ? "Invites" : "الدعوات"}</span>
-          </NavLink>
-          <NavLink to="/packages" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
-            <BottomIcon type="package" /><span>{isEnglish ? "Packages" : "الباقات"}</span>
           </NavLink>
           <NavLink to="/account" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
             <BottomIcon type="account" /><span>{isEnglish ? "Account" : "حسابي"}</span>
