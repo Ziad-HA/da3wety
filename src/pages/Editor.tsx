@@ -173,7 +173,7 @@ export function Editor() {
           </div>
           <div className="relative mx-auto w-[min(100%,300px)] sm:w-[min(100%,330px)]">
             {template.layout === "site" ? <a href={`/i/${encodeDraft(draft)}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
-            <PhonePreview><Invitation draft={draft} activeField={active} onSelect={setActive} /></PhonePreview>
+            <PhonePreview><Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} /></PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
             <span className="text-sm text-[#806b70]">{isEnglish ? "Average price per invitation" : "متوسط سعر الدعوة"}</span>
