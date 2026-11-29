@@ -9,7 +9,7 @@ import { useLanguage } from "../lib/language"
 export function Home() {
   const { isEnglish } = useLanguage()
   const last = readLast()
-  const heroDraft = { ...draftFor(getTemplate("magnolia-ivory")!), groom: "صالح", bride: "ندى", venue: "قصر رويال ماكسيم", date: "2026-12-17" }
+  const heroDraft = { ...draftFor(getTemplate("magnolia-ivory")!), groom: "محمد", bride: "ليلى", venue: "قصر رويال ماكسيم", date: "2026-12-17" }
 
   useEffect(() => {
     document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي — da3wety"
