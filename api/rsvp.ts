@@ -40,6 +40,8 @@ export default async function handler(req: Req, res: Res) {
     await db("rsvps?on_conflict=invite_id,phone", { method: "POST", body: { invite_id: id, ...response }, prefer: "resolution=merge-duplicates,return=minimal" })
     return send(res, 201, { ok: true })
   } catch (error) {
+    const message = error instanceof Error ? error.message : ""
+    if (message.includes("rsvp_list_full")) return send(res, 409, { error: "full" })
     console.error("rsvp", error)
     return send(res, 500, { error: "server" })
   }
