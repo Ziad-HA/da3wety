@@ -37,6 +37,29 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
     "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`,
   } as CSSProperties
 
+  if (template.id === "trial-envelope") {
+    return (
+      <article className="invite trial-envelope-card" style={{ ...vars, background: "linear-gradient(145deg,#fffefa 0%,#f7f0e5 100%)", color: "#51463b", minHeight: 640, position: "relative", overflow: "hidden", padding: "58px 30px", textAlign: "center", border: "1px solid #d8c39d", boxShadow: "inset 0 0 0 8px #fffdf8, inset 0 0 0 9px #d8c39d" }} dir={en ? "ltr" : "rtl"}>
+        <div aria-hidden="true" style={{ position: "absolute", inset: 22, border: "1px solid #d8c39d", pointerEvents: "none" }} />
+        <div aria-hidden="true" style={{ color: "#b99a68", fontSize: 30, letterSpacing: 10 }}>✧ ❦ ✧</div>
+        <div aria-hidden="true" style={{ margin: "36px auto 24px", width: 68, height: 68, display: "grid", placeItems: "center", borderRadius: "50%", border: "1px solid #c6a873", background: "radial-gradient(circle,#fffdf8,#eee2ce)", color: "#a98b58", fontSize: 28, boxShadow: "0 8px 24px #9b805322" }}>✦</div>
+        <p style={{ fontFamily: "var(--invite-font-en)", letterSpacing: ".24em", fontSize: 12, color: "#9b8058" }}>{en ? "YOU ARE INVITED" : "بكل الحب ندعوكم"}</p>
+        <p style={{ marginTop: 26, fontFamily: "var(--invite-font-ar)", color: "#8b7657", fontSize: 19 }}>{draft.hosts || (en ? "Together with their families" : "يتشرفان بدعوتكم")}</p>
+        <div style={{ marginTop: 30, display: "grid", gap: 4, justifyItems: "center", fontFamily: "var(--invite-font-ar)", fontSize: 40, lineHeight: 1.35, color: "#51463b" }}>
+          <Line field="groom" className="trial-envelope-name" active={activeField} onSelect={onSelect}>{draft.groom || "اسم العريس"}</Line>
+          <span style={{ color: "#b99a68", fontSize: 22 }}>و</span>
+          <Line field="bride" className="trial-envelope-name" active={activeField} onSelect={onSelect}>{draft.bride || "اسم العروسة"}</Line>
+        </div>
+        <p style={{ margin: "28px auto 0", maxWidth: 250, fontFamily: "var(--invite-font-ar)", fontSize: 16, lineHeight: 2, color: "#887966" }}>{draft.message || "لمشاركتنا أجمل لحظاتنا"}</p>
+        <div aria-hidden="true" style={{ margin: "34px auto 22px", width: 90, height: 1, background: "linear-gradient(90deg,transparent,#b99a68,transparent)" }} />
+        <p style={{ fontFamily: "var(--invite-font-en)", letterSpacing: ".12em", fontSize: 15, color: "#8b7657" }}>{draft.date ? new Date(draft.date + "T00:00:00").toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }) : "التاريخ"}</p>
+        <p style={{ marginTop: 10, fontFamily: "var(--invite-font-ar)", fontSize: 17 }}>{draft.time} · {draft.venue}</p>
+        <p style={{ marginTop: 8, fontFamily: "var(--invite-font-ar)", color: "#8b7657" }}>{draft.city}</p>
+        <div aria-hidden="true" style={{ marginTop: 34, color: "#b99a68", fontSize: 23 }}>❦</div>
+      </article>
+    )
+  }
+
   if (template.id === "magnolia-ivory") {
     return <MagnoliaCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
