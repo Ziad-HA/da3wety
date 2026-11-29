@@ -71,5 +71,5 @@ export const DATE_TOO_FAR_MESSAGE = "الطلب متاح للأفراح اللي
 export function isDateTooFar(date: string, now = new Date()) {
   const limit = new Date(now)
   limit.setMonth(limit.getMonth() + MAX_MONTHS_AHEAD)
-  return /^\\d{4}-\\d{2}-\\d{2}$/.test(date) && date > limit.toISOString().slice(0, 10)
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > limit.toISOString().slice(0, 10)
 }
