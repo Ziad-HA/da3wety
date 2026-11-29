@@ -8,10 +8,10 @@ import type { InviteDraft } from "../types"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
-const formatTime = (value: string) => {
+const formatTime = (value: string, language: "ar" | "en" = "ar") => {
   const [hour, minute] = value.split(":").map(Number)
   if (!Number.isFinite(hour) || !Number.isFinite(minute)) return value
-  return new Intl.DateTimeFormat("ar-EG", {
+  return new Intl.DateTimeFormat(language === "en" ? "en-US" : "ar-EG", {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -47,7 +47,7 @@ function downloadIcs(draft: InviteDraft) {
   URL.revokeObjectURL(url)
 }
 
-function Countdown({ draft }: { draft: InviteDraft }) {
+function Countdown({ draft, language = "ar" }: { draft: InviteDraft; language?: "ar" | "en" }) {
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -60,10 +60,10 @@ function Countdown({ draft }: { draft: InviteDraft }) {
 
   const left = Math.max(0, target - now)
   const cells: [number, string][] = [
-    [Math.floor(left / 86400000), "يوم"],
-    [Math.floor((left % 86400000) / 3600000), "ساعة"],
-    [Math.floor((left % 3600000) / 60000), "دقيقة"],
-    [Math.floor((left % 60000) / 1000), "ثانية"],
+    [Math.floor(left / 86400000), language === "en" ? "days" : "يوم"],
+    [Math.floor((left % 86400000) / 3600000), language === "en" ? "hours" : "ساعة"],
+    [Math.floor((left % 3600000) / 60000), language === "en" ? "minutes" : "دقيقة"],
+    [Math.floor((left % 60000) / 1000), language === "en" ? "seconds" : "ثانية"],
   ]
 
   return (
@@ -78,9 +78,10 @@ function Countdown({ draft }: { draft: InviteDraft }) {
   )
 }
 
-type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string; preview?: boolean }
+type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string; preview?: boolean; language?: "ar" | "en" }
 
-export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
+export function ChateauInvite({ draft, rsvp, preview = false, language = "ar" }: Props) {
+  const en = language === "en"
   const root = useRef<HTMLElement>(null)
   const style = {
     "--chx-paper": "#F5F2EA",
@@ -97,11 +98,11 @@ export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
   const [locationNotice, setLocationNotice] = useState("")
   async function shareLocation() {
     if (navigator.share) {
-      try { await navigator.share({ title: `موقع ${draft.venue}`, url: locationUrl }); setLocationNotice("تم فتح مشاركة اللوكيشن."); return }
+      try { await navigator.share({ title: `موقع ${draft.venue}`, url: locationUrl }); setLocationNotice(en ? "Location sharing opened." : "تم فتح مشاركة اللوكيشن."); return }
       catch { /* النسخ بديل المشاركة */ }
     }
-    try { await navigator.clipboard.writeText(locationUrl); setLocationNotice("تم نسخ رابط اللوكيشن.") }
-    catch { setLocationNotice("تعذر النسخ تلقائيًا. افتح رابط اللوكيشن وانسخه.") }
+    try { await navigator.clipboard.writeText(locationUrl); setLocationNotice(en ? "Location link copied." : "تم نسخ رابط اللوكيشن.") }
+    catch { setLocationNotice(en ? "Could not copy automatically. Open and copy the location link." : "تعذر النسخ تلقائيًا. افتح رابط اللوكيشن وانسخه.") }
   }
   async function copyLocation() {
     try { await navigator.clipboard.writeText(locationUrl); setLocationNotice("تم نسخ رابط اللوكيشن.") }
@@ -126,7 +127,7 @@ export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
   }, [])
 
   return (
-    <article ref={root} className="chx-site" style={style} dir="rtl" lang="ar">
+    <article ref={root} className="chx-site" style={style} dir={en ? "ltr" : "rtl"} lang={language}>
       <section className="chx-hero-card">
         <ChateauCard draft={draft} />
       </section>
@@ -136,15 +137,15 @@ export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
           <img src="/chateau/roses_top.jpg" alt="" className="chx-roses-bg" />
         </div>
         <div className="chx-countdown-content">
-          <span className="chx-kicker">فرحتنا تكمل بوجودكم</span>
-          <h2 className="chx-script-title">باقي على فرحتنا</h2>
+          <span className="chx-kicker">{en ? "Our joy is complete with you" : "فرحتنا تكمل بوجودكم"}</span>
+          <h2 className="chx-script-title">{en ? "Counting down to our day" : "باقي على فرحتنا"}</h2>
           {validDate ? (
             <>
-              <p className="chx-subhead">{formatArabicDate(draft.date)}</p>
-              <Countdown draft={draft} />
+              <p className="chx-subhead">{new Date(`${draft.date}T00:00:00`).toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" })}</p>
+              <Countdown draft={draft} language={language} />
             </>
           ) : (
-            <p className="chx-body-text">مستنيين اليوم اللي يجمعنا بيكم</p>
+            <p className="chx-body-text">{en ? "We can’t wait for the day that brings us together." : "مستنيين اليوم اللي يجمعنا بيكم"}</p>
           )}
           <div className="chx-lights-divider">
             <img src="/chateau/fairy_lights_strip.jpg" alt="" className="chx-lights-img" />
@@ -154,34 +155,34 @@ export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
 
       <section className="chx-sec chx-reveal chx-reception-sec chx-opening-sec">
         <div className="chx-reception-copy">
-          <span className="chx-kicker">بداية فرحتنا</span>
-          <p className="chx-body-text">{draft.opening || "ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها وجعل بينكم مودة ورحمة"}</p>
+          <span className="chx-kicker">{en ? "Our story begins" : "بداية فرحتنا"}</span>
+          <p className="chx-body-text">{draft.opening || (en ? "And among His signs is that He created for you spouses from among yourselves so that you may find comfort in them." : "ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها وجعل بينكم مودة ورحمة")}</p>
         </div>
       </section>
 
-      <PhotoMoments draft={draft} preview={preview} />
+      <PhotoMoments draft={draft} preview={preview} en={en} />
 
       <section className="chx-sec chx-reveal chx-reception-sec">
           <img src="/chateau/orangerie_illustration.jpg" alt="" className="chx-venue-illustration" />
           <div className="chx-reception-copy">
-            <span className="chx-kicker">مستنيينكم تشاركونا</span>
-            <h2 className="chx-script-title">ميعادنا ومكاننا</h2>
+            <span className="chx-kicker">{en ? "Join us for the celebration" : "مستنيينكم تشاركونا"}</span>
+            <h2 className="chx-script-title">{en ? "Date & venue" : "ميعادنا ومكاننا"}</h2>
             {validDate ? <p className="chx-body-text">{formatArabicDate(draft.date)}</p> : null}
-            {draft.time ? <p className="chx-time-display">{formatTime(draft.time)}</p> : null}
+            {draft.time ? <p className="chx-time-display">{formatTime(draft.time, language)}</p> : null}
             <p className="chx-body-meta">
-              {[draft.venue || "مكان الحفل", draft.venueAddress, draft.city].filter(Boolean).join(" — ")}
+              {[draft.venue || (en ? "Event venue" : "مكان الحفل"), draft.venueAddress, draft.city].filter(Boolean).join(" — ")}
             </p>
             {locationNotice ? <p className="chx-body-text" role="status">{locationNotice}</p> : null}
             <div className="chx-btn-row">
               {hasMap ? (
                 <>
-                  <a href={locationUrl} target="_blank" rel="noreferrer" className="chx-btn">فتح اللوكيشن ⌖</a>
-                  <button type="button" onClick={shareLocation} className="chx-btn">مشاركة اللوكيشن ↗</button>
-                  <button type="button" onClick={copyLocation} className="chx-btn">نسخ رابط اللوكيشن</button>
+                  <a href={locationUrl} target="_blank" rel="noreferrer" className="chx-btn">{en ? "Open location ⌖" : "فتح اللوكيشن ⌖"}</a>
+                  <button type="button" onClick={shareLocation} className="chx-btn">{en ? "Share location ↗" : "مشاركة اللوكيشن ↗"}</button>
+                  <button type="button" onClick={copyLocation} className="chx-btn">{en ? "Copy location link" : "نسخ رابط اللوكيشن"}</button>
                 </>
               ) : null}
               {validDate ? (
-                <button type="button" onClick={() => downloadIcs(draft)} className="chx-btn">＋ أضف الموعد إلى التقويم</button>
+                <button type="button" onClick={() => downloadIcs(draft)} className="chx-btn">{en ? "＋ Add to calendar" : "＋ أضف الموعد إلى التقويم"}</button>
               ) : null}
             </div>
             {hasMap ? <VenueMap draft={draft} /> : null}
@@ -191,8 +192,8 @@ export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
       {rsvp ? (
         <section className="chx-sec chx-reveal chx-rsvp-sec">
           <img src="/chateau/dove_rsvp.jpg" alt="" className="chx-dove-img" />
-          <h2 className="chx-script-title">تأكيد الحضور</h2>
-          <p className="chx-body-text">يسعدنا تأكيد حضوركم ومشاركتنا فرحتنا</p>
+          <h2 className="chx-script-title">{en ? "RSVP" : "تأكيد الحضور"}</h2>
+          <p className="chx-body-text">{en ? "Please let us know if you can join our celebration." : "يسعدنا تأكيد حضوركم ومشاركتنا فرحتنا"}</p>
           <div className="chx-rsvp-wrapper">{rsvp}</div>
         </section>
       ) : null}
