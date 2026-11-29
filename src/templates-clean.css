@@ -232,6 +232,19 @@ html body .bv-card .bv-name { font-size: 11cqw; font-weight: 700; line-height: 1
 .curtain-page .clean-share button { min-height: 44px; border: 1px solid #b8904f; border-radius: 999px; padding: 6px 22px; background: #4d101c; color: #f8efdc; cursor: pointer; }
 .curtain-page .photo-moments { width: 100%; }
 
+.curtain-showcase-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; background: #1c0509; }
+.curtain-showcase-inside { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.curtain-showcase-shade { position: absolute; inset: 45% 0 0; background: linear-gradient(180deg,transparent,rgba(18,5,10,.62)); pointer-events: none; }
+.curtain-showcase-label { position: absolute; right: 9px; bottom: 10px; z-index: 2; border: 1px solid rgba(240,211,154,.7); border-radius: 999px; padding: 5px 9px; background: rgba(35,8,17,.72); color: #f8e8c8; font: 700 10px/1.3 "El Messiri",sans-serif; backdrop-filter: blur(8px); }
+.curtain-showcase-intro { position: absolute; z-index: 3; top: 9px; left: 9px; width: 31%; aspect-ratio: 9/16; overflow: hidden; border: 2px solid rgba(255,250,241,.95); border-radius: 9px; background: #270b16; box-shadow: 0 5px 18px rgba(0,0,0,.35); }
+.curtain-showcase-intro > img,.curtain-showcase-fabric { display: block; width: 100%; height: 100%; object-fit: cover; }
+.curtain-showcase-fabric { position: relative; overflow: hidden; }
+.curtain-showcase-fabric .curtain-half { position: absolute; top: 0; bottom: 0; width: 52%; }
+.curtain-showcase-fabric .curtain-right { right: 0; }
+.curtain-showcase-fabric .curtain-left { left: 0; }
+.curtain-showcase-fabric .curtain-valance { position: absolute; top: 0; left: 0; right: 0; height: 18%; }
+.curtain-showcase-fabric img { position: absolute; bottom: 0; left: 0; width: 55%; }
+.curtain-showcase-intro > span { position: absolute; inset: auto 0 0; padding: 3px 1px; background: rgba(25,5,12,.72); color: #fff4df; text-align: center; font-size: 8px; font-weight: 700; }
 .curtain-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c0509; font-family: "Amiri", serif; }
 .curtain-thumb > img { width: 100%; height: 100%; object-fit: cover; }
 .curtain-roses { width: 44%; max-width: 230px; }
