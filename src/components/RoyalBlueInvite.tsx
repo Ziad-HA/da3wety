@@ -26,7 +26,7 @@ function RoyalCountdown({ draft, language = "ar" }: { draft: InviteDraft; langua
   ]
 
   return (
-    <div className="royal-count-grid" dir="rtl" aria-label="الوقت المتبقي على المناسبة">
+    <div className="royal-count-grid" dir={language === "en" ? "ltr" : "rtl"} aria-label={language === "en" ? "Time until the event" : "الوقت المتبقي على المناسبة"}>
       {units.map(([value, label, key]) => (
         <div className="royal-count-cell" key={key}>
           <strong>{String(value).padStart(2, "0")}</strong>
