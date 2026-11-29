@@ -6,7 +6,7 @@ const steps = [
   ["01", "اختار تصميمك", "تصفح الدعوات واختار التصميم المناسب للفرح أو الخطوبة."],
   ["02", "اكتب تفاصيل المناسبة", "ضيف الأسماء والتاريخ والميعاد والمكان، وشوف التعديلات في المعاينة مباشرة."],
   ["03", "راجع دعوتك", "اتأكد إن كل التفاصيل مكتوبة صح وإن شكل الدعوة مناسب قبل ما تكمل."],
-  ["04", "اختار الباقة وادفع", "حدد عدد الدعوات اللي محتاجها، وبعدها اتبع تعليمات الدفع في صفحة إتمام الطلب."],
+  ["04", "سجّل طلبك وادفع", "اختار وسيلة التحويل، وسجّل رقم العملية، وبعدها ابعت إيصال التحويل على واتساب. التفعيل بيتم بعد مراجعة الدفع يدويًا."],
   ["05", "استلم وشارك", "بعد تأكيد الطلب تقدر تستخدم الدعوة وتشاركها مع ضيوفك بالصورة أو بالرابط."],
 ]
 
@@ -22,7 +22,7 @@ export function How() {
       </section>
       <section className="mx-auto max-w-4xl px-4 py-12 md:py-16">
         <ol className="relative grid gap-4 before:absolute before:right-6 before:top-8 before:bottom-8 before:w-px before:bg-[#efd9df] sm:before:right-[3.45rem]">
-          {steps.map(([number, title, description], index) => <li key={number} className="flex gap-5 rounded-[26px] border border-[#f0dce1] bg-white p-5 md:gap-7 md:p-7"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#fff0f2] font-display text-lg text-[#b83b50]">{number}</div><div><h2 className="text-lg font-extrabold text-[#4a2d33]">{isEnglish ? ["Choose your design", "Add your event details", "Review your invitation", "Choose a package and pay", "Receive and share"][index] : title}</h2><p className="mt-2 leading-7 text-[#806b70]">{isEnglish ? ["Browse the invitations and choose the design that fits your wedding or engagement.", "Add the names, date, time and venue, and watch your edits appear in the preview.", "Make sure every detail is correct before continuing.", "Choose how many invitations you need, then follow the payment instructions at checkout.", "After your order is confirmed, share your invitation with guests using its image or link."][index] : description}</p></div></li>)}
+          {steps.map(([number, title, description], index) => <li key={number} className="flex gap-5 rounded-[26px] border border-[#f0dce1] bg-white p-5 md:gap-7 md:p-7"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#fff0f2] font-display text-lg text-[#b83b50]">{number}</div><div><h2 className="text-lg font-extrabold text-[#4a2d33]">{isEnglish ? ["Choose your design", "Add your event details", "Review your invitation", "Submit your order and pay", "Receive and share"][index] : title}</h2><p className="mt-2 leading-7 text-[#806b70]">{isEnglish ? ["Browse the invitations and choose the design that fits your wedding or engagement.", "Add the names, date, time and venue, and watch your edits appear in the preview.", "Make sure every detail is correct before continuing.", "Choose a transfer method, enter the transaction reference, and send the receipt on WhatsApp. Activation follows a manual payment review.", "After your order is confirmed, share your invitation with guests using its image or link."][index] : description}</p></div></li>)}
         </ol>
         <div className="mt-10 flex flex-wrap justify-center gap-3"><Link to="/templates" className="btn-gold">{isEnglish ? "Choose your design" : "ابدأ واختار تصميمك"}</Link><Link to="/packages" className="btn-ghost">{isEnglish ? "View packages" : "شوف الباقات"}</Link></div>
       </section>
