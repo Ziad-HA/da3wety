@@ -4,10 +4,9 @@ import { Invitation } from "../components/Invitation"
 import { IconBank, IconWallet } from "../components/Icons"
 import { DATE_TOO_FAR_MESSAGE, getPackage, isDateTooFar, isWalletMethodAvailable, site, walletsArePlaceholders } from "../config"
 import { getTemplate } from "../data"
-import { encodeDraft } from "../lib/codec"
 import { addInvite, createOrder, fetchDashboard, getHealth, type Health } from "../lib/api"
 import { money } from "../lib/format"
-import { clearDraft, consumePackageInvite, draftReady, makeOrderId, readActivePackage, readDraft, readOwnerToken, readSelectedPackage, writeLast, writeOwnerToken } from "../lib/storage"
+import { clearDraft, draftReady, makeOrderId, readDraft, readOwnerToken, readSelectedPackage, writeOwnerToken }
 import type { PayMethod } from "../types"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
@@ -21,17 +20,15 @@ export function Checkout() {
   const { isEnglish } = useLanguage()
   const navigate = useNavigate()
   const draft = readDraft()
-  const active = readActivePackage()
-  const activeBundle = active ? getPackage(active.packageId) : null
-  const continuing = Boolean(active && activeBundle && active.used < activeBundle.quantity)
   const [paidPkg, setPaidPkg] = useState("")
-  const bundle = paidPkg ? getPackage(paidPkg) : continuing && activeBundle ? activeBundle : getPackage(readSelectedPackage())
+  const [paidRemaining, setPaidRemaining] = useState(0)
+  const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
   const [health, setHealth] = useState<Health | null>(null)
   const [method, setMethod] = useState<PayMethod>("vodafone")
   const [paidToken, setPaidToken] = useState("")
   const [placedToken, setPlacedToken] = useState("")
   const [placedId, setPlacedId] = useState("")
-  const [orderId] = useState(() => continuing && active ? active.id : makeOrderId())
+  const [orderId] = useState(() => makeOrderId())
   const [refNo, setRefNo] = useState("")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -49,13 +46,13 @@ export function Checkout() {
     const token = readOwnerToken()
     if (!token) return
     let live = true
-    fetchDashboard(token).then((r) => { if (live && r.ok && r.data.order?.status === "paid" && r.data.remaining > 0) { setPaidToken(token); setPaidPkg(r.data.order.packageId) } })
+    fetchDashboard(token).then((r) => { if (live && r.ok && r.data.order?.status === "paid" && r.data.remaining > 0) { setPaidToken(token); setPaidPkg(r.data.order.packageId); setPaidRemaining(r.data.remaining) } })
     return () => { live = false }
   }, [])
   if (!draft || !draftReady(draft)) return <Navigate to="/templates" replace />
   const template = getTemplate(draft.templateId)!
 
-  const cont = continuing || Boolean(paidToken)
+  const cont = Boolean(paidToken)
   const dbOn = Boolean(health?.db)
   const tooFar = isDateTooFar(draft.date)
   const methodsShown = methods.filter((m) => isWalletMethodAvailable(m.id as "vodafone" | "instapay"))
@@ -116,7 +113,7 @@ export function Checkout() {
   }
 
   const destination = method === "instapay" ? site.instapay : site.vodafoneCash
-  const remainingAfterThis = paidToken ? "" : bundle.quantity - (cont && active ? active.used + 1 : 1)
+  const remainingAfterThis = paidToken ? Math.max(0, paidRemaining - 1) : 0
 
   return (
     <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="mx-auto max-w-5xl px-3 pb-28 pt-6 sm:px-4 sm:py-10 md:py-14">
@@ -145,7 +142,7 @@ export function Checkout() {
               <strong className="text-xl text-[#08745d]">{money(bundle.price)}</strong>
             </div>
             <p className="mt-2 text-sm text-[#806b70]">
-              {cont && active && !paidToken ? (isEnglish ? `You’ve used ${active.used} of ${bundle.quantity} invitations — this is number ${active.used + 1}.` : `استخدمت ${active.used} من ${bundle.quantity} دعوة — الدعوة دي رقم ${active.used + 1}.`) : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
+              {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
             </p>
           </div>
 
