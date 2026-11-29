@@ -1,10 +1,53 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+import type { Session } from "@supabase/supabase-js"
 import { Link } from "react-router-dom"
 import { useLanguage } from "../lib/language"
+import { supabase } from "../lib/supabase"
 
 export function Auth() {
   const { isEnglish } = useLanguage()
-  useEffect(() => { document.title = isEnglish ? "Your account — Da3wety" : "حسابك — دعوتي" }, [isEnglish])
+  const [session, setSession] = useState<Session | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
+
+  useEffect(() => {
+    document.title = isEnglish ? "Your account — Da3wety" : "حسابك — دعوتي"
+  }, [isEnglish])
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession)
+    })
+    return () => subscription.unsubscribe()
+  }, [])
+
+  async function signInWithGoogle() {
+    if (!supabase) {
+      setError(isEnglish ? "Sign-in is not configured yet. Please try again later." : "إعداد تسجيل الدخول لسه مش مكتمل. جرّب تاني بعد شوية.")
+      return
+    }
+    setLoading(true)
+    setError("")
+    const { error: signInError } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth`,
+        queryParams: { prompt: "select_account" },
+      },
+    })
+    if (signInError) {
+      setError(isEnglish ? signInError.message : "حصلت مشكلة أثناء بدء تسجيل الدخول. جرّب مرة تانية.")
+      setLoading(false)
+    }
+  }
+
+  async function signOut() {
+    if (!supabase) return
+    const { error: signOutError } = await supabase.auth.signOut()
+    if (signOutError) setError(isEnglish ? signOutError.message : "تعذر تسجيل الخروج، حاول مرة تانية.")
+  }
 
   return (
     <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="min-h-[75vh] px-4 py-10 sm:py-16">
@@ -13,11 +56,22 @@ export function Auth() {
           <span className="text-4xl text-[#b83b50]">♡</span>
           <p className="mt-2 text-[11px] font-extrabold tracking-[.22em] text-[#b36a78]">DA3WETY ACCOUNT</p>
           <h1 className="mt-2 font-display text-3xl text-[#4a2d33]">{isEnglish ? "Sign in to Da3wety" : "حسابك في دعوتي"}</h1>
-          <p className="mt-2 text-sm leading-7 text-[#806b70]">{isEnglish ? "Account sign-in is being prepared. You can still create invitations and manage your order using your private dashboard link." : "تسجيل الحسابات بيتجهّز حاليًا. تقدر لسه تعمل دعوتك وتتابع طلبك من خلال لينك لوحة الطلب الخاص بيك."}</p>
+          <p className="mt-2 text-sm leading-7 text-[#806b70]">{isEnglish ? "Sign in with Google to access your account." : "سجّل دخولك باستخدام Google للوصول لحسابك."}</p>
         </div>
         <div className="grid gap-3 p-5 sm:p-8">
-          <button type="button" disabled className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-[#faf8f7] px-5 text-sm font-bold text-[#806b70] opacity-80"><span className="grid h-6 w-6 place-items-center rounded-full bg-white font-extrabold text-[#4285F4] shadow-sm">G</span>{isEnglish ? "Continue with Google — coming soon" : "المتابعة باستخدام Google — قريبًا"}</button>
-          <Link to="/account" className="btn-gold grid min-h-12 w-full place-items-center">{isEnglish ? "Open my orders" : "افتح طلباتي"}</Link>
+          {session ? (
+            <>
+              <p className="text-center text-sm font-bold text-[#4a2d33]">{isEnglish ? "Signed in as" : "تم تسجيل الدخول باسم"}<br /><span dir="ltr" className="mt-1 inline-block font-medium">{session.user.email}</span></p>
+              <button type="button" onClick={signOut} className="flex min-h-12 items-center justify-center rounded-full border border-[#eadfe1] px-5 text-sm font-bold text-[#806b70]">{isEnglish ? "Sign out" : "تسجيل الخروج"}</button>
+              <Link to="/account" className="btn-gold grid min-h-12 w-full place-items-center">{isEnglish ? "Open my orders" : "افتح طلباتي"}</Link>
+            </>
+          ) : (
+            <button type="button" onClick={signInWithGoogle} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-white px-5 text-sm font-bold text-[#4a2d33] transition hover:bg-[#fff7f8] disabled:cursor-wait disabled:opacity-60">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-white font-extrabold text-[#4285F4] shadow-sm">G</span>
+              {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Google" : "المتابعة باستخدام Google")}
+            </button>
+          )}
+          {error ? <p role="alert" className="text-center text-sm font-bold text-red-700">{error}</p> : null}
           <Link to="/templates" className="text-center text-sm font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Browse invitations" : "تصفح الدعوات"}</Link>
         </div>
       </section>
