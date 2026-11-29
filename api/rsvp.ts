@@ -27,16 +27,16 @@ export default async function handler(req: Req, res: Res) {
     const orders = await db<OrderRow[]>(`orders?id=${eq(invite.order_id)}&select=status,expires_at`)
     if (orders[0]?.status !== "paid") return send(res, 403, { error: "inactive" })
     if (!orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return send(res, 410, { error: "expired" })
-    const count = await db<Pick<RsvpRow, "id">[]>(`rsvps?invite_id=${eq(id)}&select=id&limit=1000`)
-    if (count.length >= 1000) return send(res, 409, { error: "full" })
-
     // رقم الهاتف يحدد رد الضيف لنفس الدعوة؛ إعادة الإرسال تحدّث الرد بدل تكراره.
+    // نبحث عن الرد السابق قبل حدّ السعة حتى يظل الضيف قادرًا على تعديل رده عند امتلاء القائمة.
     const existing = await db<Pick<RsvpRow, "id">[]>(`rsvps?invite_id=${eq(id)}&phone=${eq(phone)}&select=id&limit=1`)
     const response = { name, phone, attending, guests, note: note || null }
     if (existing[0]) {
       await db(`rsvps?id=${eq(String(existing[0].id))}`, { method: "PATCH", body: response, prefer: "return=minimal" })
       return send(res, 200, { ok: true, updated: true })
     }
+    const count = await db<Pick<RsvpRow, "id">[]>(`rsvps?invite_id=${eq(id)}&select=id&limit=1000`)
+    if (count.length >= 1000) return send(res, 409, { error: "full" })
     await db("rsvps", { method: "POST", body: { invite_id: id, ...response }, prefer: "return=minimal" })
     return send(res, 201, { ok: true })
   } catch (error) {
