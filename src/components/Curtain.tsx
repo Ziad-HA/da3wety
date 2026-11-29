@@ -6,8 +6,7 @@ type CurtainTheme = { video?: string; poster: string; intro?: { video: string; p
 
 export const curtainThemes: Partial<Record<TemplateId, CurtainTheme>> = {
   "burgundy-velvet": { video: "/curtain/burgundy.mp4", poster: "/curtain/burgundy.jpg" },
-  // لسه ناقص فيديو العرسان: لما يوصل يتحط في video وتتغير poster لأول لقطة منه
-  "pearl-shell": { poster: "/curtain/pearl-end.jpg", intro: { video: "/curtain/pearl-open.mp4", poster: "/curtain/pearl-closed.jpg" } },
+  "pearl-shell": { video: "/curtain/pearl-couple.mp4", poster: "/curtain/pearl-couple.jpg", intro: { video: "/curtain/pearl-open.mp4", poster: "/curtain/pearl-closed.jpg" } },
 }
 
 const OPEN_MS = 1800

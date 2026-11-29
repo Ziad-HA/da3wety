@@ -214,6 +214,7 @@ const activeTemplateIds = new Set<TemplateId>([
   "burgundy-velvet",
   "magnolia-ivory",
   "trial-envelope",
+  "pearl-shell",
 ])
 export const activeTemplates = templates.filter((template) => activeTemplateIds.has(template.id))
 
