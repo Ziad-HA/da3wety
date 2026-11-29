@@ -28,6 +28,17 @@ create table if not exists public.invite_opens (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.saved_designs (
+  id uuid primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  title text not null default 'تصميم محفوظ',
+  template_id text not null,
+  draft jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint saved_designs_draft_size check (pg_column_size(draft) <= 150000)
+);
+
 create table if not exists public.rsvps (
   id bigint generated always as identity primary key,
   invite_id text not null references public.invites(id) on delete cascade,
@@ -43,14 +54,16 @@ create index if not exists orders_status_idx on public.orders (status);
 create index if not exists invites_order_id_idx on public.invites (order_id);
 create index if not exists rsvps_invite_id_created_at_idx on public.rsvps (invite_id, created_at desc);
 create index if not exists invite_opens_invite_id_created_at_idx on public.invite_opens (invite_id, created_at desc);
+create index if not exists saved_designs_user_updated_idx on public.saved_designs (user_id, updated_at desc);
 
 alter table public.orders enable row level security;
 alter table public.invites enable row level security;
 alter table public.rsvps enable row level security;
 alter table public.invite_opens enable row level security;
+alter table public.saved_designs enable row level security;
 
-revoke all on table public.orders, public.invites, public.rsvps, public.invite_opens from anon, authenticated;
-grant all on table public.orders, public.invites, public.rsvps, public.invite_opens to service_role;
+revoke all on table public.orders, public.invites, public.rsvps, public.invite_opens, public.saved_designs from anon, authenticated;
+grant all on table public.orders, public.invites, public.rsvps, public.invite_opens, public.saved_designs to service_role;
 grant usage, select on sequence public.rsvps_id_seq, public.invite_opens_id_seq to service_role;
 
 -- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
