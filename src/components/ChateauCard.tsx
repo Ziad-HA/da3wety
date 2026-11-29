@@ -1,4 +1,3 @@
-import { formatArabicDate } from "../lib/format"
 import type { InviteDraft } from "../types"
 
 /** كارت قصر ڤاليري: نفس المكوّن من جوه ومن برا. */
