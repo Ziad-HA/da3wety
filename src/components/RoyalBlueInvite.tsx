@@ -1,6 +1,5 @@
 import { PhotoMoments } from "./PhotoMoments"
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
-import { formatArabicDate, formatArabicTime } from "../lib/format"
 import { Invitation } from "./Invitation"
 import { VenueMap } from "./VenueMap"
 import { mapLink } from "../lib/maps"
