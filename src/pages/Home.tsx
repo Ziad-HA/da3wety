@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, type CSSProperties } from "react"
 import { Link } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { InviteThumb } from "../components/InviteThumb"
@@ -72,7 +72,7 @@ export function Home() {
           </div>
           <nav className="da3-orbit mx-auto mt-7" aria-label={isEnglish ? "Explore Da3wety" : "استكشف دعوتي"}>
             <div className="da3-orbit-halo" aria-hidden="true" />
-            <div className="da3-orbit-track" aria-hidden="true" />
+            <div className="da3-orbit-track">
             {[
               { label: isEnglish ? "Templates" : "التصميمات", icon: "✿", to: "/templates", tone: "rose" },
               { label: isEnglish ? "Packages" : "الباقات", icon: "◇", to: "/packages", tone: "gold" },
@@ -80,13 +80,14 @@ export function Home() {
               { label: isEnglish ? "FAQ" : "الأسئلة الشائعة", icon: "?", to: "/faq", tone: "lavender" },
               { label: isEnglish ? "Live preview" : "معاينة دعوة", icon: "♡", to: "/preview/magnolia-ivory", tone: "blush" },
             ].map((item, index) => (
-              <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * 72}deg` } as React.CSSProperties}>
+              <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * 72}deg` } as CSSProperties}>
                 <Link to={item.to} className={`da3-orbit-chip da3-orbit-${item.tone}`}>
                   <span className="da3-orbit-icon" aria-hidden="true">{item.icon}</span>
                   <span>{item.label}</span>
                 </Link>
               </div>
             ))}
+            </div>
             <Link to="/templates" className="da3-orbit-center" aria-label={isEnglish ? "Explore all invitation templates" : "استكشف كل تصميمات الدعوات"}>
               <span className="da3-orbit-center-mark">د</span>
               <span className="da3-orbit-center-name">دعوتي</span>
