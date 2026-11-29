@@ -5,7 +5,7 @@ export const site = {
   whatsapp: "201276390301",
   email: "zh.nobii@gmail.com",
   vodafoneCash: "01098616961",
-  instapay: "da3wetna@instapay",
+  instapay: "@z.nobii99",
 }
 
 export type PackageId = "single" | "basic" | "plus" | "premium"
