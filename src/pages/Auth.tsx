@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react"
 import type { Session } from "@supabase/supabase-js"
-import { Link } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
 
 export function Auth() {
   const { isEnglish } = useLanguage()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const returnTo = searchParams.get("return")
+  const safeReturn = returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/account"
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -16,12 +20,16 @@ export function Auth() {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      if (data.session && returnTo) navigate(safeReturn, { replace: true })
+    })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession)
+      if (nextSession && returnTo) navigate(safeReturn, { replace: true })
     })
     return () => subscription.unsubscribe()
-  }, [])
+  }, [navigate, returnTo, safeReturn])
 
   async function signInWith(provider: "google" | "facebook") {
     if (!supabase) {
@@ -33,7 +41,7 @@ export function Auth() {
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth`,
+        redirectTo: `${window.location.origin}/auth?return=${encodeURIComponent(safeReturn)}`,
         ...(provider === "google" ? { queryParams: { prompt: "select_account" } } : {}),
       },
     })
