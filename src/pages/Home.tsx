@@ -31,7 +31,7 @@ export function Home() {
               <span className="block text-[#a94e62]">{isEnglish ? "for your love story." : "قد قصة حبكم."}</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-[#806b70] sm:mt-6 sm:text-base sm:leading-9 md:mx-0">
-              {isEnglish ? "Send every guest a personal invitation with their name, your venue, WhatsApp sharing and an RSVP button. Bring every detail of your day closer to the people you love." : "ابعت لكل ضيف دعوة خاصة بيه — بيفتحها باسمه، تتشارك على واتساب، فيها مكان الفرح وزر تأكيد الحضور. وخلي تفاصيل يومكم أقرب لكل اللي بتحبوهم."}
+              {isEnglish ? "Share one invitation link with all your guests, with your venue, WhatsApp sharing and an RSVP button. Bring every detail of your day closer to the people you love." : "شارك لينك دعوة واحد مع كل ضيوفك على واتساب، وفيه مكان الفرح وزر تأكيد الحضور. وخلي تفاصيل يومكم أقرب لكل اللي بتحبوهم."}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
               <Link to="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#a94e62] px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(169,78,98,.22)] transition hover:-translate-y-0.5 hover:bg-[#913e52]">{isEnglish ? "Create your invitation" : "اعمل دعوتك"} <span className="mr-3">←</span></Link>
@@ -53,10 +53,10 @@ export function Home() {
               </div>
             </div>
             <div className="absolute -left-1 top-[17%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-left-2 sm:px-4">
-              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Layla opened the invite" : "سلمى فتحت الدعوة"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "2 seconds ago" : "من ثانيتين"}</p>
+              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Invitation link ready to share" : "لينك الدعوة جاهز للمشاركة"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "Ready to share" : "جاهز للمشاركة"}</p>
             </div>
             <div className="absolute -right-1 bottom-[15%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-right-3 sm:px-4">
-              <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
+              <p className="text-[10px] font-semibold text-[#b58d96]">{isEnglish ? "Illustrative preview" : "مثال توضيحي"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
             </div>
           </div>
         </div>
@@ -70,8 +70,8 @@ export function Home() {
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-14 sm:grid-cols-3 sm:gap-6">
           {[
             ["01", "صمم دعوتك", "ارفع صورتكم، اكتب التاريخ والمكان، وضيف كلمتين من القلب. وشوف الدعوة بتتركب قدامك في المعاينة."],
-            ["02", "ابعت لكل ضيف لينك خاص", "كل ضيف بيفتح دعوة بترحب بيه باسمه. اتشارك على واتساب بضغطة واحدة — من غير أبليكيشن."],
-            ["03", "تابع مين جاي", "شوف اللي فاتح الدعوة واللي رد لحظة بلحظة. وعدد المؤكدين بيزيد كل ما حد يقول حاضر."],
+            ["02", "شارك لينك الدعوة", "كل الضيوف يقدروا يفتحوا نفس الدعوة ويردوا على الحضور. شاركها على واتساب بضغطة واحدة — من غير أبليكيشن."],
+            ["03", "تابع مين جاي", "تابع ردود الحضور والرسائل، واعرف عدد المؤكدين والضيوف اللي هيشاركوك فرحتك."],
           ].map(([number,title,description], index) => (
             <article key={number} className={`border-t border-[#dfc5c9] px-1 pb-3 pt-4 sm:pt-6 ${index === 2 ? "col-span-2 mx-auto w-full max-w-[calc(50%-0.5rem)] sm:col-span-1 sm:max-w-none" : ""}`}>
               <p className="font-latin text-4xl text-[#bd8792]">{number}</p>
@@ -115,7 +115,7 @@ export function Home() {
                 <p className="text-[11px] text-[#a67a7e]">أنت مدعو</p><p className="mt-2 font-display text-2xl text-[#87475a]">صالح & ندى</p><p className="mt-2 text-[11px] text-[#9a7c80]">إلى خالد</p><p className="mt-3 border-t border-[#eadcda] pt-3 text-[11px] text-[#9a7c80]">اضغط لفتح الدعوة</p>
               </div>
             </div>
-            <p className="text-[11px] font-bold text-[#b36a78]">1 · دعوة لكل ضيف</p><h3 className="mt-2 text-lg font-extrabold text-[#493139]">متخصصة لكل ضيف.</h3><p className="mt-2 text-xs leading-8 text-[#806b70] sm:text-sm">دعوة خاصة، لكل ضيف لوحده. رحّب بضيوفك بطريقة شخصية وخلي مشاركة الدعوة سهلة من أول رسالة.</p>
+            <p className="text-[11px] font-bold text-[#b36a78]">1 · مشاركة سهلة</p><h3 className="mt-2 text-lg font-extrabold text-[#493139]">لينك واحد لكل ضيوفك.</h3><p className="mt-2 text-xs leading-8 text-[#806b70] sm:text-sm">شارك نفس الدعوة مع كل ضيوفك، وتابع ردودهم من لوحة إدارة المعازيم بسهولة.</p>
           </article>
           <article className="rounded-[1.7rem] bg-[#faf3f1] p-6 sm:p-8">
             <div className="mb-7 flex min-h-40 items-center justify-center rounded-2xl border border-[#eadcda] bg-white p-5">

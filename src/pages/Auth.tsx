@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react"
 import type { Session } from "@supabase/supabase-js"
-import { Link } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
 
 export function Auth() {
   const { isEnglish } = useLanguage()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const returnTo = searchParams.get("return")
+  const safeReturn = returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/account"
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -16,12 +20,16 @@ export function Auth() {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      if (data.session && returnTo) navigate(safeReturn, { replace: true })
+    })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession)
+      if (nextSession && returnTo) navigate(safeReturn, { replace: true })
     })
     return () => subscription.unsubscribe()
-  }, [])
+  }, [navigate, returnTo, safeReturn])
 
   async function signInWith(provider: "google" | "facebook") {
     if (!supabase) {
@@ -33,7 +41,7 @@ export function Auth() {
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth`,
+        redirectTo: `${window.location.origin}/auth?return=${encodeURIComponent(safeReturn)}`,
         ...(provider === "google" ? { queryParams: { prompt: "select_account" } } : {}),
       },
     })
@@ -57,7 +65,7 @@ export function Auth() {
       <section className="w-full max-w-[460px] overflow-hidden rounded-[32px] border border-white/90 bg-white/90 shadow-[0_24px_80px_rgba(91,43,57,.12)] backdrop-blur">
         <div className="px-6 pb-7 pt-9 text-center sm:px-10 sm:pt-11">
           <div className="mx-auto grid h-[76px] w-[76px] place-items-center rounded-[25px] border border-[#f3dce2] bg-[linear-gradient(145deg,#fff7f8,#fff0f2)] shadow-[0_8px_24px_rgba(184,50,80,.10)]">
-            <img src="/logo%20da3wety.jpg" alt="دعوتي" className="h-14 w-14 rounded-2xl object-contain" />
+            <img src="/brand/da3wety-logo.jpg" alt="دعوتي" className="h-14 w-14 rounded-2xl object-contain" />
           </div>
           <p className="mt-5 text-[10px] font-extrabold tracking-[.28em] text-[#b46b7a]">DA3WETY · YOUR SPECIAL DAY</p>
           <h1 className="mt-3 font-display text-[30px] font-bold leading-tight text-[#482a32] sm:text-[34px]">

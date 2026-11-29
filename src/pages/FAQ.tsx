@@ -7,9 +7,10 @@ import { useLanguage } from "../lib/language"
 const englishFaqs = [
   { q: "What is a digital invitation?", a: "A ready-made design you can customize with names, date and venue, then share as a link or story image." },
   { q: "Do I need to wait for someone to edit it?", a: "No. You enter the details yourself and see your edits in the preview." },
-  { q: "How can I pay?", a: "Manual wallet transfer is currently available. Send your transfer receipt and order number on WhatsApp; activation follows a manual review." },
-  { q: "Can I send the invitation to more than one guest?", a: "Yes. Share the invitation link with as many guests as you like. Each guest can open the same invitation." },
-  { q: "What if I enter a name incorrectly?", a: "You can edit freely before payment. After activation, contact support if you need a change." },
+  { q: "How can I pay?", a: "Transfer by Vodafone Cash or InstaPay, then upload an image or PDF receipt from your order page. Activation follows manual payment review." },
+  { q: "Can I send the invitation to more than one guest?", a: "Yes. Share the same invitation link with as many guests as you like. Each guest can RSVP from that page." },
+  { q: "What if I enter a name incorrectly?", a: "Before activation, you can edit the details. After activation, you can change the event date only; the couple names stay fixed. Contact support for other changes." },
+  { q: "Can I change the event date after activation?", a: "Yes. You can update the event date from your order dashboard. The couple names cannot be changed after activation." },
   { q: "Can I share the invitation on WhatsApp Status?", a: "Yes. Download the invitation image and share it as a story, or send the invitation link directly." },
 ]
 

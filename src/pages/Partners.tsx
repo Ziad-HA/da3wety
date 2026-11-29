@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { Link } from "react-router-dom"
-import { site } from "../config"
+import { partnerPackages, site } from "../config"
 import { useLanguage } from "../lib/language"
 
 const partnerTypes = [
@@ -47,7 +47,40 @@ export function Partners() {
         </div>
       </section>
 
-      <section className="bg-[#fff7f7] px-4 py-12 sm:py-16">
+
+      <section className="bg-[#fffaf9] px-4 py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <p className="text-xs font-bold text-[#b36a78]">{isEnglish ? "PARTNER-ONLY RATES" : "أسعار خاصة بالشركاء"}</p>
+            <h2 className="mt-2 font-display text-2xl text-[#4a2d33] sm:text-4xl">{isEnglish ? "Packages for Da3wety partners" : "باقات المتقدمة والاحترافية للشركاء"}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-xs leading-7 text-[#806b70] sm:text-sm">{isEnglish ? "These rates are reserved for approved partners. Contact us to confirm your partnership and activate a package." : "الأسعار دي مخصصة للشركاء بعد الاتفاق وتأكيد الشراكة. تواصل معانا لتفعيل الباقة."}</p>
+          </div>
+          <div className="mx-auto mt-7 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {partnerPackages.map((item) => {
+              const partnerMessage = isEnglish
+                ? `Hello, I’m a Da3wety partner and would like to activate the ${item.name} — ${item.quantity} invitations for ${item.price} EGP.`
+                : `السلام عليكم، أنا شريك مع دعوتي وعايز أفعّل ${item.name} — عدد ${item.quantity} دعوة بسعر ${item.price} جنيه.`
+              return (
+                <article key={item.id} className="flex flex-col rounded-3xl border border-[#ead2d6] bg-white p-5 shadow-[0_8px_24px_rgba(115,65,77,.05)] sm:p-7">
+                  <span className="w-fit rounded-full bg-[#fff0f2] px-3 py-1.5 text-[11px] font-bold text-[#a64257]">{isEnglish ? "Approved partners only" : "للشركاء المعتمدين فقط"}</span>
+                  <h3 className="mt-4 text-lg font-extrabold text-[#4a2d33]">{isEnglish ? (item.id === "partner-plus" ? "Advanced package" : "Professional package") : item.name}</h3>
+                  <p className="mt-2 text-xs leading-6 text-[#806b70]">{isEnglish ? (item.id === "partner-plus" ? "9 independent invitations." : "50 independent invitations.") : item.description}</p>
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="font-display text-3xl font-bold text-[#a64257]">{item.price}</span>
+                    <span className="text-xs font-bold text-[#806b70]">{isEnglish ? "EGP" : "ج.م"}</span>
+                  </div>
+                  <p className="mt-1 text-xs font-bold text-[#4a2d33]">{item.quantity} {isEnglish ? "invitations" : "دعوة مستقلة"}</p>
+                  <div className="mt-4 flex-1 border-t border-[#f0dce1] pt-3">
+                    {item.features.map((feature) => <p key={feature} className="mt-2 flex gap-2 text-xs leading-6 text-[#665258]"><span className="text-[#b83b50]">✓</span><span>{isEnglish ? (item.id === "partner-plus" ? "Create and customize 9 invitations independently" : "Create and customize 50 invitations independently") : feature}</span></p>)}
+                  </div>
+                  <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(partnerMessage)}`} target="_blank" rel="noreferrer" className="btn-gold mt-5 min-h-11 justify-center px-5">{isEnglish ? "Activate through WhatsApp →" : "اطلب تفعيل الباقة ←"}</a>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+\n      <section className="bg-[#fff7f7] px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
             <p className="text-xs font-bold text-[#b36a78]">{isEnglish ? "HOW IT WORKS" : "ببساطة"}</p>

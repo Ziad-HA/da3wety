@@ -1,13 +1,16 @@
 import type { InviteDraft } from "../types"
+import type { Session } from "@supabase/supabase-js"
 
 export type Health = { db: boolean; paymob: boolean }
+export type LinkedOrder = { id: string; owner_token: string; package_id: string; status: string; created_at: string; amount: number; quantity: number }
+export type SavedDesign = { id: string; title: string; template_id: string; draft: InviteDraft; created_at: string; updated_at: string }
 
 export type Rsvp = { id: number; name: string; phone: string; attending: boolean; guests: number; note: string | null; createdAt: string }
 export type DashboardInvite = {
   id: string
   draft: InviteDraft
   createdAt: string
-  summary: { replies: number; attending: number; declined: number; guests: number }
+  summary: { replies: number; attending: number; declined: number; guests: number; opens: number; lastOpenedAt: string | null }
   rsvps: Rsvp[]
 }
 export type Dashboard = {
@@ -15,9 +18,12 @@ export type Dashboard = {
   remaining: number
   invites: DashboardInvite[]
 }
+export const updateInviteDate = (token: string, inviteId: string, date: string) =>
+  call<{ ok?: boolean; error?: string; expiresAt?: string }>("/api/invite-date", { method: "POST", json: { ownerToken: token, inviteId, date } })
+
 export type AdminOrder = {
   id: string; ownerToken: string; packageId: string; amount: number; method: string; status: "pending" | "paid" | "rejected"
-  refNo: string | null; createdAt: string; paidAt: string | null
+  refNo: string | null; createdAt: string; paidAt: string | null; receiptUrl: string | null
   invites: { id: string; draft: InviteDraft }[]
 }
 
@@ -49,8 +55,26 @@ export const createOrder = (payload: { draft: InviteDraft; packageId: string; me
 
 export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?token=${encodeURIComponent(token)}`)
 
+export const linkOrderToAccount = (session: Session, ownerToken: string) =>
+  call<{ ok?: boolean; orderId?: string; error?: string }>("/api/account", { method: "POST", json: { ownerToken }, headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const fetchLinkedOrders = (session: Session) =>
+  call<{ orders: LinkedOrder[]; error?: string }>("/api/account", { headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const fetchSavedDesigns = (session: Session) =>
+  call<{ designs: SavedDesign[]; error?: string }>("/api/designs", { headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const saveSavedDesign = (session: Session, design: { id: string; draft: InviteDraft }) =>
+  call<{ ok?: boolean; id?: string; error?: string }>("/api/designs", { method: "POST", json: { ...design, title: [design.draft.groom, design.draft.bride].filter(Boolean).join(" و ") || "تصميم محفوظ" }, headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const deleteSavedDesign = (session: Session, id: string) =>
+  call<{ ok?: boolean; error?: string }>("/api/designs", { method: "DELETE", json: { id }, headers: { Authorization: `Bearer ${session.access_token}` } })
+
 export const addInvite = (token: string, draft: InviteDraft) =>
   call<{ inviteId: string; remaining: number; error?: string }>("/api/invites", { method: "POST", json: { token, draft } })
+
+export const recordInviteOpen = (inviteId: string) =>
+  call<{ ok?: boolean; error?: string }>("/api/open", { method: "POST", json: { inviteId } })
 
 export const fetchInvite = (id: string) =>
   call<{ status: "ready" | "pending" | "expired"; inviteId?: string; draft?: InviteDraft }>(`/api/invites?id=${encodeURIComponent(id)}`)
