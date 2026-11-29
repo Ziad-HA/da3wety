@@ -106,3 +106,13 @@ body:has(.site-romance) { background: #fbe9e7; }
 .vaux-overlay-title { font-family: "Gulzar", "Aref Ruqaa", serif !important; font-weight: 400; line-height: 1.9; }
 .estate-hero .estate-hero-line { margin: 0; max-width: 66%; text-align: center; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700; font-size: 4.7cqw; line-height: 1.6; color: #8b2c48; }
 .estate-hero .vaux-hero-hosts { max-width: 64%; font-size: 3.1cqw; letter-spacing: 0; line-height: 1.6; }
+
+/* تاريخ ومكان كارت قصر الدير */
+.estate-card { container-type: inline-size; }
+.estate-card .estate-when { position: absolute; z-index: 1; top: 47%; left: 22%; right: 22%; display: flex; flex-direction: column; align-items: center; gap: 1cqw; text-align: center; color: #6e1c34; font-family: "Amiri", serif; }
+.estate-card .estate-when p { margin: 0; }
+.estate-date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 3.5cqw; width: 100%; }
+.estate-date span { padding: .8cqw 0; border-block: 1px solid rgba(139,44,72,.35); font-size: 4.2cqw; line-height: 1.5; white-space: nowrap; }
+.estate-date strong { font-size: 12.5cqw; font-weight: 700; line-height: 1.15; }
+.estate-card .estate-weekday { font-size: 4.2cqw; line-height: 1.4; }
+.estate-card .estate-venue { font-size: 3.4cqw; line-height: 1.55; color: #8c4b5e; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
