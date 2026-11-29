@@ -7,7 +7,10 @@ import { invitePath } from "../lib/codec"
 import { useLanguage } from "../lib/language"
 
 function csv(invite: DashboardInvite) {
-  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
+  const esc = (v: string) => {
+    const safe = /^[\\t\\r ]*[=+\\-@]/.test(v) ? `\'${v}` : v
+    return `"${safe.replace(/"/g, '""')}"`
+  }
   const rows = [["الاسم", "رقم الهاتف", "الحضور", "العدد", "ملاحظة"], ...invite.rsvps.map((r) => [r.name, r.phone ?? "", r.attending ? "حاضر" : "معتذر", String(r.attending ? r.guests : 0), r.note ?? ""])]
   const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" })
   const a = document.createElement("a")
