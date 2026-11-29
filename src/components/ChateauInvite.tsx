@@ -67,7 +67,7 @@ function Countdown({ draft, language = "ar" }: { draft: InviteDraft; language?: 
   ]
 
   return (
-    <div className="chx-count" dir="rtl">
+    <div className="chx-count" dir={language === "en" ? "ltr" : "rtl"}>
       {cells.map(([value, label]) => (
         <div key={label} className="chx-count-item">
           <strong>{value}</strong>
