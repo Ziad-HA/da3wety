@@ -27,7 +27,7 @@ export default async function handler(req: Req, res: Res) {
     if (req.method === "POST") {
       const token = String(body(req).ownerToken ?? "")
       if (token.length < 20 || token.length > 200) return send(res, 400, { error: "bad_token" })
-      const orders = await db<Pick<OrderRow, "id">[] & { user_id?: string | null }[]>(`orders?owner_token=${eq(token)}&select=id,user_id`)
+      const orders = await db<Array<{ id: string; user_id: string | null }>>(`orders?owner_token=${eq(token)}&select=id,user_id`)
       const order = orders[0]
       if (!order) return send(res, 404, { error: "order_not_found" })
       if (order.user_id && order.user_id !== user.id) return send(res, 409, { error: "already_linked" })
