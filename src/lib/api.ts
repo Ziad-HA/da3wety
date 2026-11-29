@@ -1,6 +1,8 @@
 import type { InviteDraft } from "../types"
+import type { Session } from "@supabase/supabase-js"
 
 export type Health = { db: boolean; paymob: boolean }
+export type LinkedOrder = { id: string; owner_token: string; package_id: string; status: string; created_at: string; amount: number; quantity: number }
 
 export type Rsvp = { id: number; name: string; phone: string; attending: boolean; guests: number; note: string | null; createdAt: string }
 export type DashboardInvite = {
@@ -48,6 +50,12 @@ export const createOrder = (payload: { draft: InviteDraft; packageId: string; me
   call<{ orderId: string; ownerToken: string; inviteId: string; status: string; error?: string }>("/api/orders", { method: "POST", json: payload })
 
 export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?token=${encodeURIComponent(token)}`)
+
+export const linkOrderToAccount = (session: Session, ownerToken: string) =>
+  call<{ ok?: boolean; orderId?: string; error?: string }>("/api/account", { method: "POST", json: { ownerToken }, headers: { Authorization: `Bearer ${session.access_token}` } })
+
+export const fetchLinkedOrders = (session: Session) =>
+  call<{ orders: LinkedOrder[]; error?: string }>("/api/account", { headers: { Authorization: `Bearer ${session.access_token}` } })
 
 export const addInvite = (token: string, draft: InviteDraft) =>
   call<{ inviteId: string; remaining: number; error?: string }>("/api/invites", { method: "POST", json: { token, draft } })
