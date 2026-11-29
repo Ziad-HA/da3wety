@@ -31,7 +31,7 @@ export const packages = [
   },
   { id: "basic", name: "الباقة الأساسية", quantity: 4, price: 349, oldPrice: 400, description: "لأكتر من مناسبة أو أكتر من نسخة", features: ["إنشاء 4 دعوات مختلفة", "كل دعوة بلينك وصورة مستقلة"], label: "اختيار مناسب" },
   { id: "plus", name: "الباقة المتقدمة", quantity: 9, price: 499, oldPrice: 585, description: "مرونة أكبر لكل مناسباتك", features: ["إنشاء 9 دعوات مختلفة", "تخصيص كل دعوة بشكل مستقل قبل إرسال الطلب"], label: "الأكثر طلبًا" },
-  { id: "premium", name: "الباقة الاحترافية", quantity: 50, price: 849, oldPrice: 990, description: "للعائلات والمناسبات الكتير", features: ["إنشاء 50 دعوات مختلفة", "كل دعوة برابط وصورة خاصة"], label: "أكبر توفير" },
+  { id: "premium", name: "الباقة الاحترافية", quantity: 50, price: 950, oldPrice: 990, description: "للعائلات والمناسبات الكتير", features: ["إنشاء 50 دعوات مختلفة", "كل دعوة برابط وصورة خاصة"], label: "أكبر توفير" },
 ] as const
 
 export function getPackage(id: string | null | undefined) {
