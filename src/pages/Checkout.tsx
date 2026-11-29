@@ -78,7 +78,7 @@ export function Checkout() {
       if (refNo.trim().length < 4) { setError("اكتب رقم عملية التحويل، وأقله ٤ أرقام."); return }
       setBusy(true)
       const session = supabase ? (await supabase.auth.getSession()).data.session : null
-      const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim() }, session?.access_token)
+      const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim(), orderId }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
       setPlacedId(r.data.orderId)
