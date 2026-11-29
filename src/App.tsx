@@ -8,7 +8,6 @@ const Checkout = lazy(() => import("./pages/Checkout").then((m) => ({ default: m
 const Done = lazy(() => import("./pages/Done").then((m) => ({ default: m.Done })))
 const Editor = lazy(() => import("./pages/Editor").then((m) => ({ default: m.Editor })))
 const Gallery = lazy(() => import("./pages/Gallery").then((m) => ({ default: m.Gallery })))
-const Packages = lazy(() => import("./pages/Packages").then((m) => ({ default: m.Packages })))
 const Partners = lazy(() => import("./pages/Partners").then((m) => ({ default: m.Partners })))
 const How = lazy(() => import("./pages/How").then((m) => ({ default: m.How })))
 const FAQ = lazy(() => import("./pages/FAQ").then((m) => ({ default: m.FAQ })))
@@ -78,7 +77,7 @@ export function App() {
         <Route element={<SiteChrome />}>
           <Route path="/" element={<Home />} />
           <Route path="/templates" element={<Gallery />} />
-          <Route path="/packages" element={<Packages />} />
+          <Route path="/packages" element={<Navigate to="/templates" replace />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/how" element={<How />} />
           <Route path="/faq" element={<FAQ />} />
