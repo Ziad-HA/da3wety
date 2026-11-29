@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
+import { SiteInvite } from "../components/SiteInvite"
 import { MediaUploadField } from "../components/MediaUploadField"
 import { NasheedPicker } from "../components/NasheedPicker"
 import { FontPicker } from "../components/FontPicker"
@@ -42,7 +43,7 @@ export function Editor() {
   const [active, setActive] = useState<FieldKey | null>("groom")
   const [error, setError] = useState("")
   const [step, setStep] = useState(0)
-  const steps = template?.id === "garden-classic" ? [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names — the rest of the design stays the same." : "اكتب اسم العريس والعروسة فقط — باقي التصميم ثابت." }] : [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names." : "اكتب اسم العريس والعروسة" }, { title: isEnglish ? "Date & venue" : "الموعد والمكان", hint: isEnglish ? "Choose the event date and venue." : "حدد يوم الفرح والقاعة" }, { title: isEnglish ? "Photos & finishing touches" : "الصور واللمسات", hint: isEnglish ? "Add photos and choose music — everything here is optional." : "ارفع صورك واختار الموسيقى — وكل ده اختياري" }]
+  const steps = [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names." : "اكتب اسم العريس والعروسة" }, { title: isEnglish ? "Date & venue" : "الموعد والمكان", hint: isEnglish ? "Choose the event date and venue." : "حدد يوم الفرح والقاعة" }, { title: isEnglish ? "Finishing touches" : "الصور واللمسات", hint: isEnglish ? "Add a photo, music and optional details." : "ضيف صورة وموسيقى وأي تفاصيل اختيارية" }]
   const requiredItems = [
     { label: isEnglish ? "Groom’s name" : "اسم العريس", done: Boolean(draft.groom.trim()) },
     { label: isEnglish ? "Bride’s name" : "اسم العروسة", done: Boolean(draft.bride.trim()) },
@@ -98,7 +99,6 @@ export function Editor() {
       return;
     }
     setError("");
-    if (id === "garden-classic") { goCheckout(); return; }
     if (step < 2) setStep((value) => value + 1);
     else goCheckout();
   }
@@ -173,7 +173,7 @@ export function Editor() {
           </div>
           <div className="relative mx-auto w-[min(100%,300px)] sm:w-[min(100%,330px)]">
             {template.layout === "site" ? <a href={`/i/${encodeDraft(draft)}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
-            <PhonePreview><Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} /></PhonePreview>
+            <PhonePreview><div className="max-h-[72vh] overflow-y-auto"><Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} /><SiteInvite draft={draft} template={template} preview sectionsOnly showRsvpSection={false} showShareSection={false} /></div></PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
             <span className="text-sm text-[#806b70]">{isEnglish ? "Average price per invitation" : "متوسط سعر الدعوة"}</span>
@@ -204,7 +204,7 @@ export function Editor() {
             <h3 className="font-bold text-[#4a2d33]">{isEnglish ? "Basic details" : "البيانات الأساسية"}</h3>
             <p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? (step === 0 ? "Enter the names exactly as you want them to appear." : step === 1 ? "Choose the date and enter the venue." : "Everything here is optional — skip anything you don’t need.") : (step === 0 ? "اكتب اسم العريس والعروسة زي ما تحب يظهروا في الدعوة." : step === 1 ? "اختار التاريخ من التقويم واكتب اسم القاعة أو المكان." : "مش لازم تملأ أي خانة هنا. الإضافات دي اختيارية وتقدر تتخطاها.")}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {fields.filter((field) => template.id === "garden-classic" ? (step === 0 && ["groom", "bride", "groomFather", "brideFather"].includes(field.key)) : (step === 0 && ["occasion", "groom", "bride", "groomFather", "brideFather"].includes(field.key)) || (step === 1 && ["date", "time", "venue", "city"].includes(field.key))).map((field) => (
+              {fields.filter((field) => (step === 0 && ["occasion", "groom", "bride", "groomFather", "brideFather"].includes(field.key)) || (step === 1 && ["date", "time", "venue", "city"].includes(field.key)).map((field) => (
                 <label key={field.key} className="field">
                   <span>{fieldName(field.key, field.label)}{["groom", "bride", "date", "venue"].includes(field.key) ? " *" : ""}</span>
                   {field.kind === "select" ? (
@@ -242,7 +242,7 @@ export function Editor() {
             </div>
           </div>
 
-          {step === 2 && template.id !== "garden-classic" ? (
+          {step === 2 ? (
             <section className="mt-5 rounded-[26px] border-2 border-[#d98b9b] bg-gradient-to-br from-[#fff5f6] via-white to-[#fff0f2] p-4 shadow-[0_8px_28px_rgba(166,66,87,0.12)]">
               <div className="mb-3 flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#a64257] text-xl text-white">📷</span>
@@ -256,9 +256,9 @@ export function Editor() {
             </section>
           ) : null}
 
-          {step === 2 && template.id !== "garden-classic" ? <div className="mt-4"><NasheedPicker value={draft.musicUrl} onChange={(file) => update({ musicUrl: file })} /></div> : null}
+          {step === 2 ? <div className="mt-4"><NasheedPicker value={draft.musicUrl} onChange={(file) => update({ musicUrl: file })} /></div> : null}
 
-          {step === 2 && template.id !== "garden-classic" ? <details className="mt-4 rounded-[22px] border border-[#f0dce1] bg-white p-4 transition open:bg-[#fffdfd]">
+          {step === 2 ? <details className="mt-4 rounded-[22px] border border-[#f0dce1] bg-white p-4 transition open:bg-[#fffdfd]">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#a64257]"><span className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#fff0f2]">＋</span> إضافات اختيارية لو حابب</span><span className="text-xs font-normal text-[#9a8187]">{isEnglish ? "Tap to expand" : "اضغط للفتح"}</span></summary>
             <p className="mt-2 text-xs leading-6 text-[#806b70]">{isEnglish ? "Upload a photo and add optional details. Leave anything you don’t need blank." : "ارفع صورك وأضف التفاصيل الاختيارية. تقدر تسيب أي إضافة مش محتاجها."}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -299,12 +299,12 @@ export function Editor() {
               </div>
             ) : null}
           </details> : null}
-                    {step === 2 && template.id !== "garden-classic" ? <div className="mt-4"><FontPicker arabicFont={draft.arabicFont || "Amiri"} englishFont={draft.englishFont || "Cormorant Garamond"} onArabicChange={(arabicFont) => update({ arabicFont })} onEnglishChange={(englishFont) => update({ englishFont })} /></div> : null}
+                    {step === 2 ? <div className="mt-4"><FontPicker arabicFont={draft.arabicFont || "Amiri"} englishFont={draft.englishFont || "Cormorant Garamond"} onArabicChange={(arabicFont) => update({ arabicFont })} onEnglishChange={(englishFont) => update({ englishFont })} /></div> : null}
           {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
           <div className="mt-7 hidden items-center justify-between border-t border-[#f3e6e9] pt-5 lg:flex">
             <button type="button" className="text-sm font-bold text-[#a64257]" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>{isEnglish ? "Back" : "رجوع"}</button>
             <p className="text-sm text-[#806b70]">{isEnglish ? `Step ${step + 1} of 3` : `الخطوة ${step + 1} من 3`}</p>
-            <button type="button" className="btn-gold" onClick={nextStep}>{step === 2 || template.id === "garden-classic" ? "كمل للطلب ←" : "التالي ←"}</button>
+            <button type="button" className="btn-gold" onClick={nextStep}>{step === 2 ? "كمل للطلب ←" : "التالي ←"}</button>
           </div>
         </section>
       </div>
