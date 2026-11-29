@@ -3,22 +3,24 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { site } from "../config"
 import { LogoMark, WhatsAppIcon } from "./Icons"
 import { faqs } from "../data"
+import { useLanguage } from "../lib/language"
 
 // Header invitation CTA intentionally removed; navigation stays focused on the main pages.
-const links = [
-  { href: "/templates", label: "الدعوات" },
-  { href: "/how", label: "طريقة الاستخدام" },
-  { href: "/packages", label: "الباقات" },
-  { href: "/faq", label: "الأسئلة الشائعة" },
-  { href: "/partners", label: "شراكات" },
+const links = (en: boolean) => [
+  { href: "/templates", label: en ? "Invitations" : "الدعوات" },
+  { href: "/how", label: en ? "How it works" : "طريقة الاستخدام" },
+  { href: "/packages", label: en ? "Packages" : "الباقات" },
+  { href: "/faq", label: en ? "FAQs" : "الأسئلة الشائعة" },
+  { href: "/partners", label: en ? "Partners" : "شراكات" },
 ]
 
 export function SiteChrome() {
   const { pathname } = useLocation()
+  const { isEnglish } = useLanguage()
   const showAtmosphere = !/^\/(editor|checkout|done)(\/|$)/.test(pathname)
 
   return (
-    <div className="site-romance">
+    <div className="site-romance" dir={isEnglish ? "ltr" : "rtl"}>
       {showAtmosphere ? <RomanticAtmosphere /> : null}
       <a className="skip" href="#main">تخطي إلى المحتوى</a>
       <Header />
@@ -48,6 +50,7 @@ function RomanticAtmosphere() {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const { isEnglish, toggleLanguage } = useLanguage()
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
 
@@ -63,8 +66,8 @@ function Header() {
             <span className="mt-0.5 font-latin text-[0.48rem] tracking-[0.2em] sm:mt-1 sm:text-[0.62rem] sm:tracking-[0.3em] text-[#a45b69]">{site.nameEn}</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-1 rounded-full border border-[#f0dce1] bg-white/80 p-1 md:flex" aria-label="التنقل">
-          {links.map((link) =>
+        <nav className="hidden items-center gap-1 rounded-full border border-[#f0dce1] bg-white/80 p-1 md:flex" aria-label={isEnglish ? "Main navigation" : "التنقل"}>
+          {links(isEnglish).map((link) =>
             link.href.startsWith("/#") ? (
               <a key={link.href} href={link.href} className="rounded-full px-4 py-2 text-sm font-semibold text-[#806b70] transition hover:bg-[#fff0f2] hover:text-[#a64257]">
                 {link.label}
@@ -83,17 +86,18 @@ function Header() {
           )}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="hidden h-10 items-center gap-2 rounded-full border border-[#d8eadf] bg-[#f2faf5] px-4 text-sm font-bold text-[#247747] transition hover:-translate-y-0.5 hover:bg-[#e9f7ee] lg:inline-flex">
-            <WhatsAppIcon className="h-4 w-4" /> واتساب
+          <button type="button" onClick={toggleLanguage} className="inline-flex h-9 items-center rounded-full border border-[#f0dce1] bg-white px-3 text-xs font-extrabold text-[#a64257]" aria-label={isEnglish ? "Switch to Arabic" : "Switch to English"}>{isEnglish ? "عربي" : "EN"}</button>
+          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(isEnglish ? "Hello, I need help with Da3wety" : "السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="hidden h-10 items-center gap-2 rounded-full border border-[#d8eadf] bg-[#f2faf5] px-4 text-sm font-bold text-[#247747] transition hover:-translate-y-0.5 hover:bg-[#e9f7ee] lg:inline-flex">
+            <WhatsAppIcon className="h-4 w-4" /> {isEnglish ? "WhatsApp" : "واتساب"}
           </a>
           <button
             type="button"
             className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#f0dce1] bg-white px-3 text-xs font-bold text-[#65434b] shadow-sm transition hover:border-[#d9aab5] hover:bg-[#fff8f8] md:hidden"
             aria-expanded={open}
-            aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
+            aria-label={open ? (isEnglish ? "Close menu" : "إغلاق القائمة") : (isEnglish ? "Open menu" : "فتح القائمة")}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? "إغلاق ✕" : "☰"}
+            {open ? (isEnglish ? "Close ✕" : "إغلاق ✕") : "☰"}
           </button>
         </div>
       </div>
@@ -120,6 +124,7 @@ function Header() {
 }
 
 function Footer() {
+  const { isEnglish } = useLanguage()
   return (
     <footer className="relative overflow-hidden border-t border-[#efd9df] bg-[linear-gradient(180deg,#fff8f8_0%,#fffdfb_100%)]">
       <div className="pointer-events-none absolute -left-24 -top-28 h-72 w-72 rounded-full bg-[#f8e4e8]/60 blur-3xl" />
@@ -138,12 +143,12 @@ function Footer() {
               </span>
             </Link>
             <p className="mt-2 max-w-xs text-[11px] leading-5 text-[#806b70] sm:mt-4 sm:text-sm sm:leading-7">
-              كل فرحة وليها دعوة حلوة. صمّم دعوتك أونلاين بسهولة وشارك لحظتك مع كل اللي بتحبهم.
+              {isEnglish ? "Every celebration deserves a beautiful invitation. Create yours online and share your special moment with everyone you love." : "كل فرحة وليها دعوة حلوة. صمّم دعوتك أونلاين بسهولة وشارك لحظتك مع كل اللي بتحبهم."}
             </p>
           </div>
 
           <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-[11px] sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
-            <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />روابط سريعة</p>
+            <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Quick links" : "روابط سريعة"}</p>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/templates">كل الدعوات</Link>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/how">طريقة الاستخدام</Link>
             <Link className="text-[11px] leading-5 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/packages">الباقات</Link>
@@ -154,7 +159,7 @@ function Footer() {
           </div>
 
           <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-[11px] sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
-            <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />دعوات لكل مناسبة</p>
+            <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Invitations for every occasion" : "دعوات لكل مناسبة"}</p>
             <div className="grid grid-cols-2 gap-x-1.5 gap-y-1 sm:gap-x-4 sm:gap-y-3">
               <Link className="text-[11px] leading-5 text-[#806b70] transition hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/دعوة-زفاف-الإلكترونية">دعوة زفاف إلكترونية</Link>
               <Link className="text-[11px] leading-5 text-[#806b70] transition hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/دعوة-فرح">دعوة فرح</Link>
@@ -166,9 +171,9 @@ function Footer() {
           </div>
 
           <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-sm sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
-            <p className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />طرق الدفع</p>
-            <p className="text-[11px] leading-4 text-[#806b70] sm:text-sm">فودافون كاش</p>
-            <p className="text-[11px] leading-4 text-[#a18a8f] sm:text-sm">الدفع بالبطاقة قريبًا</p>
+            <p className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Payment methods" : "طرق الدفع"}</p>
+            <p className="text-[11px] leading-4 text-[#806b70] sm:text-sm">{isEnglish ? "Vodafone Cash" : "فودافون كاش"}</p>
+            <p className="text-[11px] leading-4 text-[#a18a8f] sm:text-sm">{isEnglish ? "Card payments coming soon" : "الدفع بالبطاقة قريبًا"}</p>
             <p className="mt-0 text-[11px] leading-3.5 text-[#a18a8f] sm:mt-2 sm:text-xs sm:leading-6">تواصل معانا لو محتاج مساعدة في اختيار دعوتك.</p>
             <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("السلام عليكم، عندي استفسار عن دعوتي")}`} target="_blank" rel="noreferrer" dir="ltr" className="mt-0.5 inline-flex min-h-7 w-fit items-center gap-1 rounded-full border border-[#d8eadf] bg-[#f2faf5] px-2 py-1 text-[11px] font-semibold text-[#247747] transition hover:bg-[#e9f7ee] sm:gap-2 sm:px-3 sm:py-2 sm:text-sm">
               <WhatsAppIcon className="h-4 w-4" /> 01276390301
@@ -180,8 +185,8 @@ function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-1.5 pt-3 text-center text-[11px] text-[#9a8187] sm:flex-row sm:gap-3 sm:pt-5 sm:text-xs sm:text-right">
-          <p>© {new Date().getFullYear()} دعوتي — كل الحقوق محفوظة</p>
-          <p>اتعمل بكل حب عشان لحظاتكم الحلوة <span className="text-[#b83b50]">♥</span></p>
+          <p>© {new Date().getFullYear()} DA3WETY — {isEnglish ? "All rights reserved" : "كل الحقوق محفوظة"}</p>
+          <p>{isEnglish ? "Made with love for your special moments" : "اتعمل بكل حب عشان لحظاتكم الحلوة"} <span className="text-[#b83b50]">♥</span></p>
         </div>
       </div>
     </footer>
@@ -210,6 +215,7 @@ function HelpButton() {
 
 function BottomNavigation() {
   const [supportOpen, setSupportOpen] = useState(false)
+  const { isEnglish } = useLanguage()
   const { pathname } = useLocation()
   const hidden = pathname.startsWith("/editor") || pathname.startsWith("/checkout") || pathname.startsWith("/i/")
   useEffect(() => setSupportOpen(false), [pathname])
@@ -224,19 +230,19 @@ function BottomNavigation() {
       <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#f0dce1] bg-[#fffdfa]/95 px-2 pb-[max(env(safe-area-inset-bottom),5px)] pt-1.5 shadow-[0_-5px_20px_rgba(74,45,51,0.07)] backdrop-blur-2xl md:hidden" aria-label="التنقل الرئيسي">
         <div className="mx-auto flex max-w-lg items-center gap-1">
           <NavLink to="/" end className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
-            <BottomIcon type="home" /><span>الرئيسية</span>
+            <BottomIcon type="home" /><span>{isEnglish ? "Home" : "الرئيسية"}</span>
           </NavLink>
           <NavLink to="/templates" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
-            <BottomIcon type="invite" /><span>الدعوات</span>
+            <BottomIcon type="invite" /><span>{isEnglish ? "Invites" : "الدعوات"}</span>
           </NavLink>
           <NavLink to="/packages" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
-            <BottomIcon type="package" /><span>الباقات</span>
+            <BottomIcon type="package" /><span>{isEnglish ? "Packages" : "الباقات"}</span>
           </NavLink>
           <NavLink to="/account" className={({ isActive }) => `${itemClass} ${isActive ? activeClass : idleClass}`}>
-            <BottomIcon type="account" /><span>حسابي</span>
+            <BottomIcon type="account" /><span>{isEnglish ? "Account" : "حسابي"}</span>
           </NavLink>
           <button type="button" onClick={() => setSupportOpen(true)} className={`${itemClass} ${supportOpen ? activeClass : idleClass}`}>
-            <BottomIcon type="help" /><span>مساعدة</span>
+            <BottomIcon type="help" /><span>{isEnglish ? "Help" : "مساعدة"}</span>
           </button>
         </div>
       </nav>
