@@ -1,7 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /dashboard/
+Disallow: /account
+Disallow: /auth
 Disallow: /checkout
+Disallow: /done/
+Disallow: /dashboard/
+Disallow: /guests/
+Disallow: /i/
 
-Sitemap: https://da3wetna-six.vercel.app/sitemap.xml
+Sitemap: https://da3wety.vercel.app/sitemap.xml
