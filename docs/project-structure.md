@@ -30,7 +30,9 @@ The old `public/logo da3wety.jpg` path is intentionally retained as a compatibil
 
 ## Maintenance safeguards
 
-Run `npm run check:assets` to verify statically referenced public images/audio and dynamically generated envelope, opening-frame, and Open Graph paths. The CI workflow runs this check before the TypeScript checks and production build.
+Run `npm run check:assets` to verify statically referenced public images/audio and dynamically generated envelope, opening-frame, and Open Graph paths. The CI workflow also syntax-checks the portable Python image-preparation script before the TypeScript checks and production build.
+
+To regenerate the envelope layers, place the four source images in a folder using the theme filenames and run `python scripts/prepare_envelopes.py --source-dir "D:/envelope-sources"` from the repository root. The script writes the `.jpg` and `.webp` files expected by `RealisticEnvelopeOpening`.
 
 `scripts/prepare_envelopes.py` is the single supported envelope-preparation pipeline. It accepts a source directory argument, validates all four input images, and writes the runtime-ready layers to `public/envelopes/<theme>/`. It requires Python, OpenCV, and NumPy; it is not part of deployment. The older one-off scripts with hard-coded workstation paths have been removed. Keep original source images outside the repository and pass their folder with `--source-dir`.
 
