@@ -265,3 +265,10 @@ html body .curtain-thumb .curtain-thumb-title > * { color: #f0d39a !important; f
 html body .curtain-thumb .curtain-thumb-title span { font-size: 20px !important; }
 html body .curtain-thumb .curtain-thumb-title strong { font-size: 52px !important; line-height: 1.5; }
 html body .curtain-thumb .curtain-thumb-title em { margin-top: 14px; border: 1px solid #d9b46b; border-radius: 999px; padding: 8px 28px; background: rgba(40,5,12,.7); font-size: 19px !important; }
+/* خطوط شاشة الدخول: رقعة للعنوان، والمسيري للكلام الصغير */
+html body .curtain-screen .curtain-invite, html body .curtain-thumb.is-fabric { font-family: "El Messiri", "Cairo", sans-serif; }
+html body .curtain-screen .curtain-invite :is(span, em, button) { font-family: "El Messiri", "Cairo", sans-serif !important; font-weight: 500; }
+html body .curtain-screen .curtain-invite h1, html body .curtain-screen.video-opening .curtain-invite span,
+html body .curtain-thumb .curtain-thumb-title strong { font-family: "Aref Ruqaa", "Amiri", serif !important; font-weight: 700 !important; }
+html body .curtain-screen .curtain-seal b { font-family: "Aref Ruqaa", "Amiri", serif; }
+html body .curtain-screen.video-opening .curtain-invite span { font-size: 42px; line-height: 1.6; text-shadow: 0 0 6px rgba(0,0,0,.9), 0 3px 16px #000; }
