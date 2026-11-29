@@ -131,7 +131,7 @@ export function TemplatePreview() {
   const isGarden = template.id === "garden-classic"
 
   return (
-    <div className="preview-page-container relative min-h-dvh">
+    <div className="preview-page-container relative min-h-dvh" dir={isEnglish ? "ltr" : "rtl"}>
       <audio ref={audioRef} src={draft.musicUrl || undefined} preload="metadata" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= 165) { audio.currentTime = 75; audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = 75; audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false)) } }} onError={() => { setMusicPlaying(false); setMusicError("ملف النشيد مش متاح حاليًا. تقدر تختار نشيد تاني من التعديل.") }} />
       {/* Top Floating Bar */}
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-white/20 bg-black/40 px-3 py-2.5 backdrop-blur-md sm:px-6 sm:py-3">
@@ -295,12 +295,14 @@ export function TemplatePreview() {
                 <RoyalBlueInvite
                   draft={draft}
                   preview
-                  endingAdditions={<InviteAdditions draft={draft} preview shareUrl={window.location.href} palette={{ paper: "#F1F6FC", ink: "#173B60", gold: "#B99655", soft: "#526A85" }} showParents={false} />}
+                  endingAdditions={<InviteAdditions draft={draft} language={isEnglish ? "en" : "ar"} preview shareUrl={window.location.href} palette={{ paper: "#F1F6FC", ink: "#173B60", gold: "#B99655", soft: "#526A85" }} showParents={false} />}
                 />
               ) : (
                 <SiteInvite
                   draft={draft}
                   template={template}
+                  language={isEnglish ? "en" : "ar"}
+                  onToggleLanguage={toggleLanguage}
                   preview={template.id === "estate" || template.id === "estate-classic"}
                   endingAdditions={(template.id === "estate" || template.id === "estate-classic") ? <InviteAdditions draft={draft} preview shareUrl={window.location.href} palette={{ paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }} showParents={false} /> : undefined}
                 />
