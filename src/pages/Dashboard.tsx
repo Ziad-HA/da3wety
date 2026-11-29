@@ -26,6 +26,8 @@ export function Dashboard() {
   const [data, setData] = useState<Data | null>(null)
   const [state, setState] = useState<"loading" | "error" | "ready">("loading")
   const [copied, setCopied] = useState("")
+  const [guestSearch, setGuestSearch] = useState("")
+  const [guestFilter, setGuestFilter] = useState<"all" | "attending" | "declined">("all")
   const [guestNames, setGuestNames] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(`da3wety-guest-names-${token}`) || "{}") as Record<string, string> } catch { return {} } })
 
   const load = useCallback(async () => {
@@ -75,6 +77,12 @@ export function Dashboard() {
   const { order, invites, remaining } = data
   const pkg = getPackage(order.packageId)
   const paid = order.status === "paid"
+  const filterRsvps = (rsvps: DashboardInvite["rsvps"]) => rsvps.filter((r) => {
+    const query = guestSearch.trim().toLocaleLowerCase()
+    const matchesSearch = !query || r.name.toLocaleLowerCase().includes(query) || (r.phone ?? "").includes(query)
+    const matchesStatus = guestFilter === "all" || (guestFilter === "attending" ? r.attending : !r.attending)
+    return matchesSearch && matchesStatus
+  })
 
   return (
     <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="mx-auto max-w-4xl px-3 py-8 sm:px-4 md:py-14">
@@ -101,6 +109,18 @@ export function Dashboard() {
 
       <p className="mt-4 rounded-2xl bg-[#fff4f5] p-3 text-center text-xs leading-6 text-[#806b70]">احتفظ بلينك الصفحة دي — هو مفتاح طلبك وبه تتابع ردود الضيوف.</p>
 
+      {paid && isGuestPage ? (
+        <section className="mt-6 rounded-[22px] border border-[#f0dce1] bg-white p-4" aria-label={isEnglish ? "Filter guest responses" : "البحث في ردود المعازيم"}>
+          <label className="block text-xs font-bold text-[#4a2d33]" htmlFor="guest-search">{isEnglish ? "Search by guest name or phone" : "ابحث باسم الضيف أو رقم تليفونه"}</label>
+          <input id="guest-search" value={guestSearch} onChange={(e) => setGuestSearch(e.target.value)} placeholder={isEnglish ? "Search guests…" : "اكتب اسم أو رقم الضيف…"} className="mt-2 min-h-11 w-full rounded-xl border border-[#ead9dd] px-3 text-sm outline-none focus:border-[#b83b50]" />
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={isEnglish ? "Response status" : "حالة الرد"}>
+            {([{ value: "all", ar: "الكل", en: "All" }, { value: "attending", ar: "هيحضروا", en: "Attending" }, { value: "declined", ar: "اعتذروا", en: "Declined" }] as const).map((item) => (
+              <button key={item.value} type="button" onClick={() => setGuestFilter(item.value)} aria-pressed={guestFilter === item.value} className={`min-h-9 rounded-full border px-4 text-xs font-bold transition ${guestFilter === item.value ? "border-[#a64257] bg-[#a64257] text-white" : "border-[#ead9dd] bg-white text-[#806b70]"}`}>{isEnglish ? item.en : item.ar}</button>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <div className="mt-6 grid gap-5">
         {invites.map((inv) => (
           <article key={inv.id} className="rounded-[24px] border border-[#f0dce1] bg-white p-4 sm:p-6">
@@ -112,6 +132,7 @@ export function Dashboard() {
               {paid ? (
                 <div className="flex flex-wrap gap-2">
                   <Link className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]" to={invitePath(inv.id)} target="_blank">فتح الدعوة</Link>
+                  <a className="min-h-10 rounded-full border border-[#b8ddc5] bg-[#f1faf4] px-4 py-2 text-xs font-bold text-[#176447]" href={`https://wa.me/?text=${encodeURIComponent(`دعوة فرح ${inv.draft.groom} و${inv.draft.bride} ♡ ${window.location.origin}${invitePath(inv.id)}`)}`} target="_blank" rel="noreferrer">{isEnglish ? "Share on WhatsApp" : "مشاركة واتساب"}</a>
                   <button type="button" onClick={() => copy(inv.id)} className="min-h-10 rounded-full bg-[#a64257] px-4 text-xs font-bold text-white">{copied === inv.id ? "تم النسخ ✓" : "نسخ اللينك"}</button>
                   <Link className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]" to={`/done/${inv.id}`}>ستوري وتحميل</Link>
                 </div>
@@ -126,7 +147,7 @@ export function Dashboard() {
             {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
-                  {inv.rsvps.map((r) => (
+                  {filterRsvps(inv.rsvps).map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                       <div className="min-w-0"><strong className="block truncate text-[#4a2d33]">{r.name}</strong><a href={`tel:${r.phone}`} className="block truncate text-xs text-[#a64257]" dir="ltr">{r.phone}</a>{r.note ? <span className="block truncate text-xs text-[#806b70]">{r.note}</span> : null}</div>
                       <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${r.attending ? "bg-[#edf7ef] text-[#38764a]" : "bg-[#fdeeee] text-[#a33]"}`}>{r.attending ? isEnglish ? `Attending · ${r.guests}` : `حاضر · ${r.guests}` : (isEnglish ? "Declined" : "معتذر")}</span>
@@ -135,7 +156,7 @@ export function Dashboard() {
                 </ul>
                 <button type="button" onClick={() => csv(inv)} className="mt-3 text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Download responses (CSV)" : "تحميل الردود (Excel)"}</button>
               </>
-            ) : <p className="mt-4 text-center text-sm text-[#9a8187]">{isEnglish ? "No responses yet." : "لسه مفيش ردود."}</p>}
+            ) : <p className="mt-4 text-center text-sm text-[#9a8187]">{inv.rsvps.length && (guestSearch || guestFilter !== "all") ? (isEnglish ? "No matching guests." : "مفيش ضيوف مطابقين للبحث أو الفلتر.") : (isEnglish ? "No responses yet." : "لسه مفيش ردود.")}</p>}
           </article>
         ))}
       </div>
