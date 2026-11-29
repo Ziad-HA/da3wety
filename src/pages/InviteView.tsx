@@ -202,6 +202,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
             {draft.templateId === "chateau" ? (
               <>
               <ChateauInvite
+                language={language}
                 draft={draft}
                 rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : null}
                 shareUrl={window.location.href}
