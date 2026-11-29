@@ -17,6 +17,7 @@ import { StripInvite } from "../components/StripInvite"
 import { RsvpForm } from "../components/RsvpForm"
 import { InviteAdditions, InviteClosingSections } from "../components/InviteAdditions"
 import { useInvite } from "../lib/useInvite"
+import { recordInviteOpen } from "../lib/api"
 import type { InviteDraft } from "../types"
 import { useLanguage } from "../lib/language"
 
@@ -68,6 +69,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const [musicOn, setMusicOn] = useState(false)
   const { language, toggleLanguage } = useLanguage()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const openTrackedRef = useRef(false)
   const eventDate = useMemo(() => draft.date ? new Date(`${draft.date}T${draft.time || "00:00"}:00`) : null, [draft.date, draft.time])
   const remaining = eventDate && !Number.isNaN(eventDate.getTime()) ? Math.max(0, eventDate.getTime() - now) : 0
   const days = Math.floor(remaining / 86400000)
@@ -78,6 +80,11 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const musicUrl = safeUrl(draft.musicUrl)
   const photos = [draft.photoOne, draft.photoTwo].map(safeUrl).filter(Boolean)
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer) }, [])
+  useEffect(() => {
+    if (!inviteId || openTrackedRef.current) return
+    openTrackedRef.current = true
+    void recordInviteOpen(inviteId)
+  }, [inviteId])
   const rsvpNumber = draft.rsvpPhone.replace(/\D/g, "")
   const rsvpLink = rsvpNumber ? `https://wa.me/${rsvpNumber}?text=${encodeURIComponent(`أهلاً، حابب أأكد حضوري لمناسبة ${draft.groom} و${draft.bride}.`)}` : ""
 
