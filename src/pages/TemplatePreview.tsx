@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
+import { CurtainHero, CurtainOpening, curtainThemes } from "../components/Curtain"
 import { EstateOpening } from "../components/EstateOpening"
 import { ChateauOpening } from "../components/ChateauOpening"
 import { GardenOpening } from "../components/GardenOpening"
@@ -172,7 +173,9 @@ export function TemplatePreview() {
       {musicError ? <p role="status" className="fixed right-3 top-[58px] z-[70] max-w-[calc(100%-24px)] rounded-xl bg-black/75 px-3 py-2 text-xs font-bold text-white shadow-lg sm:right-6">{musicError}</p> : null}
 
       {/* Opening Envelope Screens */}
-      {!introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "burgundy-velvet" || template.id === "magnolia-ivory") ? (
+      {!introSkipped && introStep < 3 && curtainThemes[template.id] ? (
+        <CurtainOpening templateId={template.id} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
+      ) : !introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "burgundy-velvet" || template.id === "magnolia-ivory") ? (
         <RealisticEnvelopeOpening
           themeId={template.id}
           draft={draft}
@@ -312,6 +315,7 @@ export function TemplatePreview() {
               <StripInvite draft={draft} template={template} autoScroll />
             ) : (
               <>
+                <CurtainHero draft={draft} en={isEnglish} />
                 <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full max-w-[390px] overflow-hidden rounded-[24px] shadow-2xl"}>
                   <Invitation draft={draft} en={isEnglish} />
                 </div>
@@ -342,7 +346,7 @@ export function TemplatePreview() {
               {introStep === 3 || introSkipped ? "عجبك شكل الدعوة؟" : "دي معاينة بأسماء تجريبية"}
             </p>
             <p className="mt-0.5 text-[10px] text-[#806b70] sm:text-[11px]">
-              {introStep === 3 || introSkipped ? "ابدأ التعديل واكتب بيانات مناسبتك" : "افتح الظرف وشوف الدعوة كاملة قبل ما تبدأ"}
+              {introStep === 3 || introSkipped ? "ابدأ التعديل واكتب بيانات مناسبتك" : "افتح الدعوة وشوفها كاملة قبل ما تبدأ"}
             </p>
           </div>
           <button

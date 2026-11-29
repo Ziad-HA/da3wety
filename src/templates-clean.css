@@ -170,3 +170,38 @@ html body .lavender-card .lavender-amp-space { width: 10cqw; }
 html body .lavender-card .lavender-date-row { font-size: 3.5cqw !important; }
 html body .lavender-card .lavender-venue-box { font-size: 3.7cqw !important; }
 html body .lavender-card .lavender-footer { font-size: 3.7cqw !important; }
+
+/* دعوة الستارة */
+.curtain-screen { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #1c0509; }
+.curtain-behind { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.curtain-half { position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform 1.7s cubic-bezier(.65,0,.3,1);
+  background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 22%, transparent 72%, rgba(0,0,0,.55)),
+    repeating-linear-gradient(90deg, #2a060d 0, #5c1220 22px, #7a1b2c 30px, #4a0d19 46px, #2a060d 64px);
+  box-shadow: 0 0 30px rgba(0,0,0,.6); }
+.curtain-right { right: 0; transform-origin: right; }
+.curtain-left { left: 0; transform-origin: left; }
+.curtain-screen.is-open .curtain-right { transform: translateX(88%) scaleX(.7); }
+.curtain-screen.is-open .curtain-left { transform: translateX(-88%) scaleX(.7); }
+.curtain-invite { position: relative; display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; color: #f0d39a; font-family: "Amiri", serif; transition: opacity .5s; }
+.curtain-invite h1 { font-size: 46px; line-height: 1.5; text-shadow: 0 3px 18px #000; }
+.curtain-invite button { min-height: 48px; border: 1px solid #d9b46b; border-radius: 999px; padding: 8px 32px; background: rgba(40,5,12,.7); color: inherit; font-size: 18px; box-shadow: 0 0 24px rgba(217,180,107,.35); cursor: pointer; }
+.curtain-screen.is-open .curtain-invite { opacity: 0; pointer-events: none; }
+.curtain-hero { position: relative; overflow: hidden; width: 100%; max-width: min(430px, calc((100svh - 190px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 24px; background: #1c0509; color: #f6dfae; text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,.4); }
+.curtain-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.curtain-hero header { position: absolute; inset: 0 0 auto; padding: 20px 14px 70px; background: linear-gradient(180deg, rgba(20,2,6,.94) 45%, rgba(20,2,6,.7) 72%, transparent); animation: curtain-rise 1.2s .3s both; }
+.curtain-hero header span { font-size: 15px; opacity: .85; }
+.curtain-hero header h1 { margin: 4px 0; font-size: clamp(28px, 9vw, 40px); line-height: 1.5; overflow-wrap: anywhere; }
+.curtain-hero header i { font-style: normal; color: #d9b46b; }
+.curtain-hero header p { font-size: 14px; }
+.curtain-hero footer { position: absolute; inset: auto 0 0; padding: 50px 12px 18px; background: linear-gradient(0deg, rgba(20,2,6,.92) 50%, transparent); animation: curtain-rise 1.2s 1.3s both; }
+.curtain-hero footer > div { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.curtain-hero footer strong { display: block; min-width: 62px; border: 1px solid rgba(217,180,107,.6); border-radius: 12px; padding: 6px 4px; background: rgba(60,8,18,.75); font-size: 24px; }
+.curtain-hero footer small { display: block; font-size: 11px; font-weight: 400; }
+@keyframes curtain-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .curtain-half, .curtain-hero header, .curtain-hero footer { transition: none; animation: none; } }
+/* ألوان النص ثابتة فوق الفيديو مهما كان لون صفحة القالب */
+html body .curtain-hero :is(span, h1, p, strong, small) { color: #f6dfae !important; }
+html body .curtain-hero h1 i { color: #d9b46b !important; }
+html body .tpl-clean .curtain-hero { max-width: min(430px, calc((100svh - 190px) * 9 / 16)) !important; min-width: min(100%, 270px); margin-inline: auto; }
+/* العداد موجود فوق الفيديو، فبنخفي المكرر */
+.tpl-clean .curtain-hero ~ * .royal-countdown-section { display: none !important; }

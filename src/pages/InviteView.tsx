@@ -6,6 +6,7 @@ import { Invitation } from "../components/Invitation"
 import { getTemplate } from "../data"
 import { isLight } from "../lib/color"
 import { mapLink } from "../lib/maps"
+import { CurtainHero, CurtainOpening, curtainThemes } from "../components/Curtain"
 import { EstateOpening } from "../components/EstateOpening"
 import { RealisticEnvelopeOpening } from "../components/RealisticEnvelopeOpening"
 import { GardenInvite } from "../components/GardenInvite"
@@ -132,6 +133,9 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= MUSIC_END_SECONDS) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} /> : null
 
   if (!introSkipped && introStep < 3) {
+    if (curtainThemes[draft.templateId]) {
+      return <>{audio}<CurtainOpening templateId={draft.templateId} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} /></>
+    }
     if (
       draft.templateId === "royal-blue" ||
       draft.templateId === "emerald-fern" ||
@@ -251,6 +255,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           </>
         ) : (
           <>
+        <CurtainHero draft={draft} en={language === "en"} />
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
           <Invitation draft={draft} en={language === "en"} />
         </div>
