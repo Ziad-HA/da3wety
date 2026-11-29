@@ -40,8 +40,6 @@ async function create(req: Req, res: Res) {
   const token = ownerToken()
   const requestedOrderId = String(b.orderId ?? "")
   const safeRequestedOrderId = /^DA3-\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
-  const requestedOrderId = String(b.orderId ?? "")
-  const safeRequestedOrderId = /^DA3-\\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
   type CreatedOrder = { order_id: string; owner_token: string; invite_id: string; status: string }
   let created: CreatedOrder | undefined
 
@@ -72,7 +70,7 @@ async function create(req: Req, res: Res) {
   }
   if (!created) return send(res, 500, { error: "server" })
 
-  await notifyOwner(`طلب جديد ${created.order_id}\\n${draft.groom} و${draft.bride}\\n${pkg.name} — ${pkg.price} ج\\n${method} — عملية ${refNo}`)
+  await notifyOwner(`طلب جديد ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method} — عملية ${refNo}`)
   return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: created.status })
 }
 
