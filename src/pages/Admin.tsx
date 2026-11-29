@@ -53,12 +53,13 @@ export function Admin() {
             <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>
             <button type="button" onClick={() => copyLink(o.id, o.ownerToken)} className="mt-3 min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك العميل ✓" : "نسخ لينك لوحة العميل"}</button>
             {o.status === "pending" ? (
-              <div className="mt-3 rounded-xl bg-[#fff9ed] p-3 text-xs leading-6 text-[#795a2d]">راجع إيصال واتساب وتأكد من وصول المبلغ قبل تأكيد الدفع.
-              </div>
-              <div className="mt-3 flex gap-2">
-                <button disabled={busy === o.id} onClick={() => act(o.id, "approve")} className="min-h-10 rounded-full bg-[#08745d] px-5 text-sm font-bold text-white">تأكيد الدفع وتفعيل الدعوة</button>
-                <button disabled={busy === o.id} onClick={() => act(o.id, "reject")} className="min-h-10 rounded-full border border-red-200 px-5 text-sm font-bold text-red-800">رفض</button>
-              </div>
+              <>
+                <div className="mt-3 rounded-xl bg-[#fff9ed] p-3 text-xs leading-6 text-[#795a2d]">راجع إيصال واتساب وتأكد من وصول المبلغ قبل تأكيد الدفع.</div>
+                <div className="mt-3 flex gap-2">
+                  <button disabled={busy === o.id} onClick={() => act(o.id, "approve")} className="min-h-10 rounded-full bg-[#08745d] px-5 text-sm font-bold text-white">تأكيد الدفع وتفعيل الدعوة</button>
+                  <button disabled={busy === o.id} onClick={() => act(o.id, "reject")} className="min-h-10 rounded-full border border-red-200 px-5 text-sm font-bold text-red-800">رفض</button>
+                </div>
+              </>
             ) : null}
           </li>
         ))}
