@@ -10,7 +10,8 @@ import { useLanguage } from "../lib/language"
 function csv(invite: DashboardInvite) {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
   const rows = [["الاسم", "رقم الهاتف", "الحضور", "العدد", "ملاحظة"], ...invite.rsvps.map((r) => [r.name, r.phone ?? "", r.attending ? "حاضر" : "معتذر", String(r.attending ? r.guests : 0), r.note ?? ""])]
-  const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" })
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("
+")], { type: "text/csv;charset=utf-8" })
   const a = document.createElement("a")
   a.href = URL.createObjectURL(blob)
   a.download = `ردود-${invite.draft.groom}-${invite.draft.bride}.csv`
@@ -56,7 +57,17 @@ export function Dashboard() {
     return () => { stop = true }
   }, [load, params])
 
-  async function saveDate(id: string, currentDate: string) {\n    const date=dateDrafts[id]??currentDate\n    setDateBusy(id);setDateMessage("")\n    const result=await updateInviteDate(token,id,date)\n    setDateBusy("")\n    if(!result.ok){setDateMessage(result.status===410?"انتهت صلاحية الطلب أو لم يعد قابلًا للتعديل.":"تعذر تعديل التاريخ. تأكد من اختيار تاريخ صحيح.");return}\n    setDateMessage("تم تحديث تاريخ المناسبة، وأسماء العروسين لم تتغير.")\n    await load()\n  }\n\n  async function copy(id: string) {
+  async function saveDate(id: string, currentDate: string) {
+    const date=dateDrafts[id]??currentDate
+    setDateBusy(id);setDateMessage("")
+    const result=await updateInviteDate(token,id,date)
+    setDateBusy("")
+    if(!result.ok){setDateMessage(result.status===410?"انتهت صلاحية الطلب أو لم يعد قابلًا للتعديل.":"تعذر تعديل التاريخ. تأكد من اختيار تاريخ صحيح.");return}
+    setDateMessage("تم تحديث تاريخ المناسبة، وأسماء العروسين لم تتغير.")
+    await load()
+  }
+
+  async function copy(id: string) {
     try { await navigator.clipboard.writeText(`${window.location.origin}${invitePath(id)}`); setCopied(id); window.setTimeout(() => setCopied(""), 1800) } catch { /* ignore */ }
   }
 
@@ -105,7 +116,7 @@ export function Dashboard() {
           <>
             <h2 className="font-bold text-[#795a2d]">{order.method === "paymob" ? "بنتأكد من الدفع…" : "مستنيين مراجعة التحويل"}</h2>
             <p className="mt-1 text-sm leading-7 text-[#806b70]">{order.method === "paymob" ? "الصفحة بتتحدّث لوحدها أول ما الدفع يتأكد." : "ابعت إيصال التحويل ورقم الطلب على واتساب وهنفعّل الدعوة بعد المراجعة."}</p>
-            <a className="mt-3 inline-flex min-h-11 items-center rounded-full bg-[#a64257] px-5 text-sm font-bold text-white" target="_blank" rel="noreferrer" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("طلب دعوتي " + order.id)}`}>كلّمنا على واتساب</a>
+            <a className="mt-3 inline-flex min-h-11 items-center rounded-full bg-[#a64257] px-5 text-sm font-bold text-white" target="_blank" rel="noreferrer" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("طلب دعوتي " + order.id)}`}>كلّمنا على واتساب</a><PaymentReceiptUpload ownerToken={token} />
           </>
         ) : null}
         {order.status === "rejected" ? <><h2 className="font-bold text-red-800">الطلب اترفض</h2><p className="mt-1 text-sm text-red-800">تواصل معانا على واتساب ونحلها.</p></> : null}
@@ -142,13 +153,16 @@ export function Dashboard() {
                 </div>
               ) : null}
             </div>
-            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Create a personal guest link" : "إنشاء لينك مخصص لضيف"}</p><p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Enter a guest’s name and copy their personal invitation link. It opens with a greeting and lets them RSVP or send a message." : "اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة."}</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label={isEnglish ? "Guest name" : "اسم الضيف"} value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder={isEnglish ? "e.g. Ahmed Mohamed" : "مثال: أحمد محمد"} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}\n            <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+            {paid ? <section className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">تعديل تاريخ المناسبة</p><p className="mt-1 text-xs leading-6 text-[#806b70]">لو الميعاد اتغير أو اتكتب غلط، عدّله من هنا. أسماء العروسين مش قابلة للتعديل بعد التفعيل.</p><div className="mt-3 flex flex-wrap gap-2"><input type="date" min={new Date().toISOString().slice(0,10)} value={dateDrafts[inv.id]??inv.draft.date} onChange={e=>setDateDrafts(p=>({...p,[inv.id]:e.target.value}))} className="min-h-11 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm"/><button type="button" disabled={dateBusy===inv.id||!(dateDrafts[inv.id]??inv.draft.date)} onClick={()=>void saveDate(inv.id,inv.draft.date)} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-50">{dateBusy===inv.id?"جاري الحفظ...":"حفظ التاريخ"}</button></div>{dateMessage?<p role="status" className="mt-2 text-xs font-bold text-[#176447]">{dateMessage}</p>:null}</section>:null}
+            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Create a personal guest link" : "إنشاء لينك مخصص لضيف"}</p><p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Enter a guest’s name and copy their personal invitation link. It opens with a greeting and lets them RSVP or send a message." : "اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة."}</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label={isEnglish ? "Guest name" : "اسم الضيف"} value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder={isEnglish ? "e.g. Ahmed Mohamed" : "مثال: أحمد محمد"} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}
+            <div className="mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
               {[[isEnglish ? "Opens" : "مرات الفتح", inv.summary.opens], [isEnglish ? "Replies" : "ردود", inv.summary.replies], [isEnglish ? "Attending" : "حاضرين", inv.summary.attending], [isEnglish ? "Guests" : "إجمالي الأفراد", inv.summary.guests]].map(([t, n]) => (
                 <div key={t as string} className="rounded-2xl bg-[#fbf7f3] py-3"><strong className="block text-2xl text-[#4a2d33]">{n}</strong><span className="text-xs text-[#806b70]">{t}</span></div>
               ))}
             </div>
             {paid ? <p className="mt-2 text-xs text-[#806b70]">{isEnglish ? `Last opened: ${inv.summary.lastOpenedAt ? new Date(inv.summary.lastOpenedAt).toLocaleString() : "Not opened yet"}` : `آخر فتح: ${inv.summary.lastOpenedAt ? new Date(inv.summary.lastOpenedAt).toLocaleString("ar-EG") : "لسه محدش فتح الدعوة"}`}</p> : null}
-            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
+            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}
+            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
                   {filterRsvps(inv.rsvps).map((r) => (
