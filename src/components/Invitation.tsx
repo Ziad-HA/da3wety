@@ -8,6 +8,7 @@ import type { FieldKey, InviteDraft, Ornament } from "../types"
 
 type Props = {
   draft: InviteDraft
+  en?: boolean
   activeField?: FieldKey | null
   onSelect?: (field: FieldKey) => void
 }
@@ -23,7 +24,7 @@ const pearlArc = Array.from({ length: 15 }, (_, i) => [34 + i * 21.7, 34 + 30 * 
 const mirrorCorners = ["", "translate(360 0) scale(-1 1)", "translate(0 640) scale(1 -1)", "translate(360 640) scale(-1 -1)"]
 const sprigLeaves = Array.from({ length: 9 }, (_, i) => [110 + i * 52, i % 2 === 0 ? 1 : -1] as const)
 
-export function Invitation({ draft, activeField, onSelect }: Props) {
+export function Invitation({ draft, en = false, activeField, onSelect }: Props) {
   const template = getTemplate(draft.templateId) ?? getTemplate("estate")!
   const maskId = useId().replace(/:/g, "")
   const vars = {
@@ -37,24 +38,24 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
   } as CSSProperties
 
   if (template.id === "magnolia-ivory") {
-    return <MagnoliaCard draft={draft} vars={vars} activeField={activeField} onSelect={onSelect} />
+    return <MagnoliaCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
 
   if (template.id === "emerald-fern") {
-    return <FernCard draft={draft} vars={vars} activeField={activeField} onSelect={onSelect} />
+    return <FernCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
 
   if (template.id === "royal-blue") {
-    return <RoyalCard draft={draft} vars={vars} activeField={activeField} onSelect={onSelect} />
+    return <RoyalCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
 
   if (template.id === "garden-classic") {
     return (
-      <article className="invite garden-thumb" style={vars}>
+      <article className="invite garden-thumb" style={vars} dir={en ? "ltr" : "rtl"}>
         <div className="garden-thumb-branches">❦</div>
         <span className="garden-thumb-seal">✿</span>
-        <div className="garden-thumb-names"><strong>{draft.groom}</strong><i>و</i><strong>{draft.bride}</strong></div>
-        <small>يتشرفان بدعوتكم</small>
+        <div className="garden-thumb-names"><strong>{draft.groom}</strong><i>{en ? "&" : "و"}</i><strong>{draft.bride}</strong></div>
+        <small>{en ? "Together with their families" : "يتشرفان بدعوتكم"}</small>
         <div className="garden-thumb-palace">⌂</div>
       </article>
     )
@@ -62,22 +63,22 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
 
   if (template.id === "chateau") {
     return (
-      <article className="invite chx-thumb-invite" style={vars}>
+      <article className="invite chx-thumb-invite" style={vars} dir={en ? "ltr" : "rtl"}>
         <div className="chx-thumb-wrapper">
           <img src="/chateau/hero_card_blank.jpg" alt="" className="chx-thumb-bg" />
           <div className="chx-thumb-content">
             <img src="/chateau/wax_seal_crop.jpg" alt="" className="chx-thumb-monogram" />
             <div className="chx-thumb-names">
               <Line field="groom" className="chx-name" active={activeField} onSelect={onSelect}>
-                {draft.groom || "اسم العريس"}
+                {draft.groom || (en ? "Groom" : "اسم العريس")}
               </Line>
-              <i className="chx-amp">و</i>
+              <i className="chx-amp">{en ? "&" : "و"}</i>
               <Line field="bride" className="chx-name" active={activeField} onSelect={onSelect}>
-                {draft.bride || "اسم العروسة"}
+                {draft.bride || (en ? "Bride" : "اسم العروسة")}
               </Line>
             </div>
             <Line field="hosts" className="chx-hosts" active={activeField} onSelect={onSelect}>
-              {draft.hosts || "يتشرف الأهل بدعوتكم لحضور حفل الزفاف"}
+              {draft.hosts || (en ? "Together with their families, we invite you to celebrate." : "يتشرف الأهل بدعوتكم لحضور حفل الزفاف")}
             </Line>
           </div>
         </div>
@@ -88,22 +89,22 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
   if (template.id === "burgundy-velvet") {
     const eventDate = draft.date ? new Date(`${draft.date}T00:00:00`) : null
     const dayName = eventDate && !isNaN(eventDate.getTime())
-      ? new Intl.DateTimeFormat("ar-EG", { weekday: "long" }).format(eventDate)
-      : "الجمعة"
+      ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { weekday: "long" }).format(eventDate)
+       : (en ? "Friday" : "الجمعة")
     const dateFormatted = draft.date
-      ? new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(new Date(`${draft.date}T00:00:00`))
-      : "١٨ ديسمبر"
-    const timeFormatted = draft.time ? formatArabicTime(draft.time) : "9:00 م"
+      ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { day: "numeric", month: "long" }).format(new Date(`${draft.date}T00:00:00`))
+       : (en ? "December 18" : "١٨ ديسمبر")
+    const timeFormatted = draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : (en ? "9:00 PM" : "9:00 م")
 
     return (
-      <article className="invite lavender-card" style={vars} dir="rtl">
+      <article className="invite lavender-card" style={vars} dir={en ? "ltr" : "rtl"}>
         <div className="lavender-wrapper">
           <img src="/cards/burgundy_blank.jpg" alt="" className="lavender-bg" />
           <div className="lavender-content">
             {/* Top message */}
             <div className="lavender-header">
               <Line field="hosts" className="lavender-hosts" active={activeField} onSelect={onSelect}>
-                {draft.hosts || "في ليلة يتكللها الفرح والسرور\nنتشرف بدعوتكم لحضور حفل زفاف"}
+                {draft.hosts || (en ? "On a night filled with joy, we invite you to celebrate our wedding." : "في ليلة يتكللها الفرح والسرور\nنتشرف بدعوتكم لحضور حفل زفاف")}
               </Line>
             </div>
 
@@ -138,7 +139,7 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
             {/* Venue & Location */}
             <div className="lavender-venue-box">
               <Line field="venue" className="lavender-venue" active={activeField} onSelect={onSelect}>
-                {draft.venue || "فندق سوفيتيل الجزيرة"}
+                {draft.venue || (en ? "Sofitel El Gezirah" : "فندق سوفيتيل الجزيرة")}
               </Line>
               {draft.venueAddress ? (
                 <Line field="venueAddress" className="lavender-address" active={activeField} onSelect={onSelect}>
@@ -150,7 +151,7 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
             {/* Footer */}
             <div className="lavender-footer">
               <Line field="message" className="lavender-msg" active={activeField} onSelect={onSelect}>
-                {draft.message || "بحضوركم تكتمل فرحتنا"}
+                {draft.message || (en ? "Your presence completes our joy" : "بحضوركم تكتمل فرحتنا")}
               </Line>
             </div>
           </div>
@@ -187,17 +188,17 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
   const content = (
     <div className="invite-inner">
       <Line field="opening" className="t-open" active={activeField} onSelect={onSelect}>
-        {draft.opening || "جملة الافتتاح"}
+        {draft.opening || (en ? "Opening line" : "جملة الافتتاح")}
       </Line>
       {template.ornament === "seal" || template.frame === "envelope" ? (
         <Wax groom={draft.groom} bride={draft.bride} />
       ) : null}
       <Line field="occasion" className="t-occasion" active={activeField} onSelect={onSelect}>
-        {draft.occasion || "المناسبة"}
+        {draft.occasion || (en ? "Occasion" : "المناسبة")}
       </Line>
       <Divider />
       <Line field="hosts" className="t-hosts" active={activeField} onSelect={onSelect}>
-        {draft.hosts || "سطر الدعوة"}
+        {draft.hosts || (en ? "Invitation line" : "سطر الدعوة")}
       </Line>
       <div className="name-stack">
         <Line field="groom" className="t-name" active={activeField} onSelect={onSelect}>
@@ -209,22 +210,22 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
         </Line>
       </div>
       <Line field="message" className="t-message" active={activeField} onSelect={onSelect}>
-        {draft.message || "جملة الدعوة"}
+        {draft.message || (en ? "Your invitation message" : "جملة الدعوة")}
       </Line>
       <div className="when">
         <Line field="date" className="t-meta" active={activeField} onSelect={onSelect}>
-          {formatArabicDate(draft.date)}
+          {draft.date ? new Date(`${draft.date}T00:00:00`).toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }) : (en ? "Date" : "التاريخ")}
         </Line>
         <span className="dot" aria-hidden="true" />
         <Line field="time" className="t-meta" active={activeField} onSelect={onSelect}>
-          {formatArabicTime(draft.time)}
+          {draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : (en ? "Time" : "الوقت")}
         </Line>
       </div>
       <Line field="venue" className="t-venue" active={activeField} onSelect={onSelect}>
-        {draft.venue || "المكان"}
+        {draft.venue || (en ? "Venue" : "المكان")}
       </Line>
       <Line field="city" className="t-city" active={activeField} onSelect={onSelect}>
-        {draft.city || "المدينة"}
+        {draft.city || (en ? "City" : "المدينة")}
       </Line>
     </div>
   )
