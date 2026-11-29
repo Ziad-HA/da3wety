@@ -14,7 +14,7 @@ export function PhotoMoments({ draft, preview = false, en = false }: { draft: In
 
   return (
     <section className="photo-moments">
-      <h2>{en ? "Our photo" : "صورتنا"}</h2>
+      
       <div className="photo-moments-frame">
         {photo
           ? <img src={photo} alt={en ? "Couple photo" : "صورة العروسين"} loading="lazy" onError={() => setBroken(photo)} />
