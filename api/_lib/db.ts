@@ -5,7 +5,7 @@ const KEY = () => process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_
 export const dbReady = () => Boolean(URL_() && KEY())
 export const eq = (value: string) => `eq.${encodeURIComponent(value)}`
 
-type Init = { method?: "GET" | "POST" | "PATCH"; body?: unknown; prefer?: string }
+type Init = { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown; prefer?: string }
 
 /** Call Supabase PostgREST with a server-only privileged key. */
 export async function db<T = unknown[]>(path: string, init: Init = {}): Promise<T> {
