@@ -6,6 +6,7 @@ import { supabase } from "../lib/supabase"
 
 export function Auth() {
   const { isEnglish } = useLanguage()
+  const navigate = useNavigate()
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
@@ -23,7 +24,11 @@ export function Auth() {
     return () => subscription.unsubscribe()
   }, [])
 
-  useEffect(() => {\n    if (session) navigate("/account", { replace: true })\n  }, [session, navigate])\n\n  async function signInWith(provider: "google" | "facebook") {
+  useEffect(() => {
+    if (session) navigate("/account", { replace: true })
+  }, [session, navigate])
+
+  async function signInWith(provider: "google" | "facebook") {
     if (!supabase) {
       setError(isEnglish ? "Sign-in is not configured yet. Please try again later." : "إعداد تسجيل الدخول لسه مش مكتمل. جرّب تاني بعد شوية.")
       return
