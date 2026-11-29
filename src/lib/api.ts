@@ -17,7 +17,10 @@ export type Dashboard = {
   remaining: number
   invites: DashboardInvite[]
 }
-export const updateInviteDate = (token: string, inviteId: string, date: string) =>\n  call<{ ok?: boolean; error?: string; expiresAt?: string }>("/api/invite-date", { method: "POST", json: { ownerToken: token, inviteId, date } })\n\nexport type AdminOrder = {
+export const updateInviteDate = (token: string, inviteId: string, date: string) =>
+  call<{ ok?: boolean; error?: string; expiresAt?: string }>("/api/invite-date", { method: "POST", json: { ownerToken: token, inviteId, date } })
+
+export type AdminOrder = {
   id: string; ownerToken: string; packageId: string; amount: number; method: string; status: "pending" | "paid" | "rejected"
   refNo: string | null; createdAt: string; paidAt: string | null; receiptUrl: string | null
   invites: { id: string; draft: InviteDraft }[]
