@@ -22,7 +22,6 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
   const title = en ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
-  const en = language === "en"
   const style = {
     "--add-paper": palette?.paper || "#fffaf5",
     "--add-ink": palette?.ink || "#633c47",
@@ -112,6 +111,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
 
 
 export function InviteClosingSections({ palette, language = "ar" }: { palette?: { paper?: string; ink?: string; gold?: string; soft?: string }; language?: "ar" | "en" }) {
+  const en = language === "en"
   const style = {
     "--add-paper": palette?.paper || "#fffaf5",
     "--add-ink": palette?.ink || "#633c47",
