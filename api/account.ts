@@ -1,7 +1,5 @@
-import { isDateTooFar } from "../src/config.js"
 import { authenticatedUser } from "./_lib/auth.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
-import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, limited, send, type Req, type Res } from "./_lib/http.js"
 
 type OwnedOrder = OrderRow & { user_id: string | null }
@@ -14,7 +12,6 @@ export default async function handler(req: Req, res: Res) {
   try {
     if (req.method === "GET") return await listOrders(req, res, user.id)
     if (req.method === "POST") return await claimOrder(req, res, user.id)
-    if (req.method === "PATCH") return await updateInvite(req, res, user.id)
     return send(res, 405, { error: "method" })
   } catch (error) {
     console.error("account", error)
@@ -88,49 +85,4 @@ async function claimOrder(req: Req, res: Res, userId: string) {
     if (verify[0]?.user_id !== userId) return send(res, 409, { error: "already_linked" })
   }
   return send(res, 200, { ok: true, orderId: order.id })
-}
-
-async function updateInvite(req: Req, res: Res, userId: string) {
-  if (limited(`invite-edit:${clientIp(req)}`, 30, 3600_000)) return send(res, 429, { error: "slow_down" })
-  const b = body(req)
-  const inviteId = String(b.inviteId ?? "")
-  const date = String(b.date ?? "")
-  const parsedDate = Date.parse(`${date}T00:00:00Z`)
-  if (!/^[a-z0-9]{6,12}$/.test(inviteId) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDate) || new Date(parsedDate).toISOString().slice(0, 10) !== date) {
-    return send(res, 400, { error: "bad_request" })
-  }
-  if (isDateTooFar(date)) return send(res, 400, { error: "date_too_far" })
-
-  const inviteRows = await db<InviteRow[]>(`invites?id=${eq(inviteId)}&select=*`)
-  const invite = inviteRows[0]
-  if (!invite) return send(res, 404, { error: "not_found" })
-  const orders = await db<OwnedOrder[]>(`orders?id=${eq(invite.order_id)}&user_id=${eq(userId)}&select=*`)
-  const order = orders[0]
-  if (!order) return send(res, 404, { error: "not_found" })
-  if (order.status === "rejected") return send(res, 409, { error: "order_rejected" })
-
-  const current = invite.draft && typeof invite.draft === "object" && !Array.isArray(invite.draft)
-    ? invite.draft as Record<string, unknown>
-    : {}
-  const nextDraft = { ...current, date }
-  await db(`invites?id=${eq(inviteId)}&order_id=${eq(order.id)}`, {
-    method: "PATCH",
-    body: { draft: nextDraft },
-    prefer: "return=minimal",
-  })
-
-  if (order.status === "paid") {
-    const nextExpiry = expiresAt(new Date(order.paid_at ?? order.created_at), [date])
-    const keepUntil = order.expires_at && Date.parse(order.expires_at) > Date.parse(nextExpiry)
-      ? order.expires_at
-      : nextExpiry
-    if (keepUntil !== order.expires_at) {
-      await db(`orders?id=${eq(order.id)}&user_id=${eq(userId)}`, {
-        method: "PATCH",
-        body: { expires_at: keepUntil },
-        prefer: "return=minimal",
-      })
-    }
-  }
-  return send(res, 200, { ok: true, date })
 }
