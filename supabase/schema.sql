@@ -47,7 +47,35 @@ grant usage, select on sequence public.rsvps_id_seq to service_role;
 
 -- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
 alter table public.orders add column if not exists expires_at timestamptz;
+alter table public.orders add column if not exists user_id uuid references auth.users(id) on delete set null;
+alter table public.orders add column if not exists payment_receipt_path text;
 alter table public.rsvps add column if not exists phone text;
+
+create table if not exists public.invite_opens (
+  id bigint generated always as identity primary key,
+  invite_id text not null references public.invites(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.saved_designs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  title text not null default 'تصميم محفوظ',
+  template_id text not null,
+  draft jsonb not null check (pg_column_size(draft) <= 150000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists invite_opens_invite_id_created_at_idx on public.invite_opens (invite_id, created_at desc);
+create index if not exists saved_designs_user_id_updated_at_idx on public.saved_designs (user_id, updated_at desc);
+
+alter table public.invite_opens enable row level security;
+alter table public.saved_designs enable row level security;
+
+revoke all on table public.invite_opens, public.saved_designs from anon, authenticated;
+grant all on table public.invite_opens to service_role;
+grant all on table public.saved_designs to service_role;
 
 
 -- Concurrency guards added after launch review.
