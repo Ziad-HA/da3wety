@@ -312,7 +312,7 @@ export function TemplatePreview() {
             ) : (
               <>
                 <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full max-w-[390px] overflow-hidden rounded-[24px] shadow-2xl"}>
-                  <Invitation draft={draft} />
+                  <Invitation draft={draft} en={language === "en"} />
                 </div>
                 <SiteInvite draft={draft} template={template} preview sectionsOnly />
               </>
