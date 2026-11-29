@@ -51,8 +51,8 @@ export function readDraft(): InviteDraft | null {
 }
 
 export function clearDraft() {
-  localStorage.removeItem(DRAFT_KEY)
-  sessionStorage.removeItem(DRAFT_KEY)
+  try { localStorage.removeItem(DRAFT_KEY) } catch { /* storage may be unavailable */ }
+  try { sessionStorage.removeItem(DRAFT_KEY) } catch { /* storage may be unavailable */ }
 }
 
 export function writeDraft(draft: InviteDraft) {
