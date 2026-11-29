@@ -4,6 +4,7 @@ import { getPackage, site } from "../config"
 import { fetchDashboard, type Dashboard as Data, type DashboardInvite } from "../lib/api"
 import { clearDraft, writeOwnerToken } from "../lib/storage"
 import { invitePath } from "../lib/codec"
+import { useLanguage } from "../lib/language"
 
 function csv(invite: DashboardInvite) {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
@@ -17,6 +18,7 @@ function csv(invite: DashboardInvite) {
 }
 
 export function Dashboard() {
+  const { isEnglish } = useLanguage()
   const { token = "" } = useParams()
   const location = useLocation()
   const isGuestPage = location.pathname.startsWith("/guests/")
@@ -33,7 +35,7 @@ export function Dashboard() {
     return null
   }, [token])
 
-  useEffect(() => { document.title = isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"; writeOwnerToken(token) }, [token, isGuestPage])
+  useEffect(() => { document.title = isEnglish ? (isGuestPage ? "Guest management — Da3wety" : "My order — Da3wety") : (isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"); writeOwnerToken(token) }, [token, isGuestPage, isEnglish])
   useEffect(() => {
     let stop = false
     let tries = 0
@@ -74,14 +76,14 @@ export function Dashboard() {
   const paid = order.status === "paid"
 
   return (
-    <main id="main" className="mx-auto max-w-4xl px-3 py-8 sm:px-4 md:py-14">
+    <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="mx-auto max-w-4xl px-3 py-8 sm:px-4 md:py-14">
       <header className="text-center">
-        <p className="text-xs font-bold text-[#b83b50]">{isGuestPage ? "إدارة المعازيم" : "لوحة طلبك"}</p>
-        <h1 className="mt-2 font-display text-4xl text-[#4a2d33]">{isGuestPage ? "تابع ضيوف فرحتك" : pkg.name}</h1>
+        <p className="text-xs font-bold text-[#b83b50]">{isEnglish ? (isGuestPage ? "GUEST MANAGEMENT" : "YOUR ORDER") : (isGuestPage ? "إدارة المعازيم" : "لوحة طلبك")}</p>
+        <h1 className="mt-2 font-display text-4xl text-[#4a2d33]">{isEnglish ? (isGuestPage ? "Manage your guests" : "Your package") : (isGuestPage ? "تابع ضيوف فرحتك" : pkg.name)}</h1>
         <p className="mt-2 text-xs text-[#9a8187]">رقم الطلب: <span className="font-mono">{order.id}</span></p>
       </header>
 
-      <div className="mt-5 flex flex-wrap justify-center gap-2"><Link to={`/dashboard/${token}`} className="rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">لوحة الطلب</Link><Link to={`/guests/${token}`} className="rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">إدارة المعازيم</Link></div>
+      <div className="mt-5 flex flex-wrap justify-center gap-2"><Link to={`/dashboard/${token}`} className="rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">{isEnglish ? "Order dashboard" : "لوحة الطلب"}</Link><Link to={`/guests/${token}`} className="rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">{isEnglish ? "Guest management" : "إدارة المعازيم"}</Link></div>
 
       <section className={`mt-6 rounded-[24px] border p-5 ${paid ? "border-[#cce4d8] bg-[#f2faf5]" : order.status === "rejected" ? "border-red-200 bg-red-50" : "border-[#e8c9a4] bg-[#fff9ed]"}`} aria-live="polite">
         {paid ? <><h2 className="font-bold text-[#176447]">الطلب متفعّل ✓</h2><p className="mt-1 text-sm text-[#527566]">دعواتك شغالة وتقدر تبعتها للضيوف.</p>{order.expiresAt ? <p className="mt-2 text-xs text-[#527566]">صالحة لحد {new Date(order.expiresAt).toLocaleDateString("ar-EG")}</p> : null}</> : null}
@@ -114,32 +116,32 @@ export function Dashboard() {
                 </div>
               ) : null}
             </div>
-            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">إنشاء لينك مخصص لضيف</p><p className="mt-1 text-xs leading-6 text-[#806b70]">اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة.</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label="اسم الضيف" value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder="مثال: أحمد محمد" className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}\n            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-              {[["ردود", inv.summary.replies], ["حاضرين", inv.summary.attending], ["إجمالي الأفراد", inv.summary.guests]].map(([t, n]) => (
+            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Create a personal guest link" : "إنشاء لينك مخصص لضيف"}</p><p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Enter a guest’s name and copy their personal invitation link. It opens with a greeting and lets them RSVP or send a message." : "اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة."}</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label={isEnglish ? "Guest name" : "اسم الضيف"} value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder={isEnglish ? "e.g. Ahmed Mohamed" : "مثال: أحمد محمد"} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}\n            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+              {[[isEnglish ? "Replies" : "ردود", inv.summary.replies], [isEnglish ? "Attending" : "حاضرين", inv.summary.attending], [isEnglish ? "Guests" : "إجمالي الأفراد", inv.summary.guests]].map(([t, n]) => (
                 <div key={t as string} className="rounded-2xl bg-[#fbf7f3] py-3"><strong className="block text-2xl text-[#4a2d33]">{n}</strong><span className="text-xs text-[#806b70]">{t}</span></div>
               ))}
             </div>
-            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">QR للدعوة</p><p className="mt-1 text-[11px] text-[#806b70]">اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة.</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt="QR للدعوة" loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
+            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
                   {inv.rsvps.map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                       <div className="min-w-0"><strong className="block truncate text-[#4a2d33]">{r.name}</strong><a href={`tel:${r.phone}`} className="block truncate text-xs text-[#a64257]" dir="ltr">{r.phone}</a>{r.note ? <span className="block truncate text-xs text-[#806b70]">{r.note}</span> : null}</div>
-                      <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${r.attending ? "bg-[#edf7ef] text-[#38764a]" : "bg-[#fdeeee] text-[#a33]"}`}>{r.attending ? `حاضر · ${r.guests}` : "معتذر"}</span>
+                      <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${r.attending ? "bg-[#edf7ef] text-[#38764a]" : "bg-[#fdeeee] text-[#a33]"}`}>{r.attending ? isEnglish ? `Attending · ${r.guests}` : `حاضر · ${r.guests}` : (isEnglish ? "Declined" : "معتذر")}</span>
                     </li>
                   ))}
                 </ul>
-                <button type="button" onClick={() => csv(inv)} className="mt-3 text-xs font-bold text-[#a64257] underline underline-offset-4">تحميل الردود (Excel)</button>
+                <button type="button" onClick={() => csv(inv)} className="mt-3 text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Download responses (CSV)" : "تحميل الردود (Excel)"}</button>
               </>
-            ) : <p className="mt-4 text-center text-sm text-[#9a8187]">لسه مفيش ردود.</p>}
+            ) : <p className="mt-4 text-center text-sm text-[#9a8187]">{isEnglish ? "No responses yet." : "لسه مفيش ردود."}</p>}
           </article>
         ))}
       </div>
 
       {paid && remaining > 0 ? (
         <section className="mt-6 rounded-[24px] border border-[#f0dce1] bg-white p-5 text-center">
-          <p className="font-bold text-[#4a2d33]">متبقي لك {remaining} دعوة في الباقة</p>
-          <Link to="/templates" onClick={clearDraft} className="btn-gold mt-4 inline-flex">أنشئ دعوة جديدة</Link>
+          <p className="font-bold text-[#4a2d33]">{isEnglish ? `${remaining} invitations remaining in your package` : `متبقي لك ${remaining} دعوة في الباقة`}</p>
+          <Link to="/templates" onClick={clearDraft} className="btn-gold mt-4 inline-flex">{isEnglish ? "Create a new invitation" : "أنشئ دعوة جديدة"}</Link>
         </section>
       ) : null}
     </main>
