@@ -33,7 +33,8 @@ export default async function handler(req: Req, res: Res) {
       const patch = action === "approve"
         ? { status: "paid", paid_at: now.toISOString(), expires_at: expiresAt(now, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)) }
         : { status: "rejected" }
-      const rows = await db<OrderRow[]>(`orders?id=${eq(id)}`, { method: "PATCH", body: patch })
+      const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.pending`, { method: "PATCH", body: patch })
+      if (!rows.length) return send(res, 409, { error: "order_not_pending" })
       return rows.length ? send(res, 200, { ok: true, status: rows[0].status }) : send(res, 404, { error: "not_found" })
     }
     return send(res, 405, { error: "method" })
