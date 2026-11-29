@@ -23,7 +23,7 @@ export function Auth() {
     return () => subscription.unsubscribe()
   }, [])
 
-  async function signInWithGoogle() {
+  async function signInWith(provider: "google" | "facebook") {
     if (!supabase) {
       setError(isEnglish ? "Sign-in is not configured yet. Please try again later." : "إعداد تسجيل الدخول لسه مش مكتمل. جرّب تاني بعد شوية.")
       return
@@ -31,10 +31,10 @@ export function Auth() {
     setLoading(true)
     setError("")
     const { error: signInError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
+      provider,
       options: {
         redirectTo: `${window.location.origin}/auth`,
-        queryParams: { prompt: "select_account" },
+        ...(provider === "google" ? { queryParams: { prompt: "select_account" } } : {}),
       },
     })
     if (signInError) {
@@ -56,7 +56,7 @@ export function Auth() {
           <span className="text-4xl text-[#b83b50]">♡</span>
           <p className="mt-2 text-[11px] font-extrabold tracking-[.22em] text-[#b36a78]">DA3WETY ACCOUNT</p>
           <h1 className="mt-2 font-display text-3xl text-[#4a2d33]">{isEnglish ? "Sign in to Da3wety" : "حسابك في دعوتي"}</h1>
-          <p className="mt-2 text-sm leading-7 text-[#806b70]">{isEnglish ? "Sign in with Google to access your account." : "سجّل دخولك باستخدام Google للوصول لحسابك."}</p>
+          <p className="mt-2 text-sm leading-7 text-[#806b70]">{isEnglish ? "Sign in with Google or Facebook to access your account." : "سجّل دخولك باستخدام Google أو Facebook للوصول لحسابك."}</p>
         </div>
         <div className="grid gap-3 p-5 sm:p-8">
           {session ? (
@@ -66,9 +66,13 @@ export function Auth() {
               <Link to="/account" className="btn-gold grid min-h-12 w-full place-items-center">{isEnglish ? "Open my orders" : "افتح طلباتي"}</Link>
             </>
           ) : (
-            <button type="button" onClick={signInWithGoogle} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-white px-5 text-sm font-bold text-[#4a2d33] transition hover:bg-[#fff7f8] disabled:cursor-wait disabled:opacity-60">
+            <button type="button" onClick={() => signInWith("google")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-white px-5 text-sm font-bold text-[#4a2d33] transition hover:bg-[#fff7f8] disabled:cursor-wait disabled:opacity-60">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-white font-extrabold text-[#4285F4] shadow-sm">G</span>
               {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Google" : "المتابعة باستخدام Google")}
+            </button>
+            <button type="button" onClick={() => signInWith("facebook")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#dce5f5] bg-white px-5 text-sm font-bold text-[#2457a6] transition hover:bg-[#f5f8ff] disabled:cursor-wait disabled:opacity-60">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1877F2] font-extrabold text-white">f</span>
+              {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Facebook" : "المتابعة باستخدام Facebook")}
             </button>
           )}
           {error ? <p role="alert" className="text-center text-sm font-bold text-red-700">{error}</p> : null}
