@@ -14,6 +14,7 @@ import { mapLink } from "../lib/maps"
 import { draftReady, initDraft, readSelectedPackage, writeDraft } from "../lib/storage"
 import { DATE_TOO_FAR_MESSAGE, isDateTooFar } from "../config"
 import type { FieldKey, InviteDraft } from "../types"
+import { useLanguage } from "../lib/language"
 
 const fields: { key: FieldKey; label: string; kind: "text" | "select" | "date" | "time"; max?: number }[] = [
   { key: "opening", label: "الآية الكريمة", kind: "text", max: 120 },
@@ -32,6 +33,7 @@ const fields: { key: FieldKey; label: string; kind: "text" | "select" | "date" |
 ]
 
 export function Editor() {
+  const { isEnglish } = useLanguage()
   const { id } = useParams()
   const navigate = useNavigate()
   const template = getTemplate(id)
@@ -40,20 +42,20 @@ export function Editor() {
   const [active, setActive] = useState<FieldKey | null>("groom")
   const [error, setError] = useState("")
   const [step, setStep] = useState(0)
-  const steps = template?.id === "garden-classic" ? [{ title: "الأسماء", hint: "اكتب اسم العريس والعروسة فقط — باقي التصميم ثابت." }] : [{ title: "الأسماء", hint: "اكتب اسم العريس والعروسة" }, { title: "الموعد والمكان", hint: "حدد يوم الفرح والقاعة" }, { title: "الصور واللمسات", hint: "ارفع صورك واختار الموسيقى — وكل ده اختياري" }]
+  const steps = template?.id === "garden-classic" ? [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names — the rest of the design stays the same." : "اكتب اسم العريس والعروسة فقط — باقي التصميم ثابت." }] : [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names." : "اكتب اسم العريس والعروسة" }, { title: isEnglish ? "Date & venue" : "الموعد والمكان", hint: isEnglish ? "Choose the event date and venue." : "حدد يوم الفرح والقاعة" }, { title: isEnglish ? "Photos & finishing touches" : "الصور واللمسات", hint: isEnglish ? "Add photos and choose music — everything here is optional." : "ارفع صورك واختار الموسيقى — وكل ده اختياري" }]
   const requiredItems = [
-    { label: "اسم العريس", done: Boolean(draft.groom.trim()) },
-    { label: "اسم العروسة", done: Boolean(draft.bride.trim()) },
-    { label: "تاريخ المناسبة", done: Boolean(draft.date) },
-    { label: "مكان المناسبة", done: Boolean(draft.venue.trim()) },
+    { label: isEnglish ? "Groom’s name" : "اسم العريس", done: Boolean(draft.groom.trim()) },
+    { label: isEnglish ? "Bride’s name" : "اسم العروسة", done: Boolean(draft.bride.trim()) },
+    { label: isEnglish ? "Event date" : "تاريخ المناسبة", done: Boolean(draft.date) },
+    { label: isEnglish ? "Venue" : "مكان المناسبة", done: Boolean(draft.venue.trim()) },
   ]
   const completedItems = requiredItems.filter((item) => item.done).length
   const progress = Math.round((completedItems / requiredItems.length) * 100)
 
   useEffect(() => setDraft(initDraft(id)), [id])
   useEffect(() => {
-    document.title = template ? `تعديل ${template.name} — دعوتي` : "تعديل الدعوة"
-  }, [template])
+    document.title = template ? (isEnglish ? `Edit ${template.name} — Da3wety` : `تعديل ${template.name} — دعوتي`) : (isEnglish ? "Edit invitation" : "تعديل الدعوة")
+  }, [template, isEnglish])
 
   if (!template) return <Navigate to="/templates" replace />
 
@@ -75,15 +77,15 @@ export function Editor() {
 
   function nextStep() {
     if (step === 0 && (!draft.groom.trim() || !draft.bride.trim())) {
-      setError("اكتب اسم العريس واسم العروسة الأول.");
+      setError(isEnglish ? "Enter the groom’s and bride’s names first." : "اكتب اسم العريس واسم العروسة الأول.");
       return;
     }
     if (step === 1 && (!draft.date || !draft.venue.trim())) {
-      setError("حدد تاريخ ومكان المناسبة عشان نكمل.");
+      setError(isEnglish ? "Choose the event date and venue to continue." : "حدد تاريخ ومكان المناسبة عشان نكمل.");
       return;
     }
     if (step === 1 && draft.date < new Date().toISOString().slice(0, 10)) {
-      setError("اختار تاريخ النهارده أو تاريخ بعده.");
+      setError(isEnglish ? "Choose today or a future date." : "اختار تاريخ النهارده أو تاريخ بعده.");
       return;
     }
     setError("");
@@ -94,7 +96,7 @@ export function Editor() {
 
   function goCheckout() {
     if (!draftReady(draft)) {
-      setError("اكتب اسم العريس، اسم العروسة، التاريخ، والمكان.")
+      setError(isEnglish ? "Enter the couple’s names, date and venue." : "اكتب اسم العريس، اسم العروسة، التاريخ، والمكان.")
       return
     }
     writeDraft(draft)
@@ -102,28 +104,28 @@ export function Editor() {
   }
 
   return (
-    <main id="main" className="relative isolate mx-auto max-w-6xl overflow-hidden px-4 py-8 pb-28 lg:py-12">
+    <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="relative isolate mx-auto max-w-6xl overflow-hidden px-4 py-8 pb-28 lg:py-12">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full bg-[#f8e3e8]/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-96 -z-10 h-72 w-72 rounded-full bg-[#f5eadb]/55 blur-3xl" />
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link to="/templates" className="inline-flex items-center gap-2 text-sm font-bold text-[#a64257] transition hover:gap-3">← رجوع للتصميمات</Link>
-          <div className="mt-3 flex items-center gap-2 text-xs font-bold tracking-wide text-[#b36a78]"><span className="h-px w-7 bg-[#d9a3ae]" /> دعوة على ذوقك <span className="text-[#c6a15b]">✦</span></div>
-          <h1 className="mt-2 font-display text-4xl text-[#4a2d33] md:text-5xl">خلّي دعوتك تحكي فرحتك</h1>
-          <p className="mt-2 max-w-xl text-sm leading-7 text-[#806b70]">امشي معانا خطوة خطوة. اكتب البيانات المطلوبة بس، وسيب أي حاجة مش محتاجها فاضية.</p>
+          <Link to="/templates" className="inline-flex items-center gap-2 text-sm font-bold text-[#a64257] transition hover:gap-3">{isEnglish ? "← Back to designs" : "← رجوع للتصميمات"}</Link>
+          <div className="mt-3 flex items-center gap-2 text-xs font-bold tracking-wide text-[#b36a78]"><span className="h-px w-7 bg-[#d9a3ae]" /> {isEnglish ? "YOUR INVITATION" : "دعوة على ذوقك"} <span className="text-[#c6a15b]">✦</span></div>
+          <h1 className="mt-2 font-display text-4xl text-[#4a2d33] md:text-5xl">{isEnglish ? "Make your invitation tell your story" : "خلّي دعوتك تحكي فرحتك"}</h1>
+          <p className="mt-2 max-w-xl text-sm leading-7 text-[#806b70]">{isEnglish ? "Follow the steps. Add the required details and leave anything you don’t need blank." : "امشي معانا خطوة خطوة. اكتب البيانات المطلوبة بس، وسيب أي حاجة مش محتاجها فاضية."}</p>
         </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-[#efd5dc] bg-white/90 px-4 py-2.5 text-sm font-bold text-[#a64257] shadow-sm"><span className="text-[#c6a15b]">✦</span>{template.name}<span className="text-[#c6a15b]">✦</span></span>
       </div>
 
-      <section className="mb-5 rounded-[26px] border border-white bg-white/90 p-4 shadow-[0_12px_35px_rgba(115,65,77,0.06)] ring-1 ring-[#f0dce1] md:p-5" aria-label="اكتمال بيانات الدعوة">
+      <section className="mb-5 rounded-[26px] border border-white bg-white/90 p-4 shadow-[0_12px_35px_rgba(115,65,77,0.06)] ring-1 ring-[#f0dce1] md:p-5" aria-label={isEnglish ? "Invitation progress" : "اكتمال بيانات الدعوة"}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-[#4a2d33]">جهّز بيانات دعوتك</p>
-            <p className="mt-1 text-xs text-[#806b70]">كمّل البيانات الأساسية عشان تقدر تنتقل لتأكيد الطلب.</p>
+            <p className="text-sm font-bold text-[#4a2d33]">{isEnglish ? "Prepare your invitation" : "جهّز بيانات دعوتك"}</p>
+            <p className="mt-1 text-xs text-[#806b70]">{isEnglish ? "Complete the basic details to continue to checkout." : "كمّل البيانات الأساسية عشان تقدر تنتقل لتأكيد الطلب."}</p>
           </div>
-          <strong className="text-sm text-[#a64257]">{completedItems} من {requiredItems.length} مكتمل</strong>
+          <strong className="text-sm text-[#a64257]">{isEnglish ? `${completedItems} of ${requiredItems.length} complete` : `${completedItems} من ${requiredItems.length} مكتمل`}</strong>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#f7e9ec]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="نسبة اكتمال بيانات الدعوة">
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#f7e9ec]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={isEnglish ? "Invitation completion" : "نسبة اكتمال بيانات الدعوة"}>
           <div className="h-full rounded-full bg-[#b83b50] transition-all duration-300" style={{ width: `${progress}%` }} />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -139,15 +141,15 @@ export function Editor() {
       <div className="mb-7 rounded-[22px] border border-[#efdce0] bg-[linear-gradient(110deg,#fff_0%,#fff7f8_100%)] px-5 py-4 shadow-[0_8px_24px_rgba(115,65,77,0.045)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-xs text-[#806b70]">الباقة المختارة</p>
-            <strong className="text-[#4a2d33]">{selectedPackage.name} · {selectedPackage.quantity} {selectedPackage.quantity === 1 ? "دعوة" : "دعوات"}</strong>
-            <Link to={`/packages?return=/editor/${template.id}`} className="mt-1 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">تغيير الباقة</Link>
+            <p className="text-xs text-[#806b70]">{isEnglish ? "Selected package" : "الباقة المختارة"}</p>
+            <strong className="text-[#4a2d33]">{isEnglish ? (selectedPackage.id === "single" ? "Single invitation" : selectedPackage.id === "basic" ? "Basic package" : selectedPackage.id === "plus" ? "Advanced package" : "Professional package") : selectedPackage.name} · {selectedPackage.quantity} {isEnglish ? (selectedPackage.quantity === 1 ? "invitation" : "invitations") : (selectedPackage.quantity === 1 ? "دعوة" : "دعوات")}</strong>
+            <Link to={`/packages?return=/editor/${template.id}`} className="mt-1 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Change package" : "تغيير الباقة"}</Link>
           </div>
           <strong className="text-xl text-[#a64257]">{money(selectedPackage.price)}</strong>
         </div>
       </div>
 
-      <section className="mb-5 rounded-[24px] border border-[#f0dce1] bg-white p-4 shadow-sm sm:p-5" aria-label="خطوات تجهيز الدعوة">
+      <section className="mb-5 rounded-[24px] border border-[#f0dce1] bg-white p-4 shadow-sm sm:p-5" aria-label={isEnglish ? "Invitation setup steps" : "خطوات تجهيز الدعوة"}>
         <div className="grid grid-cols-3 gap-2">
           {steps.map((item, index) => <button key={item.title} type="button" onClick={() => { if (index < step) setStep(index); }} className={`min-w-0 rounded-2xl px-2 py-3 text-center transition ${step === index ? "bg-[#a64257] text-white shadow-md" : index < step ? "bg-[#f8e8ec] text-[#a64257]" : "bg-[#fff8f8] text-[#a18a8f]"}`}><span className="mx-auto grid h-6 w-6 place-items-center rounded-full border border-current text-[11px] font-bold">{index < step ? "✓" : index + 1}</span><span className="mt-1 block truncate text-[11px] font-extrabold sm:text-sm">{item.title}</span></button>)}
         </div>
@@ -157,15 +159,15 @@ export function Editor() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,390px)_1fr]">
         <section id="live-preview" className="order-2 lg:order-1 lg:sticky lg:top-24">
           <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#f0dce1] bg-white/85 px-4 py-3 shadow-sm">
-            <div><p className="text-sm font-extrabold text-[#4a2d33]">معاينة حية</p><p className="mt-0.5 text-[11px] text-[#9a8187]">كل تعديل هيظهر هنا</p></div>
-            <span className="rounded-full bg-[#fff0f2] px-3 py-1.5 text-[11px] font-bold text-[#a64257]">مباشر ✦</span>
+            <div><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Live preview" : "معاينة حية"}</p><p className="mt-0.5 text-[11px] text-[#9a8187]">{isEnglish ? "Your changes appear here" : "كل تعديل هيظهر هنا"}</p></div>
+            <span className="rounded-full bg-[#fff0f2] px-3 py-1.5 text-[11px] font-bold text-[#a64257]">{isEnglish ? "LIVE ✦" : "مباشر ✦"}</span>
           </div>
           <div className="relative mx-auto w-[min(100%,300px)] sm:w-[min(100%,330px)]">
-            {template.layout === "site" ? <a href={`/i/${encodeDraft(draft)}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">افتح معاينة الدعوة كاملة بالظرف ↗</a> : null}
+            {template.layout === "site" ? <a href={`/i/${encodeDraft(draft)}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
             <PhonePreview><Invitation draft={draft} activeField={active} onSelect={setActive} /></PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
-            <span className="text-sm text-[#806b70]">متوسط سعر الدعوة</span>
+            <span className="text-sm text-[#806b70]">{isEnglish ? "Average price per invitation" : "متوسط سعر الدعوة"}</span>
             <strong className="text-lg text-[#4a2d33]">{money(Math.round(selectedPackage.price / selectedPackage.quantity))}</strong>
           </div>
         </section>
@@ -177,12 +179,12 @@ export function Editor() {
               <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#a64257] text-xs font-extrabold text-white">{step + 1}</span><p className="text-xs font-bold text-[#b83b50]">{steps[step].title}</p></div>
               <h2 className="mt-2 text-2xl font-extrabold text-[#4a2d33]">{step === 0 ? "أصحاب الفرحة" : step === 1 ? "ميعاد ومكان المناسبة" : "إضافات على ذوقك"}</h2>
             </div>
-            <div className="flex shrink-0 flex-col items-end gap-1"><span className="rounded-full bg-[#fff8f8] px-3 py-1.5 text-[11px] font-semibold text-[#9a8187]">بتتحفظ على جهازك تلقائيًا</span><a href="#live-preview" className="text-[11px] font-bold text-[#a64257] underline underline-offset-4 lg:hidden">شوف المعاينة ↓</a></div>
+            <div className="flex shrink-0 flex-col items-end gap-1"><span className="rounded-full bg-[#fff8f8] px-3 py-1.5 text-[11px] font-semibold text-[#9a8187]">{isEnglish ? "Saved automatically on this device" : "بتتحفظ على جهازك تلقائيًا"}</span><a href="#live-preview" className="text-[11px] font-bold text-[#a64257] underline underline-offset-4 lg:hidden">{isEnglish ? "View preview ↓" : "شوف المعاينة ↓"}</a></div>
           </div>
 
           <div className="mt-5 rounded-2xl border border-[#f3e6e9] bg-[#fffdfd] p-4">
             <label className="field">
-              <span>التصميم</span>
+              <span>{isEnglish ? "Design" : "التصميم"}</span>
               <select value={draft.templateId} onChange={(event) => chooseTemplate(event.target.value)}>
                 {activeTemplates.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
@@ -190,12 +192,12 @@ export function Editor() {
           </div>
 
           <div className="mt-4 rounded-[22px] border border-[#f1e0e4] bg-[linear-gradient(145deg,#fff8f8_0%,#fffdfb_100%)] p-4 md:p-5">
-            <h3 className="font-bold text-[#4a2d33]">البيانات الأساسية</h3>
-            <p className="mt-1 text-xs leading-6 text-[#806b70]">{step === 0 ? "اكتب اسم العريس والعروسة زي ما تحب يظهروا في الدعوة." : step === 1 ? "اختار التاريخ من التقويم واكتب اسم القاعة أو المكان." : "مش لازم تملأ أي خانة هنا. الإضافات دي اختيارية وتقدر تتخطاها."}</p>
+            <h3 className="font-bold text-[#4a2d33]">{isEnglish ? "Basic details" : "البيانات الأساسية"}</h3>
+            <p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? (step === 0 ? "Enter the names exactly as you want them to appear." : step === 1 ? "Choose the date and enter the venue." : "Everything here is optional — skip anything you don’t need.") : (step === 0 ? "اكتب اسم العريس والعروسة زي ما تحب يظهروا في الدعوة." : step === 1 ? "اختار التاريخ من التقويم واكتب اسم القاعة أو المكان." : "مش لازم تملأ أي خانة هنا. الإضافات دي اختيارية وتقدر تتخطاها.")}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.filter((field) => template.id === "garden-classic" ? (step === 0 && ["groom", "bride", "groomFather", "brideFather"].includes(field.key)) : (step === 0 && ["occasion", "groom", "bride", "groomFather", "brideFather"].includes(field.key)) || (step === 1 && ["date", "time", "venue", "city"].includes(field.key))).map((field) => (
                 <label key={field.key} className="field">
-                  <span>{field.label}{["groom", "bride", "date", "venue"].includes(field.key) ? " *" : ""}</span>
+                  <span>{isEnglish ? ({ opening: "Opening verse", occasion: "Occasion", hosts: "Invitation line", groom: "Groom’s name", bride: "Bride’s name", groomFather: "Groom’s father", brideFather: "Bride’s father", message: "Message", date: "Date", time: "Time", venue: "Venue", city: "City", rsvpPhone: "WhatsApp number for RSVPs (with country code)" } as Record<FieldKey, string>)[field.key] : field.label}{["groom", "bride", "date", "venue"].includes(field.key) ? " *" : ""}</span>
                   {field.kind === "select" ? (
                     <select
                       value={draft.occasion}
@@ -218,7 +220,7 @@ export function Editor() {
                     <input
                       type={field.kind}
                       min={field.kind === "date" ? new Date().toISOString().slice(0, 10) : undefined}
-                      placeholder={field.key === "groom" ? "مثال: محمد" : field.key === "bride" ? "مثال: ليلى" : field.key === "groomFather" ? "مثال: الأستاذ أحمد" : field.key === "brideFather" ? "مثال: الأستاذ محمود" : field.key === "city" ? "مثال: الإسكندرية" : undefined}
+                      placeholder={isEnglish ? (field.key === "groom" ? "e.g. Adam" : field.key === "bride" ? "e.g. Layla" : field.key === "city" ? "e.g. Alexandria" : undefined) : (field.key === "groom" ? "مثال: محمد" : field.key === "bride" ? "مثال: ليلى" : field.key === "groomFather" ? "مثال: الأستاذ أحمد" : field.key === "brideFather" ? "مثال: الأستاذ محمود" : field.key === "city" ? "مثال: الإسكندرية" : undefined)}
                       maxLength={field.max}
                       value={draft[field.key]}
                       onFocus={() => setActive(field.key)}
@@ -234,8 +236,8 @@ export function Editor() {
           {step === 2 && template.id !== "garden-classic" ? <div className="mt-4"><NasheedPicker value={draft.musicUrl} onChange={(file) => update({ musicUrl: file })} /></div> : null}
 
           {step === 2 && template.id !== "garden-classic" ? <details className="mt-4 rounded-[22px] border border-[#f0dce1] bg-white p-4 transition open:bg-[#fffdfd]">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#a64257]"><span className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#fff0f2]">＋</span> إضافات اختيارية لو حابب</span><span className="text-xs font-normal text-[#9a8187]">اضغط للفتح</span></summary>
-            <p className="mt-2 text-xs leading-6 text-[#806b70]">ارفع صورك وأضف التفاصيل الاختيارية. تقدر تسيب أي إضافة مش محتاجها.</p>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-[#a64257]"><span className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#fff0f2]">＋</span> إضافات اختيارية لو حابب</span><span className="text-xs font-normal text-[#9a8187]">{isEnglish ? "Tap to expand" : "اضغط للفتح"}</span></summary>
+            <p className="mt-2 text-xs leading-6 text-[#806b70]">{isEnglish ? "Upload a photo and add optional details. Leave anything you don’t need blank." : "ارفع صورك وأضف التفاصيل الاختيارية. تقدر تسيب أي إضافة مش محتاجها."}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.filter((field) => ["opening", "hosts", "message", "rsvpPhone"].includes(field.key)).map((field) => (
                 <label key={field.key} className={`field ${["message", "hosts", "opening", "rsvpPhone"].includes(field.key) ? "sm:col-span-2" : ""}`}>
@@ -253,18 +255,18 @@ export function Editor() {
             <div className="mt-5 grid gap-3 border-t border-[#f3e6e9] pt-5">
               <div className="rounded-2xl border border-[#f1e0e4] bg-[#fffafa] p-3">
                 <p className="text-xs leading-6 text-[#806b70]">اختيار القاعة من نتائج البحث بيحفظ اسمها وعنوانها وإحداثياتها تلقائيًا. وتقدر تحرك العلامة على الخريطة لتصحيح المكان.</p>
-                {draft.mapUrl ? <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">راجع المكان المختار على الخريطة ↗</a> : null}
+                {draft.mapUrl ? <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Review selected location on map ↗" : "راجع المكان المختار على الخريطة ↗"}</a> : null}
               </div>
-              <p className="text-xs leading-6 text-[#806b70]">صورة واحدة اختيارية: لو ما ضفتش صورة، مكانها مش هيظهر في الدعوة.</p>
-              <MediaUploadField label="صورتكم (اختياري)" kind="image" value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
+              <p className="text-xs leading-6 text-[#806b70]">{isEnglish ? "One optional photo. If you don’t add one, the photo section stays hidden." : "صورة واحدة اختيارية: لو ما ضفتش صورة، مكانها مش هيظهر في الدعوة."}</p>
+              <MediaUploadField label={isEnglish ? "Your photo (optional)" : "صورتكم (اختياري)"} kind="image" value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
             </div>
             {template.layout === "strip" || template.layout === "site" ? (
               <div className="mt-5 grid gap-4 border-t border-[#f3e6e9] pt-5">
-                <p className="text-xs font-bold text-[#a64257]">خاص بالقالب ده</p>
+                <p className="text-xs font-bold text-[#a64257]">{isEnglish ? "Template-specific details" : "خاص بالقالب ده"}</p>
                 {template.layout === "site" ? (
                   <>
-                    <label className="field"><span>أسئلة وأجوبة — كل سطر: السؤال | الجواب (لحد ٦)</span><textarea rows={5} maxLength={500} value={draft.faq} onFocus={() => setActive("faq")} onChange={(event) => update({ faq: event.target.value })} /></label>
-                    <label className="field"><span>كود اللبس</span><input maxLength={120} value={draft.dressCode} onFocus={() => setActive("dressCode")} onChange={(event) => update({ dressCode: event.target.value })} /></label>
+                    <label className="field"><span>{isEnglish ? "FAQs — one question | answer per line (up to 6)" : "أسئلة وأجوبة — كل سطر: السؤال | الجواب (لحد ٦)"}</span><textarea rows={5} maxLength={500} value={draft.faq} onFocus={() => setActive("faq")} onChange={(event) => update({ faq: event.target.value })} /></label>
+                    <label className="field"><span>{isEnglish ? "Dress code" : "كود اللبس"}</span><input maxLength={120} value={draft.dressCode} onFocus={() => setActive("dressCode")} onChange={(event) => update({ dressCode: event.target.value })} /></label>
                   </>
                 ) : null}
                 {template.layout === "strip" ? <label className="field">
@@ -278,8 +280,8 @@ export function Editor() {
                     {step === 2 && template.id !== "garden-classic" ? <div className="mt-4"><FontPicker arabicFont={draft.arabicFont || "Amiri"} englishFont={draft.englishFont || "Cormorant Garamond"} onArabicChange={(arabicFont) => update({ arabicFont })} onEnglishChange={(englishFont) => update({ englishFont })} /></div> : null}
           {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
           <div className="mt-7 hidden items-center justify-between border-t border-[#f3e6e9] pt-5 lg:flex">
-            <button type="button" className="text-sm font-bold text-[#a64257]" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>رجوع</button>
-            <p className="text-sm text-[#806b70]">الخطوة {step + 1} من 3</p>
+            <button type="button" className="text-sm font-bold text-[#a64257]" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>{isEnglish ? "Back" : "رجوع"}</button>
+            <p className="text-sm text-[#806b70]">{isEnglish ? `Step ${step + 1} of 3` : `الخطوة ${step + 1} من 3`}</p>
             <button type="button" className="btn-gold" onClick={nextStep}>{step === 2 || template.id === "garden-classic" ? "كمل للطلب ←" : "التالي ←"}</button>
           </div>
         </section>
