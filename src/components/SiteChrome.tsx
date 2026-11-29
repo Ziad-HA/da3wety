@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { site } from "../config"
-import { LogoMark, WhatsAppIcon } from "./Icons"
+import { WhatsAppIcon } from "./Icons"
 import { faqs } from "../data"
 import { useLanguage } from "../lib/language"
 
@@ -59,7 +59,7 @@ function Header() {
       <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[76px]">
         <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="دعوتي، الصفحة الرئيسية">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fff0f2] text-[#b83b50] ring-1 ring-[#f3dfe3] transition duration-300 group-hover:-rotate-3 group-hover:scale-105">
-            <LogoMark className="h-6 w-6 sm:h-8 sm:w-8" />
+            <img src="/logo%20da3wety.jpg" alt="دعوتي" className="h-9 w-9 rounded-xl object-contain" />
           </span>
           <span className="grid leading-none">
             <span className="font-display text-[1.8rem] text-[#4a2d33]">دعوتي</span>
@@ -142,7 +142,7 @@ function Footer() {
           <div>
             <Link to="/" className="inline-flex items-center gap-2 sm:gap-3" aria-label="دعوتي، الصفحة الرئيسية">
               <span className="grid h-9 w-9 place-items-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl bg-[#fff0f2] text-[#b83b50] ring-1 ring-[#f2dce1]">
-                <LogoMark className="h-8 w-8" />
+                <img src="/logo%20da3wety.jpg" alt="دعوتي" className="h-8 w-8 rounded-lg object-contain" />
               </span>
               <span className="grid leading-none">
                 <span className="font-display text-xl text-[#4a2d33] sm:text-3xl">دعوتي</span>
