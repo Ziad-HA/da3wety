@@ -5041,3 +5041,20 @@ body:has(.magnolia-ivory-page) { background: #f4cbcc; }
 .opening-royal-blue .real-env-seal-label { --seal-label-bg: rgba(13, 27, 42, .9); }
 .opening-emerald-fern .real-env-seal-label { --seal-label-bg: rgba(16, 40, 27, .9); }
 .chx-seal-hint { --seal-label-bg: rgba(30, 64, 48, .9); }
+
+/* وضوح نص كارت قصر الدير في معاينة الهيرو أعلى صفحة التصميمات فقط */
+.gallery-hero-frame .estate-thumb .vaux-hero-content :is(.estate-hero-line, .vaux-hero-names, .vaux-hero-hosts),
+.gallery-hero-frame .estate-thumb .estate-when :is(.estate-date, .estate-weekday, .estate-venue),
+.gallery-hero-frame .estate-thumb .estate-date :is(span, strong) {
+  color: #702b3c !important;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, .82) !important;
+  opacity: 1 !important;
+}
+
+.gallery-hero-frame .estate-thumb .vaux-hero-names {
+  font-weight: 700 !important;
+}
+
+.gallery-hero-frame .estate-thumb .vaux-amp {
+  color: #9b5968 !important;
+}
