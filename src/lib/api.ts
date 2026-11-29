@@ -44,8 +44,29 @@ export function getHealth(): Promise<Health> {
   return healthPromise
 }
 
-export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo: string }) =>
-  call<{ orderId: string; ownerToken: string; inviteId: string; status: string; error?: string }>("/api/orders", { method: "POST", json: payload })
+export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo: string }, accessToken?: string) =>
+  call<{ orderId: string; ownerToken: string; inviteId: string; status: string; error?: string }>("/api/orders", {
+    method: "POST",
+    json: payload,
+    ...(accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : {}),
+  })
+
+export const fetchAccount = (accessToken: string) =>
+  call<AccountData>("/api/account", { headers: { Authorization: `Bearer ${accessToken}` } })
+
+export const claimAccountOrder = (accessToken: string, ownerToken: string) =>
+  call<{ ok?: boolean; orderId?: string; error?: string }>("/api/account", {
+    method: "POST",
+    json: { ownerToken },
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
+
+export const updateAccountInviteDate = (accessToken: string, inviteId: string, date: string) =>
+  call<{ ok?: boolean; date?: string; error?: string }>("/api/account", {
+    method: "PATCH",
+    json: { inviteId, date },
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
 
 export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?token=${encodeURIComponent(token)}`)
 
