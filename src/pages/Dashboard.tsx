@@ -121,6 +121,19 @@ export function Dashboard() {
         {order.status === "rejected" ? <><h2 className="font-bold text-red-800">الطلب اترفض</h2><p className="mt-1 text-sm text-red-800">تواصل معانا على واتساب ونحلها.</p></> : null}
       </section>
 
+      {paid ? (
+        <section className="mt-5 rounded-[24px] border border-[#d9eadf] bg-white p-5 sm:p-6" aria-labelledby="after-activation-title">
+          <p className="text-xs font-extrabold tracking-wide text-[#28734b]">تم التفعيل — نبدأ إزاي؟</p>
+          <h2 id="after-activation-title" className="mt-2 font-display text-2xl text-[#4a2d33]">٤ خطوات بسيطة بعد التفعيل</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl bg-[#f7faf7] p-4"><span className="text-sm font-extrabold text-[#28734b]">١. راجع دعوتك</span><p className="mt-1 text-xs leading-6 text-[#806b70]">افتح اللينك واتأكد إن الأسماء والتاريخ والمكان والصورة ظاهرين صح.</p></div>
+            <div className="rounded-2xl bg-[#f7faf7] p-4"><span className="text-sm font-extrabold text-[#28734b]">٢. شارك اللينك</span><p className="mt-1 text-xs leading-6 text-[#806b70]">انسخ لينك الدعوة أو شاركه على واتساب مع المعازيم.</p></div>
+            <div className="rounded-2xl bg-[#f7faf7] p-4"><span className="text-sm font-extrabold text-[#28734b]">٣. تابع الردود</span><p className="mt-1 text-xs leading-6 text-[#806b70]">من إدارة المعازيم هتشوف تأكيدات الحضور والاعتذارات والرسائل.</p></div>
+            <div className="rounded-2xl bg-[#f7faf7] p-4"><span className="text-sm font-extrabold text-[#28734b]">٤. لو الميعاد اتغير</span><p className="mt-1 text-xs leading-6 text-[#806b70]">عدّل التاريخ من لوحة الطلب. أسماء العروسين بتفضل ثابتة بعد التفعيل.</p></div>
+          </div>
+          <Link to={`/guests/${token}`} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[#176447] px-5 text-sm font-bold text-white">افتح إدارة المعازيم</Link>
+        </section>
+      ) : null}
       <p className="mt-4 rounded-2xl bg-[#fff4f5] p-3 text-center text-xs leading-6 text-[#806b70]">احتفظ بلينك الصفحة دي — هو مفتاح طلبك وبه تتابع ردود الضيوف.</p>
 
       {paid && isGuestPage ? (
