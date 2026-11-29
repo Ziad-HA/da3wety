@@ -15,11 +15,13 @@ Use a deployed Preview environment with test data before enabling real customer 
 - [ ] Open every active template preview and complete each opening animation.
 - [ ] Edit names, date, time, venue, map, RSVP number, photos, and audio; refresh and confirm the draft behaves as expected.
 - [ ] Confirm date validation matches the advertised three-month booking window.
+- [ ] Apply `supabase/migrations/20261129_invite_opens.sql` in Supabase before testing open analytics.
 - [ ] Complete a test manual-payment order; verify the pending order and invitation are created exactly once.
 - [ ] Approve and reject test orders from the admin page; verify status and invitation access.
 - [ ] Open the customer dashboard from its private token link on a second browser/device.
 - [ ] Create guest-specific links with Arabic and English names; verify the greeting and RSVP prefill.
 - [ ] Submit attending and declining RSVP responses, including a message and guest count; verify dashboard totals and export.
+- [ ] Open a database-backed invitation from a fresh browser session; verify the opens counter and last-opened time update. Reopen it and confirm repeat visits are counted.
 - [ ] Verify expired and pending invitations do not accept RSVPs or expose the invitation draft.
 
 ## Authentication and account ownership
@@ -39,7 +41,7 @@ Use a deployed Preview environment with test data before enabling real customer 
 - [ ] Review privacy, terms, and data-deletion wording against actual data handling.
 - [ ] Verify social previews for the homepage and a real invitation link in WhatsApp after deployment.
 - [ ] Check keyboard focus, labels, reduced-motion behavior, and mobile safe-area layout.
-- [ ] Confirm customer-facing prices, available payment methods, and the one-week-after-event validity rule.
+- [ ] Confirm customer-facing prices, Vodafone Cash / InstaPay recipient details, and the 30-day-after-event validity rule.
 
 ## Known limitations to resolve or consciously accept
 
