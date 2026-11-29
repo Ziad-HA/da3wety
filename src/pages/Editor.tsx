@@ -9,7 +9,6 @@ import { PhonePreview } from "../components/PhonePreview"
 import { CurtainHero, curtainThemes } from "../components/Curtain"
 import { getPackage, isDateInPast, todayInCairo } from "../config"
 import { activeTemplates, defaultProgram, getTemplate, occasions, siteDefaults } from "../data"
-import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { draftReady, initDraft, writeDraft } from "../lib/storage"
@@ -178,7 +177,7 @@ export function Editor() {
             <span className="rounded-full bg-[#fff0f2] px-3 py-1.5 text-[11px] font-bold text-[#a64257]">{isEnglish ? "LIVE ✦" : "مباشر ✦"}</span>
           </div>
           <div className="relative mx-auto w-[min(100%,300px)] sm:w-[min(100%,330px)]">
-            {template.layout === "site" ? <a href={`/i/${encodeDraft(draft)}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
+            {template.layout === "site" ? <a href={`/preview/${template.id}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
             <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={isEnglish} /> : <Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} />}</PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
@@ -301,7 +300,7 @@ export function Editor() {
                   <span>صور المعرض — رابط صورة في كل سطر (لحد ٦ صور)</span>
                   <textarea rows={4} dir="ltr" maxLength={900} value={draft.gallery} placeholder="https://..." onFocus={() => setActive("gallery")} onChange={(event) => update({ gallery: event.target.value })} />
                 </label> : null}
-                <a className="btn-ghost justify-center" target="_blank" rel="noreferrer" href={`/i/${encodeDraft(draft)}`}>معاينة الدعوة كاملة (الظرف والشريط) ↗</a>
+                <a className="btn-ghost justify-center" target="_blank" rel="noreferrer" href={`/i/${encodeDraft(draft)}`}>معاينة القالب كاملة ↗</a>
               </div>
             ) : null}
           </details> : null}
