@@ -16,9 +16,7 @@ async function metaFor(code: string): Promise<Meta | null> {
       if (orders[0]?.status !== "paid" || !orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return null
       return invite.draft as Meta
     }
-    // الدعوات القديمة: البيانات جوّه اللينك نفسه (base64url JSON)
-    const json = JSON.parse(Buffer.from(code.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8")) as Meta
-    return typeof json?.groom === "string" ? json : null
+    return null
   } catch {
     return null
   }
