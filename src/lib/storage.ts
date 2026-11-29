@@ -1,27 +1,9 @@
-import { draftFor, getTemplate, isTemplateId } from "../data"
+import { activeTemplates, draftFor, getTemplate, isTemplateId } from "../data"
 import { getPackage, type PackageId } from "../config"
-import type { InviteDraft, PayMethod } from "../types"
+import type { InviteDraft } from "../types"
 
 export const DRAFT_KEY = "zaffa-draft"
-const LAST_KEY = "zaffa-last"
 const SELECTED_PACKAGE_KEY = "da3wetna-selected-package"
-const ACTIVE_PACKAGE_KEY = "da3wetna-active-package"
-
-export type LastOrder = {
-  id: string
-  method: PayMethod
-  refNo: string
-  at: number
-  code: string
-  packageId: PackageId
-}
-
-export type ActivePackage = {
-  id: string
-  packageId: PackageId
-  used: number
-  createdAt: number
-}
 
 export function readDraft(): InviteDraft | null {
   try {
@@ -62,7 +44,7 @@ export function writeDraft(draft: InviteDraft) {
 }
 
 export function initDraft(id: string | undefined): InviteDraft {
-  const template = getTemplate(id) ?? getTemplate("estate")!
+  const template = getTemplate(id) ?? activeTemplates[0]
   const saved = readDraft()
   if (saved && saved.templateId === template.id) return saved
   const fresh = draftFor(template)
@@ -84,49 +66,6 @@ export function readSelectedPackage(): PackageId {
 export function selectPackage(id: PackageId) {
   localStorage.setItem(SELECTED_PACKAGE_KEY, id)
 }
-
-export function readActivePackage(): ActivePackage | null {
-  try {
-    const raw = localStorage.getItem(ACTIVE_PACKAGE_KEY)
-    if (!raw) return null
-    const data = JSON.parse(raw) as ActivePackage
-    if (!data?.id || !data.packageId || !Number.isInteger(data.used) || data.used < 1) return null
-    return data
-  } catch {
-    return null
-  }
-}
-
-export function activatePackage(order: ActivePackage) {
-  localStorage.setItem(ACTIVE_PACKAGE_KEY, JSON.stringify(order))
-}
-
-export function consumePackageInvite(): ActivePackage | null {
-  const active = readActivePackage()
-  if (!active) return null
-  const bundle = getPackage(active.packageId)
-  if (active.used >= bundle.quantity) return null
-  const next = { ...active, used: active.used + 1 }
-  activatePackage(next)
-  return next
-}
-
-export function readLast(): LastOrder | null {
-  try {
-    const raw = localStorage.getItem(LAST_KEY)
-    if (!raw) return null
-    const data = JSON.parse(raw) as LastOrder
-    if (!data?.code || !data.id) return null
-    return data
-  } catch {
-    return null
-  }
-}
-
-export function writeLast(order: LastOrder) {
-  localStorage.setItem(LAST_KEY, JSON.stringify(order))
-}
-
 export function makeOrderId(): string {
   return `DA3-${Math.floor(100000000 + Math.random() * 900000000)}`
 }
