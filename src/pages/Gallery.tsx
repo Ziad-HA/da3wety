@@ -31,7 +31,7 @@ export function Gallery() {
 
   useEffect(() => {
     document.title = isEnglish ? "Invitation designs — Da3wety" : "تصميمات الدعوات — دعوتي"
-  }, [])
+  }, [isEnglish])
 
   return (
     <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="gallery-page mx-auto min-h-screen max-w-7xl px-3 pb-14 pt-5 sm:px-6 sm:pt-9 lg:px-8">
