@@ -15,7 +15,12 @@ export default async function handler(req: Req, res: Res) {
     const id = String(b.inviteId ?? "")
     const name = clean(b.name, 60)
     const phone = clean(b.phone, 24)
-    const phoneDigits = phone.replace(/\D/g, "")
+    const rawPhoneDigits = phone.replace(/\D/g, "")
+    const phoneDigits = rawPhoneDigits.startsWith("0020")
+      ? rawPhoneDigits.slice(2)
+      : rawPhoneDigits.startsWith("0") && rawPhoneDigits.length === 11
+        ? `20${rawPhoneDigits.slice(1)}`
+        : rawPhoneDigits
     const attending = b.attending === true
     const guests = attending ? Math.min(10, Math.max(1, Math.floor(Number(b.guests) || 1))) : 0
     const note = clean(b.note, 200)
