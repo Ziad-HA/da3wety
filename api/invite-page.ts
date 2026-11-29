@@ -1,5 +1,5 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
-import { header, param, type Req, type Res } from "./_lib/http.js"
+import { param, type Req, type Res } from "./_lib/http.js"
 
 const TEMPLATES = new Set(["seal", "calla", "lace", "envelope", "night", "marble", "garden", "moon", "silk", "ink", "arch", "deco", "henna", "pearl", "nikah", "strip", "estate", "chateau", "royal-blue", "emerald-fern", "burgundy-velvet", "magnolia-ivory", "pearl-shell", "garden-gate"])
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -27,8 +27,8 @@ async function metaFor(code: string): Promise<Meta | null> {
 /** بيرجّع index.html بنفس محتواه + وسوم المعاينة (og) الخاصة بالدعوة، عشان واتساب يبيّن شكل حلو. */
 export default async function handler(req: Req, res: Res) {
   const code = param(req, "code").slice(0, 2000)
-  const host = header(req, "x-forwarded-host") || header(req, "host")
-  const origin = `https://${host}`
+  // Use the configured canonical host, never a request Host header (prevents host-header SSRF/injection).
+  const origin = "https://da3wety.vercel.app"
   let html = ""
   try {
     const r = await fetch(`${origin}/index.html`)
