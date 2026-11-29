@@ -29,7 +29,6 @@ export function Account() {
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
   const [busy, setBusy] = useState("")
-  const [dates, setDates] = useState<Record<string, string>>({})
 
   useEffect(() => {
     document.title = isEnglish ? "My invitations — Da3wety" : "حسابي ودعواتي — دعوتي"
@@ -141,7 +140,7 @@ export function Account() {
             <h1 className="mt-2 font-display text-3xl text-[#482a32] sm:text-4xl">{isEnglish ? "My invitations" : "حسابي ودعواتي"}</h1>
             <p dir="ltr" className="mt-2 break-all text-xs text-[#9a8187]">{session.user.email}</p>
           </div>
-          <button type="button" onClick={() => void supabase.auth.signOut()} className="rounded-full border border-[#e8c8cf] bg-white px-4 py-2 text-xs font-bold text-[#a64257]">{isEnglish ? "Sign out" : "تسجيل الخروج"}</button>
+          <button type="button" onClick={() => void supabase?.auth.signOut()} className="rounded-full border border-[#e8c8cf] bg-white px-4 py-2 text-xs font-bold text-[#a64257]">{isEnglish ? "Sign out" : "تسجيل الخروج"}</button>
         </div>
         <div className="mt-5 grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-white/85 p-3 text-center"><strong className="block text-2xl text-[#4a2d33]">{orders.length}</strong><span className="text-[11px] text-[#806b70]">الطلبات</span></div>
