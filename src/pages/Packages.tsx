@@ -27,7 +27,7 @@ export function Packages() {
         <div className="mx-auto grid max-w-md items-stretch gap-2.5 sm:max-w-none sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {packages.map((item) => {
             const featured = item.id === "plus"
-            const benefits = isEnglish ? ["Each invitation has its own details", "Valid until one week after the last event", "Events must be within the next 3 months"] : item.id === "single" ? ["الدعوة صالحة لحد أسبوع بعد الفرح", "الطلب متاح لو الفرح خلال 3 شهور", "تقدر تعدّل بحرية قبل إرسال طلب التفعيل"] : ["كل دعوة مستقلة بتفاصيلها", "الباقة صالحة لحد أسبوع بعد آخر فرح فيها", "كل دعوة لازم فرحها يكون خلال 3 شهور وقت إضافتها"]
+            const benefits = isEnglish ? ["Each invitation has its own details", "Valid for 30 days after the event date", "Events must be within the next 3 months"] : item.id === "single" ? ["الدعوة صالحة لمدة 30 يوم بعد الفرح", "الطلب متاح لو الفرح خلال 3 شهور", "تقدر تعدّل بحرية قبل إرسال طلب التفعيل"] : ["كل دعوة مستقلة بتفاصيلها", "الباقة صالحة لحد 30 يوم بعد آخر فرح فيها", "كل دعوة لازم فرحها يكون خلال 3 شهور وقت إضافتها"]
             return (
               <article key={item.id} className={"da3-package-card relative flex flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-[0_5px_18px_rgba(91,48,60,0.045)] sm:rounded-[26px] sm:p-5 " + (featured ? "border-[#d9a3ae] ring-1 ring-[#f4e2e6] sm:shadow-[0_10px_28px_rgba(166,66,87,0.08)]" : "border-[#f0dce1]")}>
                 <div className="flex items-center justify-between gap-2">
