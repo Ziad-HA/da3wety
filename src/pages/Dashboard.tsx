@@ -10,8 +10,7 @@ import { useLanguage } from "../lib/language"
 function csv(invite: DashboardInvite) {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
   const rows = [["الاسم", "رقم الهاتف", "الحضور", "العدد", "ملاحظة"], ...invite.rsvps.map((r) => [r.name, r.phone ?? "", r.attending ? "حاضر" : "معتذر", String(r.attending ? r.guests : 0), r.note ?? ""])]
-  const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("
-")], { type: "text/csv;charset=utf-8" })
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" })
   const a = document.createElement("a")
   a.href = URL.createObjectURL(blob)
   a.download = `ردود-${invite.draft.groom}-${invite.draft.bride}.csv`
