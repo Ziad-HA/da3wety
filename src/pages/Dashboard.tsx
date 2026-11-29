@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react"
-import { Link, useLocation, useParams, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useParams } from "react-router-dom"
 import { getPackage, site } from "../config"
 import { fetchDashboard, type Dashboard as Data, type DashboardInvite } from "../lib/api"
 import { clearDraft, writeOwnerToken } from "../lib/storage"
@@ -22,7 +22,6 @@ export function Dashboard() {
   const { token = "" } = useParams()
   const location = useLocation()
   const isGuestPage = location.pathname.startsWith("/guests/")
-  const [params] = useSearchParams()
   const [data, setData] = useState<Data | null>(null)
   const [state, setState] = useState<"loading" | "error" | "ready">("loading")
   const [copied, setCopied] = useState("")
