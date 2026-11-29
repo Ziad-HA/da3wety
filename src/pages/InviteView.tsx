@@ -195,7 +195,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
             rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : undefined}
             shareUrl={window.location.href}
           />
-          <InviteAdditions draft={draft} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
+          <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
           </>
         ) : isSite ? (
           <>
@@ -206,7 +206,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : null}
                 shareUrl={window.location.href}
               />
-              <InviteAdditions draft={draft} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
+              <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
                 <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
               </>
             ) : draft.templateId === "royal-blue" ? (
@@ -214,7 +214,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 <RoyalBlueInvite
                   draft={draft}
                   endingAdditions={<>
-                    <InviteAdditions draft={draft} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
+                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
                     <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                   </>}
                 />
