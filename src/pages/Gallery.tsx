@@ -67,7 +67,7 @@ export function Gallery() {
             <h2 className="mt-1 font-display text-xl text-[#4a2d33] sm:text-3xl">{isEnglish ? "Choose an occasion" : "اختار المناسبة"}</h2>
             <p className="mt-1 hidden text-xs text-[#90777d] sm:block sm:text-sm">{isEnglish ? "Filter designs by occasion." : "فلتر التصميمات حسب نوع مناسبتك."}</p>
           </div>
-          <div className="shrink-0 rounded-xl border border-[#e8c8cf] bg-white px-3 py-2 text-center sm:rounded-2xl sm:px-5 sm:py-3"><p className="text-[10px] text-[#90777d]">{isEnglish ? "One invitation" : "سعر الدعوة الواحدة"}</p><strong className="text-base font-extrabold text-[#a64257] sm:text-xl">300 {isEnglish ? "EGP" : "جنيه"}</strong></div>
+          <div className="shrink-0 rounded-xl border border-[#e8c8cf] bg-white px-3 py-2 text-center sm:rounded-2xl sm:px-5 sm:py-3"><p className="text-[10px] text-[#90777d]">{isEnglish ? "Invitation price" : "سعر الدعوة"}</p><strong className="text-base font-extrabold text-[#a64257] sm:text-xl">300 {isEnglish ? "EGP" : "جنيه"}</strong><p className="mt-1 text-[9px] text-[#90777d] sm:text-[11px]">{isEnglish ? "One-time payment · no subscription" : "مرة واحدة · بدون اشتراك أو رسوم مخفية"}</p></div>
         </div>
 
         <div className="mt-5 grid gap-2 sm:grid-cols-[1fr_auto]">
