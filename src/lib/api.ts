@@ -7,7 +7,7 @@ export type DashboardInvite = {
   id: string
   draft: InviteDraft
   createdAt: string
-  summary: { replies: number; attending: number; declined: number; guests: number }
+  summary: { replies: number; attending: number; declined: number; guests: number; opens: number; lastOpenedAt: string | null }
   rsvps: Rsvp[]
 }
 export type Dashboard = {
@@ -51,6 +51,9 @@ export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?to
 
 export const addInvite = (token: string, draft: InviteDraft) =>
   call<{ inviteId: string; remaining: number; error?: string }>("/api/invites", { method: "POST", json: { token, draft } })
+
+export const recordInviteOpen = (inviteId: string) =>
+  call<{ ok?: boolean; error?: string }>("/api/open", { method: "POST", json: { inviteId } })
 
 export const fetchInvite = (id: string) =>
   call<{ status: "ready" | "pending" | "expired"; inviteId?: string; draft?: InviteDraft }>(`/api/invites?id=${encodeURIComponent(id)}`)
