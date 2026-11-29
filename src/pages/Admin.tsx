@@ -48,7 +48,7 @@ export function Admin() {
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${o.status === "paid" ? "bg-[#edf7ef] text-[#38764a]" : o.status === "rejected" ? "bg-red-50 text-red-800" : "bg-[#fff4de] text-[#795a2d]"}`}>{o.status}</span>
             </div>
             <p className="mt-2 text-sm text-[#4a2d33]">{o.invites.map((i) => `${i.draft.groom} و${i.draft.bride}${i.draft.date ? ` (الفرح ${i.draft.date})` : ""}`).join("، ")}</p>
-            <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>
+            <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>{o.receiptUrl ? <a href={o.receiptUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-10 items-center rounded-full border border-[#b8ddc5] bg-[#f1faf4] px-4 text-xs font-bold text-[#176447]">عرض إيصال التحويل ↗</a> : <p className="mt-2 text-xs text-[#9a8187]">لم يتم رفع إيصال بعد.</p>}
             <button type="button" onClick={() => copyLink(o.id, o.ownerToken)} className="mt-3 min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك العميل ✓" : "نسخ لينك لوحة العميل"}</button>
             {o.status === "pending" ? (
               <div className="mt-3 flex gap-2">
