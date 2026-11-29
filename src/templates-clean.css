@@ -211,9 +211,13 @@ html body .curtain-hero h1 i { color: #d9b46b !important; }
 .curtain-extra .btn-ghost { border: 1px solid #d9b46b; color: #f6dfae; justify-content: center; }
 
 /* الكارت الكريمي: مقاسه 9:16 زي باقي الكروت، وكل حاجة جواه بتتحسب من عرضه */
+.bv-floral { position: absolute; z-index: 0; bottom: 2.5cqw; width: 21cqw; height: 21cqw; object-fit: contain; opacity: .9; pointer-events: none; filter: saturate(.9); }
+.bv-floral-left { left: 2cqw; transform: rotate(-18deg); }
+.bv-floral-right { right: 2cqw; transform: scaleX(-1) rotate(-18deg); }
+.bv-frame > :not(.bv-floral) { position: relative; z-index: 1; }
 html body .invite.bv-card { display: flex; width: 100%; padding: 2.8cqw; border-radius: 7cqw; background: #f8efdc; color: #4d101c; font-family: var(--invite-font-ar), "Amiri", serif; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
 html body .invite.bv-card[dir="ltr"] { font-family: var(--invite-font-en), "Cormorant Garamond", serif; }
-.bv-frame { flex: 1; align-self: stretch; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; border: .4cqw solid #b8904f; border-radius: 5cqw; outline: 1px solid rgba(184,144,79,.45); outline-offset: -1.6cqw; padding: 5cqw 5cqw; }
+.bv-frame { position: relative; flex: 1; align-self: stretch; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; border: .4cqw solid #b8904f; border-radius: 5cqw; outline: 1px solid rgba(184,144,79,.45); outline-offset: -1.6cqw; padding: 5cqw 5cqw; }
 :where(html body) .bv-card :where(p, button.edit-line) { margin: 0; max-width: 100%; overflow-wrap: anywhere; white-space: pre-line; line-height: 1.65; font-size: 4.2cqw; }
 html body .bv-card .bv-basmala { font-family: "Amiri", serif; font-size: 6.4cqw; color: #7a1b2c; }
 .bv-divider { color: #b8904f; font-size: 5cqw; line-height: 1; }
