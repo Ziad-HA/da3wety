@@ -31,7 +31,6 @@ type Props = { draft: InviteDraft; template: Template; autoScroll: boolean }
 /** شريط الدعوة الطويل: بيطلع من الظرف وبينزل لتحت لوحده لحد ما الضيف يلمس الشاشة. */
 export function StripInvite({ draft, template, autoScroll }: Props) {
   const ref = useRef<HTMLElement>(null)
-  const photo = clean(draft.photoOne)
   const gallery = [clean(draft.photoTwo), ...draft.gallery.split(/\s+/).map(clean)].filter(Boolean).slice(0, 6)
   const place = [draft.venue, draft.city].filter(Boolean).join(" · ")
   const style = { "--paper": template.vars.paper, "--ink": template.vars.ink, "--gold": template.vars.gold, "--soft": template.vars.soft } as CSSProperties
