@@ -4,10 +4,10 @@ import { useLanguage } from "../lib/language"
 
 export function Auth() {
   const { isEnglish } = useLanguage()
-  useEffect(() => { document.title = isEnglish ? "Your account — Da3wety" : "حسابك — دعوتي" }, [])
+  useEffect(() => { document.title = isEnglish ? "Your account — Da3wety" : "حسابك — دعوتي" }, [isEnglish])
 
   return (
-    <main id="main" dir="rtl" className="min-h-[75vh] px-4 py-10 sm:py-16">
+    <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="min-h-[75vh" px-4 py-10 sm:py-16">
       <section className="mx-auto max-w-md overflow-hidden rounded-[30px] border border-[#f0dce1] bg-white shadow-[0_20px_70px_rgba(74,45,51,.09)]">
         <div className="bg-[linear-gradient(135deg,#fff0f3,#fffaf4)] px-6 py-8 text-center sm:px-9">
           <span className="text-4xl text-[#b83b50]">♡</span>
