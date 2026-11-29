@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { SiteInvite } from "../components/SiteInvite"
-import { MediaUploadField } from "../components/MediaUploadField"
+import { ImageAssistantField } from "../components/ImageAssistantField"
 import { NasheedPicker } from "../components/NasheedPicker"
 import { FontPicker } from "../components/FontPicker"
 import { VenueField } from "../components/VenueField"
@@ -251,7 +251,7 @@ export function Editor() {
                   <p className="mt-1 text-xs leading-5 text-[#806b70]">{isEnglish ? "Make your invitation more personal. This is optional." : "خلي دعوتكم مميزة بصورة ليكم — الإضافة اختيارية."}</p>
                 </div>
               </div>
-              <MediaUploadField label={isEnglish ? "Choose your photo" : "اختار صورة من جهازك"} kind="image" value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
+              <ImageAssistantField label={isEnglish ? "Choose and adjust your photo" : "اختار وظبط صورتكم"} value={draft.photoOne || draft.photoTwo} onChange={(url) => update({ photoOne: url, photoTwo: "" })} />
               <p className="mt-2 text-[11px] font-medium text-[#9a626f]">{isEnglish ? "One photo, up to 8 MB. The photo section appears only if you upload an image." : "صورة واحدة بحد أقصى ٨ ميجابايت — قسم الصورة هيظهر في الدعوة بعد رفعها."}</p>
             </section>
           ) : null}
