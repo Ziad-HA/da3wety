@@ -293,6 +293,7 @@ export function TemplatePreview() {
                 <ChateauInvite language={isEnglish ? "en" : "ar"} draft={draft} preview />
               ) : template.id === "royal-blue" ? (
                 <RoyalBlueInvite
+                  language={isEnglish ? "en" : "ar"}
                   draft={draft}
                   preview
                   endingAdditions={<InviteAdditions draft={draft} language={isEnglish ? "en" : "ar"} preview shareUrl={window.location.href} palette={{ paper: "#F1F6FC", ink: "#173B60", gold: "#B99655", soft: "#526A85" }} showParents={false} />}
@@ -312,7 +313,7 @@ export function TemplatePreview() {
             ) : (
               <>
                 <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full max-w-[390px] overflow-hidden rounded-[24px] shadow-2xl"}>
-                  <Invitation draft={draft} en={language === "en"} />
+                  <Invitation draft={draft} en={isEnglish} />
                 </div>
                 <SiteInvite draft={draft} template={template} preview sectionsOnly />
               </>
