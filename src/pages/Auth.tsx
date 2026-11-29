@@ -66,14 +66,16 @@ export function Auth() {
               <Link to="/account" className="btn-gold grid min-h-12 w-full place-items-center">{isEnglish ? "Open my orders" : "افتح طلباتي"}</Link>
             </>
           ) : (
-            <button type="button" onClick={() => signInWith("google")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-white px-5 text-sm font-bold text-[#4a2d33] transition hover:bg-[#fff7f8] disabled:cursor-wait disabled:opacity-60">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-white font-extrabold text-[#4285F4] shadow-sm">G</span>
-              {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Google" : "المتابعة باستخدام Google")}
-            </button>
-            <button type="button" onClick={() => signInWith("facebook")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#dce5f5] bg-white px-5 text-sm font-bold text-[#2457a6] transition hover:bg-[#f5f8ff] disabled:cursor-wait disabled:opacity-60">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1877F2] font-extrabold text-white">f</span>
-              {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Facebook" : "المتابعة باستخدام Facebook")}
-            </button>
+            <>
+              <button type="button" onClick={() => signInWith("google")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#eadfe1] bg-white px-5 text-sm font-bold text-[#4a2d33] transition hover:bg-[#fff7f8] disabled:cursor-wait disabled:opacity-60">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-white font-extrabold text-[#4285F4] shadow-sm">G</span>
+                {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Google" : "المتابعة باستخدام Google")}
+              </button>
+              <button type="button" onClick={() => signInWith("facebook")} disabled={loading} className="flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#dce5f5] bg-white px-5 text-sm font-bold text-[#2457a6] transition hover:bg-[#f5f8ff] disabled:cursor-wait disabled:opacity-60">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#1877F2] font-extrabold text-white">f</span>
+                {loading ? (isEnglish ? "Connecting…" : "جاري الاتصال…") : (isEnglish ? "Continue with Facebook" : "المتابعة باستخدام Facebook")}
+              </button>
+            </>
           )}
           {error ? <p role="alert" className="text-center text-sm font-bold text-red-700">{error}</p> : null}
           <Link to="/templates" className="text-center text-sm font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Browse invitations" : "تصفح الدعوات"}</Link>
