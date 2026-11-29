@@ -251,7 +251,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
         ) : (
           <>
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
-          <Invitation draft={draft} />
+          <Invitation draft={draft} en={language === "en"} />
         </div>
         {isCardPage ? <SiteInvite draft={draft} template={template} sectionsOnly /> : null}
         <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
