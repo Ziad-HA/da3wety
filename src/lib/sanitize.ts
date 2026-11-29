@@ -34,13 +34,13 @@ function multiline(value: unknown, max: number, lines: number): string {
 }
 
 function validDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
   const parsed = new Date(`${value}T00:00:00.000Z`)
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
 }
 
 function validTime(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\\d{2}:\\d{2}$/.test(value)) return false
+  if (typeof value !== "string" || !/^\d{2}:\d{2}$/.test(value)) return false
   const [hours, minutes] = value.split(":").map(Number)
   return hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59
 }
