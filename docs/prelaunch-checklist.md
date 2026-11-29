@@ -20,7 +20,10 @@ Use a deployed Preview environment with test data before enabling real customer 
 - [ ] Complete a test manual-payment order; verify the pending order and invitation are created exactly once.
 - [ ] Approve and reject test orders from the admin page; verify status and invitation access.
 - [ ] Open the customer dashboard from its private token link on a second browser/device.
-- [ ] Create guest-specific links with Arabic and English names; verify the greeting and RSVP prefill.
+- [ ] After activation, verify the customer sees the four-step onboarding panel and can follow its dashboard/guest-management links.
+- [ ] Save a design to an authenticated account, edit it, sign in on another device, and confirm the latest draft syncs correctly.
+- [ ] Upload a receipt from checkout and the pending dashboard; confirm the admin can open the private signed link and that guests cannot access it.
+- [ ] Change an active invitation date; verify the public invitation updates, expiry recalculates, and couple names remain unchanged.
 - [ ] Submit attending and declining RSVP responses, including a message and guest count; verify dashboard totals and export.
 - [ ] Open a database-backed invitation from a fresh browser session; verify the opens counter and last-opened time update. Reopen it and confirm repeat visits are counted.
 - [ ] Verify expired and pending invitations do not accept RSVPs or expose the invitation draft.
@@ -29,12 +32,14 @@ Use a deployed Preview environment with test data before enabling real customer 
 
 - [ ] Test Google OAuth from a deployed HTTPS URL, including callback, refresh persistence, and sign-out.
 - [ ] Test Facebook OAuth from a deployed HTTPS URL, including callback, refresh persistence, and sign-out.
-- [ ] Decide and implement how a Supabase auth user is linked to an order. At present, the private dashboard `owner_token` is separate from the Supabase auth session.
+- [ ] Test linking an existing order to a Supabase auth user with the private owner token, including a second account attempting to claim an already-linked order.
+- [ ] Verify saved-design ownership: another account cannot read, overwrite, or delete a design it does not own.
 
 ## Uploads, privacy, and operations
 
 - [ ] Upload allowed image/audio types at the size limit and confirm rejected types/sizes fail safely.
-- [ ] Verify the Supabase Storage bucket enforces its 12 MiB maximum and allowed MIME types independently of client validation.
+- [ ] Verify invitation media storage enforces its 12 MiB maximum and allowed MIME types independently of client validation.
+- [x] Create the private `payment-receipts` bucket with a 5 MiB limit and JPEG/PNG/WebP/PDF allowlist in the connected Supabase project.
 - [ ] Confirm public invitation media contains only material the customer intends to share with invite recipients.
 - [ ] Confirm Vercel server-only Supabase credentials and `ADMIN_KEY` are configured for Production/Preview and never exposed as `VITE_*` variables.
 - [ ] Verify the database RLS and Storage policies in the live Supabase project.
@@ -47,6 +52,7 @@ Use a deployed Preview environment with test data before enabling real customer 
 ## Known limitations to resolve or consciously accept
 
 - Open analytics are implemented for database-backed invitations; verify the counter and last-opened timestamp in an end-to-end test. Legacy self-contained links do not report opens.
-- Google/Facebook sign-in is not yet linked to order ownership.
+- Google/Facebook OAuth and the new account-to-order linking flow still need a real HTTPS callback/refresh test.
+- Receipt upload, after-activation onboarding, and cross-device design sync are implemented in the branch but still need end-to-end browser verification.
 - Current order creation supports Vodafone Cash and InstaPay manual transfers only; confirm the displayed InstaPay recipient and Vodafone Cash number before accepting live transfers. Paymob code is not wired into order creation.
 - The app now uses 30 days after the event date (or 30 days after activation if the event date has already passed); verify this rule with a real test order before launch.
