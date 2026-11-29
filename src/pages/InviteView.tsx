@@ -184,6 +184,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     {audio}
     <main className={`tpl-clean tpl-${draft.templateId} invite-public-page invite-floral-flow min-h-dvh px-4 py-8${isStrip ? " strip-page" : ""}${isSite ? " site-page" : ""}${draft.templateId === "royal-blue" ? " royal-blue-page" : ""}${draft.templateId === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`} style={{ background: isStrip ? "#4b4e30" : isSite ? (draft.templateId === "chateau" ? "#F5F2EA" : draft.templateId === "royal-blue" ? "#EAF0F7" : draft.templateId === "magnolia-ivory" ? "#F7F1E8" : "#EFE7D1") : template.vars.shell, color: isStrip ? "#f4efe2" : isSite ? (draft.templateId === "chateau" ? "#1E4030" : draft.templateId === "magnolia-ivory" ? "#59483D" : "#5E1C2A") : isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"`, "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`, "--flow-paper": template.vars.paper, "--flow-ink": template.vars.ink, "--flow-gold": template.vars.gold, "--flow-shell": template.vars.shell, "--opening-ink": isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--opening-accent": isLight(template.vars.shell) ? template.vars.gold : "#f2d9a4" } as CSSProperties}>
       <RomanticPetals />
+      {guestName ? <p className="w-full rounded-2xl border border-white/60 bg-white/75 px-4 py-3 text-center font-bold text-[#633c47] shadow-sm">{`أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا ♡`}</p> : null}
       <div className={`mx-auto grid w-full ${isSite ? (draft.templateId === "royal-blue" ? "max-w-5xl" : "max-w-6xl") : "max-w-md"} justify-items-center gap-5`}>
         {isGarden ? (
           <>
@@ -272,12 +273,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           </>}
           {rsvpLink ? <a href={rsvpLink} target="_blank" rel="noreferrer" className={`${inviteId ? "btn-ghost bg-white/80" : "btn-gold"} w-full justify-center`}>{inviteId ? "أو كلّمنا على واتساب" : "أكد حضورك على واتساب ♡"}</a> : null}
           <div className="w-full"><StoryActions draft={draft} code={code} /></div>
-          <section className="w-full rounded-[26px] border border-white/70 bg-white/80 p-4 text-center shadow-lg">
-            <p className="font-bold text-[#4a2d33]">احتفظ بالدعوة وشاركها</p>
-            <p className="mt-1 text-xs text-[#806b70]">امسح رمز QR لفتح نفس الدعوة بسهولة.</p>
-            <img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#f0dce1] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(`${window.location.origin}/i/${code}`)}`} />
-            <p className="mt-2 break-all text-[10px] text-[#9a8187]">{`${window.location.origin}/i/${code}`}</p>
-          </section>
+
           <Link to="/" className="text-sm font-bold underline-offset-4 hover:underline">دعوة من دعوتي</Link>
         </> : null}
       </div>
