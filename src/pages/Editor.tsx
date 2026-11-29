@@ -300,7 +300,7 @@ export function Editor() {
                   <span>صور المعرض — رابط صورة في كل سطر (لحد ٦ صور)</span>
                   <textarea rows={4} dir="ltr" maxLength={900} value={draft.gallery} placeholder="https://..." onFocus={() => setActive("gallery")} onChange={(event) => update({ gallery: event.target.value })} />
                 </label> : null}
-                <a className="btn-ghost justify-center" target="_blank" rel="noreferrer" href={`/i/${encodeDraft(draft)}`}>معاينة القالب كاملة ↗</a>
+                <a className="btn-ghost justify-center" target="_blank" rel="noreferrer" href={`/preview/${template.id}`}>معاينة القالب كاملة ↗</a>
               </div>
             ) : null}
           </details> : null}
