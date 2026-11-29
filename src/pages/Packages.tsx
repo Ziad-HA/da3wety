@@ -10,7 +10,7 @@ export function Packages() {
   const requestedReturn = searchParams.get("return")
   const returnTo = requestedReturn?.startsWith("/") && !requestedReturn.startsWith("//") ? requestedReturn : "/templates"
 
-  useEffect(() => { document.title = isEnglish ? "Packages — Da3wety" : "الباقات — دعوتي" }, [])
+  useEffect(() => { document.title = isEnglish ? "Packages — Da3wety" : "الباقات — دعوتي" }, [isEnglish])
 
   return (
     <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="da3-packages min-h-[70vh] bg-[#fffafb]">
@@ -27,11 +27,11 @@ export function Packages() {
         <div className="mx-auto grid max-w-md items-stretch gap-2.5 sm:max-w-none sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {packages.map((item) => {
             const featured = item.id === "plus"
-            const benefits = item.id === "single" ? ["الدعوة صالحة لحد أسبوع بعد الفرح", "الطلب متاح لو الفرح خلال 3 شهور", "تقدر تعدّل بحرية قبل إرسال طلب التفعيل"] : ["كل دعوة مستقلة بتفاصيلها", "الباقة صالحة لحد أسبوع بعد آخر فرح فيها", "كل دعوة لازم فرحها يكون خلال 3 شهور وقت إضافتها"]
+            const benefits = isEnglish ? ["Each invitation has its own details", "Valid until one week after the last event", "Events must be within the next 3 months"] : item.id === "single" ? ["الدعوة صالحة لحد أسبوع بعد الفرح", "الطلب متاح لو الفرح خلال 3 شهور", "تقدر تعدّل بحرية قبل إرسال طلب التفعيل"] : ["كل دعوة مستقلة بتفاصيلها", "الباقة صالحة لحد أسبوع بعد آخر فرح فيها", "كل دعوة لازم فرحها يكون خلال 3 شهور وقت إضافتها"]
             return (
               <article key={item.id} className={"da3-package-card relative flex flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-[0_5px_18px_rgba(91,48,60,0.045)] sm:rounded-[26px] sm:p-5 " + (featured ? "border-[#d9a3ae] ring-1 ring-[#f4e2e6] sm:shadow-[0_10px_28px_rgba(166,66,87,0.08)]" : "border-[#f0dce1]")}>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#fff0f2] px-2.5 py-1 text-[11px] font-extrabold text-[#a64257] sm:px-3 sm:py-1.5 sm:text-xs">{item.label || "باقة مرنة"}</span>
+                  <span className="rounded-full bg-[#fff0f2] px-2.5 py-1 text-[11px] font-extrabold text-[#a64257] sm:px-3 sm:py-1.5 sm:text-xs">{isEnglish ? (item.id === "plus" ? "Most popular" : item.id === "premium" ? "Best value" : item.id === "basic" ? "Good choice" : "Flexible") : (item.label || "باقة مرنة")}</span>
                   {featured ? <span className="rounded-full bg-[#a64257] px-2.5 py-1 text-[11px] font-bold text-white">{isEnglish ? "Featured" : "الأكثر تميزًا"}</span> : null}
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-3 sm:mt-4 sm:block">
@@ -60,7 +60,7 @@ export function Packages() {
                   </summary>
                   <div className="mt-2 border-t border-[#f3e4e8] pt-2">
                     <p className="text-[11px] font-bold text-[#4a2d33]">{isEnglish ? "Package features" : "مميزات الباقة"}</p>
-                    {item.features.map((feature) => <p key={feature} className="mt-1 flex gap-2 text-[11px] leading-5 text-[#665258]"><span className="text-[#b83b50]">✓</span><span>{feature}</span></p>)}
+                    {(isEnglish ? (item.id === "single" ? ["10+ Arabic and English fonts", "Optional couple photo", "Choose your music", "RSVP, location and countdown"] : item.id === "basic" ? ["Create 4 different invitations", "A separate link and image for each invitation"] : item.id === "plus" ? ["Create 9 different invitations", "Customize each invitation independently"] : ["Create 50 different invitations", "A unique link and image for every invitation"]) : item.features).map((feature) => <p key={feature} className="mt-1 flex gap-2 text-[11px] leading-5 text-[#665258]"><span className="text-[#b83b50]">✓</span><span>{feature}</span></p>)}
                     {benefits.map((benefit) => <p key={benefit} className="mt-1 text-[11px] leading-5 text-[#665258]">• {benefit}</p>)}
                   </div>
                 </details>
