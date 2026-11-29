@@ -111,11 +111,11 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
             {/* Couple names */}
             <div className="lavender-names-row">
               <Line field="groom" className="lavender-name groom" active={activeField} onSelect={onSelect}>
-                {draft.groom || "محمد"}
+                {draft.groom || (en ? "Groom" : "محمد")}
               </Line>
               <span className="lavender-amp-space" aria-hidden="true" />
               <Line field="bride" className="lavender-name bride" active={activeField} onSelect={onSelect}>
-                {draft.bride || "ليلى"}
+                {draft.bride || (en ? "Bride" : "ليلى")}
               </Line>
             </div>
 
@@ -204,7 +204,7 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
         <Line field="groom" className="t-name" active={activeField} onSelect={onSelect}>
           {draft.groom || "اسم العريس"}
         </Line>
-        <span className="t-waaw" aria-hidden="true">و</span>
+        <span className="t-waaw" aria-hidden="true">{en ? "&" : "و"}</span>
         <Line field="bride" className="t-name" active={activeField} onSelect={onSelect}>
           {draft.bride || "اسم العروسة"}
         </Line>
