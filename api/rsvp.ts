@@ -29,7 +29,7 @@ export default async function handler(req: Req, res: Res) {
     if (!orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return send(res, 410, { error: "expired" })
     // رقم الهاتف يحدد رد الضيف لنفس الدعوة؛ إعادة الإرسال تحدّث الرد بدل تكراره.
     // نبحث عن الرد السابق قبل حدّ السعة حتى يظل الضيف قادرًا على تعديل رده عند امتلاء القائمة.
-    const existing = await db<Pick<RsvpRow, "id">[]>(`rsvps?invite_id=${eq(id)}&phone=${eq(phone)}&select=id&limit=1`)
+    const existing = await db<Pick<RsvpRow, "id">[]>(`rsvps?invite_id=${eq(id)}&phone=${eq(phoneDigits)}&select=id&limit=1`)
     const response = { name, phone: phoneDigits, attending, guests, note: note || null }
     if (existing[0]) {
       await db(`rsvps?id=${eq(String(existing[0].id))}`, { method: "PATCH", body: response, prefer: "return=minimal" })
