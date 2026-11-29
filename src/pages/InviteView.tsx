@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
 import { VenueMap } from "../components/VenueMap"
+import { PhotoMoments } from "../components/PhotoMoments"
 import { Invitation } from "../components/Invitation"
 import { getTemplate } from "../data"
 import { isLight } from "../lib/color"
@@ -78,7 +79,6 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const seconds = Math.floor((remaining % 60000) / 1000)
   const safeUrl = (value: string) => { try { const url = new URL(value, window.location.origin); return url.protocol === "https:" || url.protocol === "http:" ? url.href : "" } catch { return "" } }
   const musicUrl = safeUrl(draft.musicUrl)
-  const photos = [draft.photoOne, draft.photoTwo].map(safeUrl).filter(Boolean)
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer) }, [])
   const rsvpNumber = draft.rsvpPhone.replace(/\D/g, "")
   const rsvpLink = rsvpNumber ? `https://wa.me/${rsvpNumber}?text=${encodeURIComponent(`أهلاً، حابب أأكد حضوري لمناسبة ${draft.groom} و${draft.bride}.`)}` : ""
@@ -289,7 +289,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           <p className="text-xs font-bold tracking-wide opacity-70">الوقت المتبقي على فرحتنا</p>
           {eventDate && !Number.isNaN(eventDate.getTime()) ? <div className="mt-3 grid grid-cols-4 gap-2" dir="rtl">{[[days,"يوم"],[hours,"ساعة"],[minutes,"دقيقة"],[seconds,"ثانية"]].map(([value,label]) => <div key={String(label)} className="rounded-2xl bg-white px-1 py-3 shadow-sm"><strong className="block font-display text-2xl text-[#a64257]">{String(value).padStart(2,"0")}</strong><span className="mt-1 block text-[10px] text-[#806b70]">{label}</span></div>)}</div> : <p className="mt-3 text-sm">ميعاد المناسبة هيتحدد قريبًا</p>}
         </section>
-        {photos.length ? <section className="invite-photo-moments w-full rounded-[26px] border border-white/70 bg-white/80 p-4 shadow-lg"><p className="mb-3 text-center font-bold text-[#4a2d33]">صور من حكايتنا ♡</p><div className="grid grid-cols-2 gap-2">{photos.map((photo, index) => <img key={photo} src={photo} alt={`صورة من المناسبة ${index + 1}`} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />)}</div></section> : null}
+        <PhotoMoments draft={draft} />
         </>}
           </>
         )}
