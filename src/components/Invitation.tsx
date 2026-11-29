@@ -109,7 +109,7 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
     )
   }
 
-  if (template.id === "burgundy-velvet" || template.id === "pearl-shell") {
+  if (template.id === "burgundy-velvet" || template.id === "pearl-shell" || template.id === "garden-gate") {
     return <BurgundyCard draft={draft} en={en} vars={vars} activeField={activeField} onSelect={onSelect} />
   }
 

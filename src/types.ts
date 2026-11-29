@@ -12,6 +12,7 @@ export const templateIds = [
   "magnolia-ivory",
   "trial-envelope",
   "pearl-shell",
+  "garden-gate",
 ] as const
 
 export type TemplateId = (typeof templateIds)[number]
