@@ -15,6 +15,7 @@ const FAQ = lazy(() => import("./pages/FAQ").then((m) => ({ default: m.FAQ })))
 const InviteView = lazy(() => import("./pages/InviteView").then((m) => ({ default: m.InviteView })))
 const SeoContentPage = lazy(() => import("./pages/SeoContentPage").then((m) => ({ default: m.SeoContentPage })))
 const Privacy = lazy(() => import("./pages/Privacy").then((m) => ({ default: m.Privacy })))
+const DataDeletion = lazy(() => import("./pages/DataDeletion").then((m) => ({ default: m.DataDeletion })))
 const Terms = lazy(() => import("./pages/Terms").then((m) => ({ default: m.Terms })))
 const Account = lazy(() => import("./pages/Account").then((m) => ({ default: m.Account })))
 const Auth = lazy(() => import("./pages/Auth").then((m) => ({ default: m.Auth })))
@@ -90,6 +91,7 @@ export function App() {
           <Route path="/كروت-افراح" element={<SeoContentPage pageKey="/كروت-افراح" />} />
           <Route path="/صيغ-دعوة-زفاف" element={<SeoContentPage pageKey="/صيغ-دعوة-زفاف" />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/data-deletion" element={<DataDeletion />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/editor/:id" element={<Editor />} />
           <Route path="/checkout" element={<Checkout />} />
