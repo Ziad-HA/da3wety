@@ -37,12 +37,14 @@ async function create(req: Req, res: Res) {
 
   const pkg = getPackage(String(b.packageId))
   const token = ownerToken()
+  const requestedOrderId = String(b.orderId ?? "")
+  const safeRequestedOrderId = /^DA3-\\d{9}$/.test(requestedOrderId) ? requestedOrderId : ""
   let order: OrderRow | undefined
   for (let attempt = 0; attempt < 4 && !order; attempt++) {
     try {
       const rows = await db<OrderRow[]>("orders", {
         method: "POST",
-        body: { id: orderId(), package_id: pkg.id, quantity: pkg.quantity, amount: pkg.price, method, ref_no: refNo || null, owner_token: token, ...(user ? { user_id: user.id } : {}) },
+        body: { id: attempt === 0 && safeRequestedOrderId ? safeRequestedOrderId : orderId(), package_id: pkg.id, quantity: pkg.quantity, amount: pkg.price, method, ref_no: refNo || null, owner_token: token, ...(user ? { user_id: user.id } : {}) },
       })
       order = rows[0]
     } catch (error) {
