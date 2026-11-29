@@ -47,7 +47,14 @@ async function add(req: Req, res: Res) {
   const existing = await db<InviteRow[]>(`invites?order_id=${eq(order.id)}&select=id`)
   if (existing.length >= order.quantity) return send(res, 409, { error: "package_full" })
   const id = inviteId()
-  await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  try {
+    await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : ""
+    if (message.includes("package_full")) return send(res, 409, { error: "package_full" })
+    if (message.includes("order_not_paid")) return send(res, 402, { error: "not_paid" })
+    throw error
+  }
   // دعوة جديدة بتاريخ أبعد بتمد صلاحية الباقة (بنفس القاعدة)
   const next = expiresAt(new Date(order.paid_at ?? order.created_at), [draft.date])
   if (Date.parse(next) > Date.parse(order.expires_at)) await db(`orders?id=${eq(order.id)}`, { method: "PATCH", body: { expires_at: next }, prefer: "return=minimal" })
