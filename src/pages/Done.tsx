@@ -2,9 +2,8 @@ import { useEffect } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
 import { Invitation } from "../components/Invitation"
-import { getPackage } from "../config"
 import { useInvite } from "../lib/useInvite"
-import { clearDraft, readActivePackage, readLast, readOwnerToken, selectPackage } from "../lib/storage"
+import { clearDraft, readOwnerToken } from "../lib/storage"
 import { useLanguage } from "../lib/language"
 
 export function Done() {
@@ -13,10 +12,6 @@ export function Done() {
   const state = useInvite(code)
   const draft = state.status === "ready" ? state.draft : null
   const token = readOwnerToken()
-  const order = readLast()
-  const active = readActivePackage()
-  const bundle = active ? getPackage(active.packageId) : null
-  const remaining = bundle && active ? Math.max(0, bundle.quantity - active.used) : 0
 
   useEffect(() => {
     document.title = draft ? (isEnglish ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`) : (isEnglish ? "Invitation" : "الدعوة")
@@ -69,34 +64,13 @@ export function Done() {
           {token && state.status === "ready" && state.inviteId ? (
             <Link to={`/dashboard/${token}`} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#fff4f5] px-4 text-sm font-bold text-[#a64257]">{isEnglish ? "Order dashboard & guest replies →" : "لوحة الطلب وردود الضيوف ←"}</Link>
           ) : null}
-          {order && order.code === code ? <p className="mt-4 text-xs text-[#9a8187]">{isEnglish ? "Order number:" : "رقم الطلب:"} {order.id}</p> : null}
           <div className="mt-6 max-w-sm">
             <StoryActions draft={draft} code={code} />
           </div>
 
-          {bundle && active ? (
-            <div className="mt-7 rounded-2xl border border-[#f0dce1] bg-[#fbf7f3] p-4">
-              <div className="flex items-center justify-between gap-3">
-                <strong className="text-[#4a2d33]">{bundle.name}</strong>
-                <span className="text-sm font-bold text-[#08745d]">{active.used} / {bundle.quantity}</span>
-              </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#eadde0]">
-                <div className="h-full rounded-full bg-[#08745d]" style={{ width: `${Math.min(100, (active.used / bundle.quantity) * 100)}%` }} />
-              </div>
-              <p className="mt-3 text-sm text-[#806b70]">
-                {remaining > 0 ? isEnglish ? `${remaining} invitations remaining in your package.` : `متبقي لك ${remaining} دعوة في الباقة.` : (isEnglish ? "You’ve used all invitations in this package." : "استخدمت كل دعوات الباقة.")}
-              </p>
-              {remaining > 0 ? (
-                <Link to="/templates" onClick={clearDraft} className="btn-gold mt-4 w-full">{isEnglish ? "Create the next invitation" : "أنشئ الدعوة التالية"}</Link>
-              ) : null}
-            </div>
-          ) : null}
-
-          {remaining === 0 ? (
-            <div className="mt-7 border-t border-[#f3e6e9] pt-5">
-              <Link to="/templates" onClick={() => { clearDraft(); selectPackage("single") }} className="text-sm font-bold text-[#a64257] hover:underline">ابدأ طلب جديد ←</Link>
-            </div>
-          ) : null}
+          <div className="mt-7 border-t border-[#f3e6e9] pt-5">
+            <Link to="/templates" onClick={clearDraft} className="text-sm font-bold text-[#a64257] hover:underline">{isEnglish ? "Start a new order →" : "ابدأ طلب جديد ←"}</Link>
+          </div>
         </section>
       </div>
     </main>
