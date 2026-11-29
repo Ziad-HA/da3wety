@@ -42,8 +42,8 @@ export function Dashboard() {
 
     const tick = async () => {
       const status = await load()
-      if (stopped || status !== "pending") return
-      // الطلبات اليدوية ممكن تستغرق وقتًا للمراجعة؛ نحدّث بهدوء بدل التوقف بعد 5 دقائق.
+      if (stopped || status === "paid" || status === "rejected" || status === "expired") return
+      // أعد المحاولة لو الطلب لسه pending أو حصل خطأ شبكة مؤقت.
       timer = window.setTimeout(() => { void tick() }, 30_000)
     }
 
