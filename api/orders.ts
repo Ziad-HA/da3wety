@@ -1,7 +1,8 @@
 import { getPackage, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
-import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
+import { authenticatedUser } from "./_lib/auth.js"
+import { body, clientIp, header, limited, param, send, type Req, type Res } from "./_lib/http.js"
 import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
 
@@ -21,6 +22,9 @@ export default async function handler(req: Req, res: Res) {
 
 async function create(req: Req, res: Res) {
   if (limited(`order:${clientIp(req)}`, 12, 3600_000)) return send(res, 429, { error: "slow_down" })
+  const authorization = header(req, "authorization")
+  const user = authorization ? await authenticatedUser(req) : null
+  if (authorization && !user) return send(res, 401, { error: "unauthorized" })
   const b = body(req)
   const draft = sanitizeDraft(b.draft)
   const method = String(b.method ?? "")
@@ -39,7 +43,7 @@ async function create(req: Req, res: Res) {
     try {
       const rows = await db<OrderRow[]>("orders", {
         method: "POST",
-        body: { id: orderId(), package_id: pkg.id, quantity: pkg.quantity, amount: pkg.price, method, ref_no: refNo || null, owner_token: token },
+        body: { id: orderId(), package_id: pkg.id, quantity: pkg.quantity, amount: pkg.price, method, ref_no: refNo || null, owner_token: token, ...(user ? { user_id: user.id } : {}) },
       })
       order = rows[0]
     } catch (error) {
