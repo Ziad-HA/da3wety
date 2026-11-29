@@ -176,8 +176,8 @@ export function Editor() {
             <PhonePreview><Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} /></PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
-            <span className="text-sm text-[#806b70]">{isEnglish ? "Average price per invitation" : "متوسط سعر الدعوة"}</span>
-            <strong className="text-lg text-[#4a2d33]">{money(Math.round(selectedPackage.price / selectedPackage.quantity))}</strong>
+            <span className="text-sm text-[#806b70]">{isEnglish ? "Invitation price" : "سعر الدعوة"}</span>
+            <strong className="text-lg text-[#4a2d33]">{money(selectedPackage.price)}</strong>
           </div>
         </section>
 
