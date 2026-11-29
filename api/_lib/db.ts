@@ -45,6 +45,7 @@ export type OrderRow = {
   created_at: string
   paid_at: string | null
   expires_at: string | null
+  payment_receipt_path?: string | null
 }
 export type InviteRow = { id: string; order_id: string; draft: unknown; created_at: string }
 export type RsvpRow = { id: number; invite_id: string; name: string; phone: string; attending: boolean; guests: number; note: string | null; created_at: string }
