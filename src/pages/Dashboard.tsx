@@ -38,17 +38,22 @@ export function Dashboard() {
   useEffect(() => { document.title = isEnglish ? (isGuestPage ? "Guest management — Da3wety" : "My order — Da3wety") : (isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"); writeOwnerToken(token) }, [token, isGuestPage, isEnglish])
   useEffect(() => { try { localStorage.setItem(`da3wety-guest-names-${token}`, JSON.stringify(guestNames)) } catch { /* ignore */ } }, [token, guestNames])
   useEffect(() => {
-    let stop = false
-    let tries = 0
+    let stopped = false
+    let timer: number | undefined
+
     const tick = async () => {
       const status = await load()
-      if (stop) return
-      if (status === "paid") { window.setTimeout(tick, 15000); return }
-      if ((status === "pending" || params.get("paid") === "1") && status !== "rejected" && tries++ < 60) window.setTimeout(tick, 5000)
+      if (stopped || status !== "pending") return
+      // الطلبات اليدوية ممكن تستغرق وقتًا للمراجعة؛ نحدّث بهدوء بدل التوقف بعد 5 دقائق.
+      timer = window.setTimeout(() => { void tick() }, 30_000)
     }
+
     void tick()
-    return () => { stop = true }
-  }, [load, params])
+    return () => {
+      stopped = true
+      if (timer !== undefined) window.clearTimeout(timer)
+    }
+  }, [load])
 
   async function copy(id: string) {
     try { await navigator.clipboard.writeText(`${window.location.origin}${invitePath(id)}`); setCopied(id); window.setTimeout(() => setCopied(""), 1800) } catch { /* ignore */ }
