@@ -70,12 +70,7 @@ export const claimAccountOrder = (accessToken: string, ownerToken: string) =>
     headers: { Authorization: `Bearer ${accessToken}` },
   })
 
-export const updateAccountInviteDate = (accessToken: string, inviteId: string, date: string) =>
-  call<{ ok?: boolean; date?: string; error?: string }>("/api/account", {
-    method: "PATCH",
-    json: { inviteId, date },
-    headers: { Authorization: `Bearer ${accessToken}` },
-  })
+
 
 export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?token=${encodeURIComponent(token)}`)
 
