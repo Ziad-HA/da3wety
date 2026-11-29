@@ -11,7 +11,7 @@ import { clearDraft, consumePackageInvite, draftReady, makeOrderId, readActivePa
 import type { PayMethod } from "../types"
 import { useLanguage } from "../lib/language"
 
-const methods: { id: PayMethod; title: string; text: string; icon: typeof IconWallet }[] = [
+const methods: { id: PayMethod; title: string; titleEn: string; text: string; textEn: string; icon: typeof IconWallet }[] = [
   { id: "vodafone", title: "فودافون كاش", titleEn: "Vodafone Cash", text: "حوّل المبلغ واكتب رقم العملية", textEn: "Transfer the amount and enter the transaction number.", icon: IconWallet },
   { id: "instapay", title: "إنستاباي", titleEn: "InstaPay", text: "تحويل فوري من تطبيق البنك", textEn: "Instant transfer from your banking app.", icon: IconBank },
 ]
