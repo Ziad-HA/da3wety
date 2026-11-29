@@ -81,7 +81,9 @@ export function Dashboard() {
         <p className="mt-2 text-xs text-[#9a8187]">رقم الطلب: <span className="font-mono">{order.id}</span></p>
       </header>
 
-      <div className="mt-5 flex flex-wrap justify-center gap-2"><Link to={`/dashboard/${token}`} className="rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">لوحة الطلب</Link><Link to={`/guests/${token}`} className="rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">إدارة المعازيم</Link></div>\n\n      <section className={`mt-6 rounded-[24px] border p-5 ${paid ? "border-[#cce4d8] bg-[#f2faf5]" : order.status === "rejected" ? "border-red-200 bg-red-50" : "border-[#e8c9a4] bg-[#fff9ed]"}`} aria-live="polite">
+      <div className="mt-5 flex flex-wrap justify-center gap-2"><Link to={`/dashboard/${token}`} className="rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">لوحة الطلب</Link><Link to={`/guests/${token}`} className="rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">إدارة المعازيم</Link></div>
+
+      <section className={`mt-6 rounded-[24px] border p-5 ${paid ? "border-[#cce4d8] bg-[#f2faf5]" : order.status === "rejected" ? "border-red-200 bg-red-50" : "border-[#e8c9a4] bg-[#fff9ed]"}`} aria-live="polite">
         {paid ? <><h2 className="font-bold text-[#176447]">الطلب متفعّل ✓</h2><p className="mt-1 text-sm text-[#527566]">دعواتك شغالة وتقدر تبعتها للضيوف.</p>{order.expiresAt ? <p className="mt-2 text-xs text-[#527566]">صالحة لحد {new Date(order.expiresAt).toLocaleDateString("ar-EG")}</p> : null}</> : null}
         {order.status === "expired" ? <><h2 className="font-bold text-[#795a2d]">انتهت صلاحية الباقة</h2><p className="mt-1 text-sm text-[#806b70]">مدة صلاحية الباقة خلصت. تواصل معانا لو محتاج تجدد.</p></> : null}
         {order.status === "pending" ? (
