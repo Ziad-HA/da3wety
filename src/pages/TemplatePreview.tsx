@@ -175,7 +175,7 @@ export function TemplatePreview() {
 
       {/* Opening Envelope Screens */}
       {!introSkipped && introStep < 3 && curtainThemes[template.id] ? (
-        <CurtainOpening templateId={template.id} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
+        <CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
       ) : !introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "magnolia-ivory") ? (
         <RealisticEnvelopeOpening
           themeId={template.id}

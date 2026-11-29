@@ -8,7 +8,10 @@ export const curtainThemes: Partial<Record<TemplateId, { video: string; poster: 
 
 const OPEN_MS = 1800
 
-export function CurtainOpening({ templateId, onOpen, onComplete }: { templateId: TemplateId; onOpen: () => void; onComplete: () => void }) {
+const initial = (name: string) => Array.from(name.trim())[0] ?? "♡"
+
+export function CurtainOpening({ draft, onOpen, onComplete }: { draft: InviteDraft; onOpen: () => void; onComplete: () => void }) {
+  const templateId: TemplateId = draft.templateId
   const [open, setOpen] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -25,10 +28,16 @@ export function CurtainOpening({ templateId, onOpen, onComplete }: { templateId:
       <img src={curtainThemes[templateId]?.poster} alt="" className="curtain-behind" />
       <div className="curtain-half curtain-right" aria-hidden="true" />
       <div className="curtain-half curtain-left" aria-hidden="true" />
+      <div className="curtain-valance" aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div>
+      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-left" />
+      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
       <div className="curtain-invite">
         <span>ليلة مميزة في انتظاركم</span>
         <h1>أنتم مدعوون</h1>
-        <button type="button" onClick={start}>اضغط لفتح الدعوة</button>
+        <button type="button" className="curtain-seal" onClick={start} aria-label="اضغط لفتح الدعوة">
+          <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
+        </button>
+        <em>اضغط على الختم لفتح الدعوة</em>
       </div>
     </main>
   )
@@ -71,5 +80,18 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
         </footer>
       ) : null}
     </section>
+  )
+}
+
+/** صورة القالب في صفحة التصميمات: ستارة مفتوحة نصها وباين منها العرسان. */
+export function CurtainThumb({ draft }: { draft: InviteDraft }) {
+  return (
+    <div className="curtain-thumb" dir="rtl">
+      <img src={curtainThemes[draft.templateId]?.poster} alt="" />
+      <div className="curtain-thumb-side is-right" />
+      <div className="curtain-thumb-side is-left" />
+      <div className="curtain-valance">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div>
+      <div className="curtain-thumb-names">{draft.groom} <i>و</i> {draft.bride}</div>
+    </div>
   )
 }

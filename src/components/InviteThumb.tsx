@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import type { InviteDraft } from "../types"
 import { ChateauCard } from "./ChateauCard"
+import { CurtainThumb, curtainThemes } from "./Curtain"
 import { EstateCard } from "./EstateCard"
 import { Invitation } from "./Invitation"
 
@@ -53,11 +54,21 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     return () => observer.disconnect()
   }, [])
 
-  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern" || draft.templateId === "magnolia-ivory" || draft.templateId === "burgundy-velvet") {
+  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern" || draft.templateId === "magnolia-ivory") {
     return (
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <Invitation draft={previewDraft} />
+        </div>
+      </div>
+    )
+  }
+
+  if (curtainThemes[draft.templateId]) {
+    return (
+      <div ref={box} className="invite-thumb">
+        <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
+          <CurtainThumb draft={previewDraft} />
         </div>
       </div>
     )

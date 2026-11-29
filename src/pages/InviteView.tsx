@@ -135,7 +135,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
 
   if (!introSkipped && introStep < 3) {
     if (curtainThemes[draft.templateId]) {
-      return <>{audio}<CurtainOpening templateId={draft.templateId} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} /></>
+      return <>{audio}<CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} /></>
     }
     if (
       draft.templateId === "royal-blue" ||

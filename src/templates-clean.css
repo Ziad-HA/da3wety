@@ -157,17 +157,28 @@ html body .rose-petals.rose-petals i { position: absolute; display: block; top: 
 /* دعوة الستارة */
 .curtain-screen { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #1c0509; }
 .curtain-behind { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
-.curtain-half { position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform 1.7s cubic-bezier(.65,0,.3,1);
-  background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 22%, transparent 72%, rgba(0,0,0,.55)),
-    repeating-linear-gradient(90deg, #2a060d 0, #5c1220 22px, #7a1b2c 30px, #4a0d19 46px, #2a060d 64px);
-  box-shadow: 0 0 30px rgba(0,0,0,.6); }
+.curtain-half { position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform 1.7s cubic-bezier(.65,0,.3,1); box-shadow: 0 0 36px rgba(0,0,0,.75);
+  background: linear-gradient(180deg, rgba(0,0,0,.5), transparent 28%, transparent 66%, rgba(0,0,0,.65)),
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(0,0,0,.35) 55px, transparent 78px),
+    repeating-linear-gradient(90deg, #22040a 0, #4a0b17 12px, #8c2034 27px, #a52b40 33px, #6a1424 45px, #22040a 62px); }
 .curtain-right { right: 0; transform-origin: right; }
 .curtain-left { left: 0; transform-origin: left; }
 .curtain-screen.is-open .curtain-right { transform: translateX(88%) scaleX(.7); }
 .curtain-screen.is-open .curtain-left { transform: translateX(-88%) scaleX(.7); }
 .curtain-invite { position: relative; display: flex; min-height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; color: #f0d39a; font-family: "Amiri", serif; transition: opacity .5s; }
 .curtain-invite h1 { font-size: 46px; line-height: 1.5; text-shadow: 0 3px 18px #000; }
-.curtain-invite button { min-height: 48px; border: 1px solid #d9b46b; border-radius: 999px; padding: 8px 32px; background: rgba(40,5,12,.7); color: inherit; font-size: 18px; box-shadow: 0 0 24px rgba(217,180,107,.35); cursor: pointer; }
+.curtain-invite em { font-style: normal; font-size: 16px; opacity: .9; text-shadow: 0 2px 10px #000; }
+.curtain-seal { width: 112px; height: 112px; margin-top: 10px; border: 0; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; cursor: pointer; color: #4a1a06; background: radial-gradient(circle at 34% 28%, #fff0bd, #d9ac50 45%, #8f6420); box-shadow: 0 10px 26px rgba(0,0,0,.65), inset 0 0 0 7px rgba(255,226,150,.35), inset 0 0 0 9px rgba(110,70,15,.4); animation: curtain-pulse 2.2s ease-in-out infinite; }
+.curtain-seal b { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 32px; }
+.curtain-seal small { font-size: 15px; }
+@keyframes curtain-pulse { 50% { transform: scale(1.06); filter: brightness(1.12); } }
+.curtain-valance { position: absolute; top: 0; inset-inline: 0; display: flex; height: 104px; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.6)); }
+.curtain-valance i { position: relative; flex: 1; margin-inline: -4px; border-radius: 0 0 50% 50% / 0 0 100% 100%; border-bottom: 6px double #d9b46b;
+  background: repeating-radial-gradient(ellipse at 50% -30%, #8c2034 0 14px, #4a0b17 24px, #7a1a2d 34px); }
+.curtain-roses { position: absolute; bottom: 0; width: 52%; max-width: 280px; pointer-events: none; transition: opacity .8s; }
+.curtain-roses.is-left { left: 0; -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); }
+.curtain-roses.is-right { right: 0; -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 45%, transparent 96%); mask-image: radial-gradient(ellipse 100% 100% at 100% 100%, #000 45%, transparent 96%); }
+.curtain-screen.is-open .curtain-roses { opacity: 0; }
 .curtain-screen.is-open .curtain-invite { opacity: 0; pointer-events: none; }
 .curtain-hero { position: relative; overflow: hidden; width: 100%; max-width: min(430px, calc((100svh - 190px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 24px; background: #1c0509; color: #f6dfae; text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,.4); }
 .curtain-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -181,7 +192,7 @@ html body .rose-petals.rose-petals i { position: absolute; display: block; top: 
 .curtain-hero footer strong { display: block; min-width: 62px; border: 1px solid rgba(217,180,107,.6); border-radius: 12px; padding: 6px 4px; background: rgba(60,8,18,.75); font-size: 24px; }
 .curtain-hero footer small { display: block; font-size: 11px; font-weight: 400; }
 @keyframes curtain-rise { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { .curtain-half, .curtain-hero header, .curtain-hero footer { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .curtain-half, .curtain-seal, .curtain-hero header, .curtain-hero footer { transition: none; animation: none; } }
 /* ألوان النص ثابتة فوق الفيديو مهما كان لون صفحة القالب */
 html body .curtain-hero :is(span, h1, p, strong, small) { color: #f6dfae !important; }
 html body .curtain-hero h1 i { color: #d9b46b !important; }
@@ -216,3 +227,15 @@ html body .bv-card .bv-name { font-size: 11cqw; font-weight: 700; line-height: 1
 .curtain-page .clean-share { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
 .curtain-page .clean-share button { min-height: 44px; border: 1px solid #b8904f; border-radius: 999px; padding: 6px 22px; background: #4d101c; color: #f8efdc; cursor: pointer; }
 .curtain-page .photo-moments { width: 100%; }
+
+.curtain-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c0509; font-family: "Amiri", serif; }
+.curtain-thumb > img { width: 100%; height: 100%; object-fit: cover; }
+.curtain-thumb-side { position: absolute; top: 0; bottom: 0; width: 24%; background: repeating-linear-gradient(90deg, #22040a 0, #8c2034 20px, #a52b40 26px, #22040a 46px); box-shadow: 0 0 26px rgba(0,0,0,.7); }
+.curtain-thumb-side.is-right { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 78% 58%); }
+.curtain-thumb-side.is-left { left: 0; clip-path: polygon(0 0, 100% 0, 22% 58%, 70% 100%, 0 100%); }
+html body .curtain-thumb .curtain-thumb-names { position: absolute; top: 112px; inset-inline: 0; margin: 0; padding: 8px 20px; color: #f6dfae !important; font-size: 38px !important; line-height: 1.6; text-align: center; background: radial-gradient(ellipse, rgba(20,2,6,.88), transparent 72%); }
+.curtain-thumb-names i { color: #d9b46b; font-style: normal; }
+.curtain-roses { width: 44%; max-width: 230px; }
+.curtain-roses.is-right { transform: scaleX(-1); -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); }
+/* المعاينة فيها شريط فوق وتحت */
+.preview-page-container .curtain-screen { top: 56px; bottom: 108px; }
