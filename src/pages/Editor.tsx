@@ -51,6 +51,15 @@ export function Editor() {
   ]
   const completedItems = requiredItems.filter((item) => item.done).length
   const progress = Math.round((completedItems / requiredItems.length) * 100)
+  const fieldName = (key: FieldKey, fallback: string) => {
+    const labels: Partial<Record<FieldKey, string>> = {
+      opening: "Opening verse", occasion: "Occasion", hosts: "Invitation line",
+      groom: "Groom’s name", bride: "Bride’s name", groomFather: "Groom’s father",
+      brideFather: "Bride’s father", message: "Message", date: "Date", time: "Time",
+      venue: "Venue", city: "City", rsvpPhone: "WhatsApp number for RSVPs (with country code)",
+    }
+    return isEnglish ? labels[key] ?? fallback : fallback
+  }
 
   useEffect(() => setDraft(initDraft(id)), [id])
   useEffect(() => {
@@ -197,7 +206,7 @@ export function Editor() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.filter((field) => template.id === "garden-classic" ? (step === 0 && ["groom", "bride", "groomFather", "brideFather"].includes(field.key)) : (step === 0 && ["occasion", "groom", "bride", "groomFather", "brideFather"].includes(field.key)) || (step === 1 && ["date", "time", "venue", "city"].includes(field.key))).map((field) => (
                 <label key={field.key} className="field">
-                  <span>{isEnglish ? ({ opening: "Opening verse", occasion: "Occasion", hosts: "Invitation line", groom: "Groom’s name", bride: "Bride’s name", groomFather: "Groom’s father", brideFather: "Bride’s father", message: "Message", date: "Date", time: "Time", venue: "Venue", city: "City", rsvpPhone: "WhatsApp number for RSVPs (with country code)" } as Record<FieldKey, string>)[field.key] : field.label}{["groom", "bride", "date", "venue"].includes(field.key) ? " *" : ""}</span>
+                  <span>{fieldName(field.key, field.label)}{["groom", "bride", "date", "venue"].includes(field.key) ? " *" : ""}</span>
                   {field.kind === "select" ? (
                     <select
                       value={draft.occasion}
@@ -241,7 +250,7 @@ export function Editor() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {fields.filter((field) => ["opening", "hosts", "message", "rsvpPhone"].includes(field.key)).map((field) => (
                 <label key={field.key} className={`field ${["message", "hosts", "opening", "rsvpPhone"].includes(field.key) ? "sm:col-span-2" : ""}`}>
-                  <span>{field.label}</span>
+                  <span>{fieldName(field.key, field.label)}</span>
                   <input
                     type="text"
                     maxLength={field.max}
