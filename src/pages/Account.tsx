@@ -16,7 +16,7 @@ export function Account() {
   const saved = readOwnerToken()
   const [value, setValue] = useState("")
   const [error, setError] = useState("")
-  useEffect(() => { document.title = isEnglish ? "My orders — Da3wety" : "طلبي — دعوتي" }, [])
+  useEffect(() => { document.title = isEnglish ? "My orders — Da3wety" : "طلبي — دعوتي" }, [isEnglish])
 
   function open(event: React.FormEvent) {
     event.preventDefault()
