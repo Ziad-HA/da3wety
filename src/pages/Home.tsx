@@ -74,9 +74,7 @@ export function Home() {
             <div className="da3-orbit-halo" aria-hidden="true" />
             <div className="da3-orbit-track">
             {[
-              { label: isEnglish ? "Templates" : "التصميمات", icon: "✿", to: "/templates", tone: "rose" },
-              { label: isEnglish ? "Packages" : "الباقات", icon: "◇", to: "/packages", tone: "gold" },
-              { label: isEnglish ? "How it works" : "طريقة الاستخدام", icon: "⌘", to: "/how", tone: "sage" },
+              { label: isEnglish ? "Templates" : "التصميمات", icon: "✿", to: "/templates", tone: "rose" },              { label: isEnglish ? "How it works" : "طريقة الاستخدام", icon: "⌘", to: "/how", tone: "sage" },
               { label: isEnglish ? "FAQ" : "الأسئلة الشائعة", icon: "?", to: "/faq", tone: "lavender" },
             ].map((item, index) => (
               <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * 72}deg` } as CSSProperties}>
