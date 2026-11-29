@@ -143,7 +143,7 @@ export function Checkout() {
               <strong className="text-xl text-[#08745d]">{money(bundle.price)}</strong>
             </div>
             <p className="mt-2 text-sm text-[#806b70]">
-              {cont && active && !paidToken ? `{isEnglish ? `You’ve used ${active.used} of ${bundle.quantity} invitations — this is number ${active.used + 1}.` : `استخدمت ${active.used} من ${bundle.quantity} دعوة — الدعوة دي رقم ${active.used + 1}.`}` : `{isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`}`}
+              {cont && active && !paidToken ? (isEnglish ? `You’ve used ${active.used} of ${bundle.quantity} invitations — this is number ${active.used + 1}.` : `استخدمت ${active.used} من ${bundle.quantity} دعوة — الدعوة دي رقم ${active.used + 1}.`) : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
             </p>
           </div>
 
