@@ -6,7 +6,6 @@ import { body, clientIp, header, limited, param, send, type Req, type Res } from
 import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
 
-const PACKAGES = ["single", "basic", "plus", "premium"]
 
 export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
@@ -30,7 +29,7 @@ async function create(req: Req, res: Res) {
   const method = String(b.method ?? "")
   if (!draft) return send(res, 400, { error: "bad_draft" })
   if (isDateTooFar(draft.date)) return send(res, 400, { error: "date_too_far" })
-  if (!PACKAGES.includes(String(b.packageId))) return send(res, 400, { error: "bad_package" })
+  if (String(b.packageId) !== "single") return send(res, 400, { error: "bad_package" })
   if (method !== "vodafone" && method !== "instapay") return send(res, 400, { error: "bad_method" })
   if (!isWalletMethodAvailable(method)) return send(res, 400, { error: "payment_method_unavailable" })
   const refNo = String(b.refNo ?? "").replace(/[^\dA-Za-z-]/g, "").slice(0, 30)

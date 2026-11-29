@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { InviteThumb } from "../components/InviteThumb"
-import { packages } from "../config"
 import { activeTemplates, draftFor } from "../data"
-import { clearDraft, readActivePackage, readSelectedPackage } from "../lib/storage"
+import { clearDraft } from "../lib/storage"
 import type { Occasion } from "../types"
 import { useLanguage } from "../lib/language"
 
@@ -11,14 +10,10 @@ const filters = ["الكل", "فرح", "خطوبة"] as const
 
 export function Gallery() {
   const { isEnglish } = useLanguage()
-  const activeOrder = readActivePackage()
-  const activeBundle = activeOrder ? packages.find((item) => item.id === activeOrder.packageId) : undefined
-  const hasUnusedInvites = Boolean(activeOrder && activeBundle && activeOrder.used < activeBundle.quantity)
   const [filter, setFilter] = useState<(typeof filters)[number]>("الكل")
   const [query, setQuery] = useState("")
   const [favoritesOnly, setFavoritesOnly] = useState(false)
   const [favorites, setFavorites] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem("da3wetna-favorites") || "[]") as string[] } catch { return [] } })
-  const selected = hasUnusedInvites && activeOrder ? activeOrder.packageId : readSelectedPackage()
   const visible = useMemo(() => activeTemplates.filter((item) => (item.category === "فرح" || item.category === "خطوبة") && (filter === "الكل" || item.category === (filter as Occasion)) && (!favoritesOnly || favorites.includes(item.id)) && (!query.trim() || `${item.name} ${item.blurb} ${item.category}`.toLowerCase().includes(query.trim().toLowerCase()))), [filter, favoritesOnly, favorites, query])
 
   function toggleFavorite(id: string) {
@@ -66,19 +61,13 @@ export function Gallery() {
       </section>
 
       <section id="designs" className="scroll-mt-24 pt-8 sm:pt-12">
-        <div className="flex items-center justify-between gap-2 sm:items-end sm:gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:items-end sm:gap-4">
           <div>
             <p className="text-[11px] font-extrabold tracking-[.18em] text-[#b36a78] sm:text-xs">THE COLLECTION</p>
             <h2 className="mt-1 font-display text-xl text-[#4a2d33] sm:text-3xl">{isEnglish ? "Choose an occasion" : "اختار المناسبة"}</h2>
             <p className="mt-1 hidden text-xs text-[#90777d] sm:block sm:text-sm">{isEnglish ? "Filter designs by occasion." : "فلتر التصميمات حسب نوع مناسبتك."}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[#f0dce1] bg-white px-2.5 py-2 sm:gap-3 sm:rounded-2xl sm:px-3 sm:py-2.5 sm:min-w-[230px]">
-            <div className="min-w-0">
-              <p className="hidden text-[11px] text-[#a18a8f] sm:block">{isEnglish ? "Your package" : "باقتك الحالية"}</p>
-              <p className="max-w-[82px] truncate text-[11px] font-extrabold text-[#4a2d33] sm:max-w-none sm:text-xs">{packages.find((item) => item.id === selected)?.name}</p>
-            </div>
-            <Link to="/packages" className="shrink-0 rounded-lg bg-[#fff0f2] px-2.5 py-2 text-[11px] font-bold text-[#a64257] transition hover:bg-[#f8e1e6]">{isEnglish ? "Change" : "تغيير"}</Link>
-          </div>
+          <div className="shrink-0 rounded-xl border border-[#e8c8cf] bg-white px-3 py-2 text-center sm:rounded-2xl sm:px-5 sm:py-3"><p className="text-[10px] text-[#90777d]">{isEnglish ? "One invitation" : "سعر الدعوة الواحدة"}</p><strong className="text-base font-extrabold text-[#a64257] sm:text-xl">300 {isEnglish ? "EGP" : "جنيه"}</strong></div>
         </div>
 
         <div className="mt-5 grid gap-2 sm:grid-cols-[1fr_auto]">

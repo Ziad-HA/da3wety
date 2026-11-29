@@ -77,7 +77,7 @@ export function Home() {
               { label: isEnglish ? "Templates" : "التصميمات", icon: "✿", to: "/templates", tone: "rose" },              { label: isEnglish ? "How it works" : "طريقة الاستخدام", icon: "⌘", to: "/how", tone: "sage" },
               { label: isEnglish ? "FAQ" : "الأسئلة الشائعة", icon: "?", to: "/faq", tone: "lavender" },
             ].map((item, index) => (
-              <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * 72}deg` } as CSSProperties}>
+              <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * (360 / 3)}deg` } as CSSProperties}>
                 <Link to={item.to} className={`da3-orbit-chip da3-orbit-${item.tone}`}>
                   <span className="da3-orbit-icon" aria-hidden="true">{item.icon}</span>
                   <span>{item.label}</span>

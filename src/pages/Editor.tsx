@@ -11,7 +11,7 @@ import { activeTemplates, defaultProgram, getTemplate, occasions, siteDefaults }
 import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
 import { mapLink } from "../lib/maps"
-import { draftReady, initDraft, readSelectedPackage, writeDraft } from "../lib/storage"
+import { draftReady, initDraft, writeDraft } from "../lib/storage"
 import { DATE_TOO_FAR_MESSAGE, isDateTooFar } from "../config"
 import type { FieldKey, InviteDraft } from "../types"
 import { useLanguage } from "../lib/language"
@@ -37,7 +37,7 @@ export function Editor() {
   const { id } = useParams()
   const navigate = useNavigate()
   const template = getTemplate(id)
-  const selectedPackage = getPackage(readSelectedPackage())
+  const selectedPackage = getPackage("single")
   const [draft, setDraft] = useState<InviteDraft>(() => initDraft(id))
   const [active, setActive] = useState<FieldKey | null>("groom")
   const [error, setError] = useState("")
@@ -152,7 +152,7 @@ export function Editor() {
           <div>
             <p className="text-xs text-[#806b70]">{isEnglish ? "Selected package" : "الباقة المختارة"}</p>
             <strong className="text-[#4a2d33]">{isEnglish ? (selectedPackage.id === "single" ? "Single invitation" : selectedPackage.id === "basic" ? "Basic package" : selectedPackage.id === "plus" ? "Advanced package" : "Professional package") : selectedPackage.name} · {selectedPackage.quantity} {isEnglish ? (selectedPackage.quantity === 1 ? "invitation" : "invitations") : (selectedPackage.quantity === 1 ? "دعوة" : "دعوات")}</strong>
-            <Link to={`/packages?return=/editor/${template.id}`} className="mt-1 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Change package" : "تغيير الباقة"}</Link>
+            <p className="mt-1 text-xs text-[#806b70]">{isEnglish ? "One invitation · no recurring fees" : "دعوة واحدة · بدون اشتراكات"}</p>
           </div>
           <strong className="text-xl text-[#a64257]">{money(selectedPackage.price)}</strong>
         </div>
