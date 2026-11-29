@@ -16,7 +16,7 @@ async function authenticatedUser(req: Req): Promise<{ id: string } | null> {
   return typeof user.id === "string" ? { id: user.id } : null
 }
 
-type SavedDesignRow = { id: string; title: string; template_id: string; draft: unknown; created_at: string; updated_at: string }
+type SavedDesignRow = { id: string; user_id: string; title: string; template_id: string; draft: unknown; created_at: string; updated_at: string }
 
 export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
@@ -51,7 +51,7 @@ export default async function handler(req: Req, res: Res) {
     const title = String(payload.title ?? "").trim().slice(0, 100) || "تصميم محفوظ"
 
     const existing = await db<SavedDesignRow[]>(`saved_designs?id=${eq(id)}&select=id,user_id`)
-    if (existing.length && (existing[0] as SavedDesignRow & { user_id?: string }).user_id !== user.id) return send(res, 409, { error: "design_owned_by_another_account" })
+    if (existing.length && existing[0].user_id !== user.id) return send(res, 409, { error: "design_owned_by_another_account" })
     if (existing.length) {
       await db(`saved_designs?id=${eq(id)}&user_id=${eq(user.id)}`, {
         method: "PATCH", body: { title, template_id: templateId, draft, updated_at: new Date().toISOString() }, prefer: "return=minimal",
