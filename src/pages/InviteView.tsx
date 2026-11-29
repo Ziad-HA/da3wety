@@ -209,7 +209,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
               <ChateauInvite
                 language={language}
                 draft={draft}
-                rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : null}
+                rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language}  /> : null}
                 shareUrl={window.location.href}
               />
               <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
@@ -231,7 +231,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
                 draft={draft}
                 template={template}
                 preview={false}
-                rsvp={inviteId ? (formLanguage) => <RsvpForm inviteId={inviteId} language={formLanguage} initialName={guestName} /> : undefined}
+                rsvp={inviteId ? (formLanguage) => <RsvpForm inviteId={inviteId} language={formLanguage}  /> : undefined}
                 shareUrl={window.location.href}
                 showRsvpSection={false}
                 showShareSection={false}
@@ -242,7 +242,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
                 onToggleLanguage={toggleLanguage}
                 endingAdditions={<>
                   {["estate", "estate-classic", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId) ? (
-                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
+                    <InviteAdditions draft={draft} language={language}  inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
                   ) : null}
                   <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                 </>}
@@ -252,7 +252,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
         ) : isStrip ? (
           <>
             <StripInvite draft={draft} template={template} autoScroll />
-            <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+            <InviteAdditions draft={draft} language={language}  inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
           </>
         ) : (
           <>
@@ -260,7 +260,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
           <Invitation draft={draft} en={language === "en"} />
         </div>
         {isCardPage ? <SiteInvite draft={draft} template={template} sectionsOnly /> : null}
-        <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+        <InviteAdditions draft={draft} language={language}  inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
         {isCardPage ? null : <>
         <section className="invite-welcome-message w-full rounded-[26px] border border-white/70 bg-white/80 p-5 text-center shadow-lg">
           <span className="text-2xl text-[#b83b50]">❦</span>
