@@ -36,7 +36,7 @@ export function FernCard({ draft, vars, activeField, onSelect, en = false }: Pro
   const bride = draft.bride || (en ? "Bride" : "اسم العروسة")
   const occasion = !draft.occasion || draft.occasion === "فرح" ? (en ? "Wedding invitation" : "زفاف") : draft.occasion
   const date = draft.date ? new Date(`${draft.date}T00:00:00`).toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }) : (en ? "Date" : formatArabicDate(draft.date))
-  const time = draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : `الساعة ${formatArabicTime(draft.time)}`) : (en ? "Time" : "الوقت")
+  const time = draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : `الساعة ${formatArabicTime(draft.time)}`) : (en ? "Time" : "الوقت")
   const venue = [draft.venue || (en ? "Event venue" : "مكان المناسبة"), draft.city].filter(Boolean).join("، ")
 
   return (
