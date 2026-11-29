@@ -22,7 +22,7 @@ export function SiteChrome() {
   return (
     <div className="site-romance" dir={isEnglish ? "ltr" : "rtl"}>
       {showAtmosphere ? <RomanticAtmosphere /> : null}
-      <a className="skip" href="#main">تخطي إلى المحتوى</a>
+      <a className="skip" href="#main">{isEnglish ? "Skip to content" : "تخطي إلى المحتوى"}</a>
       <Header />
       <Suspense fallback={<main className="min-h-[70dvh]" aria-busy="true" />}>
         <Outlet />
@@ -103,7 +103,7 @@ function Header() {
       </div>
       {open ? (
         <nav className="grid gap-1 border-t border-[#f0dce1] bg-[#fffdfa] px-4 py-3 shadow-[0_14px_24px_rgba(74,45,51,0.06)] md:hidden" aria-label="قائمة الموبايل">
-          {links.map((link) =>
+          {links(isEnglish).map((link) =>
             link.href.startsWith("/#") ? (
               <a key={link.href} href={link.href} className="rounded-xl px-3 py-3 font-semibold text-[#65434b] transition hover:bg-[#fff5f6] hover:text-[#a64257]" onClick={() => setOpen(false)}>
                 {link.label}
@@ -114,8 +114,8 @@ function Header() {
               </Link>
             ),
           )}
-          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#eaf7ee] px-4 py-3 font-bold text-[#247747]">
-            <WhatsAppIcon className="h-5 w-5" /> تواصل واتساب
+          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(isEnglish ? "Hello, I need help with Da3wety" : "السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#eaf7ee] px-4 py-3 font-bold text-[#247747]">
+            <WhatsAppIcon className="h-5 w-5" /> {isEnglish ? "Contact on WhatsApp" : "تواصل واتساب"}
           </a>
         </nav>
       ) : null}
