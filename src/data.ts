@@ -222,9 +222,6 @@ export const templates: Template[] = [
 
 // القوالب الموجودة في الموقع حاليًا فقط.
 const activeTemplateIds = new Set<TemplateId>([
-  "estate",
-  "chateau",
-  "royal-blue",
   "emerald-fern",
   "burgundy-velvet",
   "magnolia-ivory",
