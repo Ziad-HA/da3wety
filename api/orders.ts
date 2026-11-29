@@ -5,7 +5,7 @@ import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib
 import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
 
-const PACKAGES = ["single", "basic", "plus", "premium"]
+const PACKAGES = ["single"]
 
 export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
