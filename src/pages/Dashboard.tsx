@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react"
-import { Link, useParams, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom"
 import { getPackage, site } from "../config"
 import { fetchDashboard, type Dashboard as Data, type DashboardInvite } from "../lib/api"
 import { clearDraft, writeOwnerToken } from "../lib/storage"
@@ -18,10 +18,13 @@ function csv(invite: DashboardInvite) {
 
 export function Dashboard() {
   const { token = "" } = useParams()
+  const location = useLocation()
+  const isGuestPage = location.pathname.startsWith("/guests/")
   const [params] = useSearchParams()
   const [data, setData] = useState<Data | null>(null)
   const [state, setState] = useState<"loading" | "error" | "ready">("loading")
   const [copied, setCopied] = useState("")
+  const [guestNames, setGuestNames] = useState<Record<string, string>>({})
 
   const load = useCallback(async () => {
     const r = await fetchDashboard(token)
@@ -30,7 +33,7 @@ export function Dashboard() {
     return null
   }, [token])
 
-  useEffect(() => { document.title = "لوحة طلبي — دعوتي"; writeOwnerToken(token) }, [token])
+  useEffect(() => { document.title = isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"; writeOwnerToken(token) }, [token, isGuestPage])
   useEffect(() => {
     let stop = false
     let tries = 0
@@ -66,12 +69,12 @@ export function Dashboard() {
   return (
     <main id="main" className="mx-auto max-w-4xl px-3 py-8 sm:px-4 md:py-14">
       <header className="text-center">
-        <p className="text-xs font-bold text-[#b83b50]">لوحة طلبك</p>
-        <h1 className="mt-2 font-display text-4xl text-[#4a2d33]">{pkg.name}</h1>
+        <p className="text-xs font-bold text-[#b83b50]">{isGuestPage ? "إدارة المعازيم" : "لوحة طلبك"}</p>
+        <h1 className="mt-2 font-display text-4xl text-[#4a2d33]">{isGuestPage ? "تابع ضيوف فرحتك" : pkg.name}</h1>
         <p className="mt-2 text-xs text-[#9a8187]">رقم الطلب: <span className="font-mono">{order.id}</span></p>
       </header>
 
-      <section className={`mt-6 rounded-[24px] border p-5 ${paid ? "border-[#cce4d8] bg-[#f2faf5]" : order.status === "rejected" ? "border-red-200 bg-red-50" : "border-[#e8c9a4] bg-[#fff9ed]"}`} aria-live="polite">
+      <div className="mt-5 flex flex-wrap justify-center gap-2"><Link to={`/dashboard/${token}`} className="rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">لوحة الطلب</Link><Link to={`/guests/${token}`} className="rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">إدارة المعازيم</Link></div>\n\n      <section className={`mt-6 rounded-[24px] border p-5 ${paid ? "border-[#cce4d8] bg-[#f2faf5]" : order.status === "rejected" ? "border-red-200 bg-red-50" : "border-[#e8c9a4] bg-[#fff9ed]"}`} aria-live="polite">
         {paid ? <><h2 className="font-bold text-[#176447]">الطلب متفعّل ✓</h2><p className="mt-1 text-sm text-[#527566]">دعواتك شغالة وتقدر تبعتها للضيوف.</p>{order.expiresAt ? <p className="mt-2 text-xs text-[#527566]">صالحة لحد {new Date(order.expiresAt).toLocaleDateString("ar-EG")}</p> : null}</> : null}
         {order.status === "expired" ? <><h2 className="font-bold text-[#795a2d]">انتهت صلاحية الباقة</h2><p className="mt-1 text-sm text-[#806b70]">مدة صلاحية الباقة خلصت. تواصل معانا لو محتاج تجدد.</p></> : null}
         {order.status === "pending" ? (
@@ -102,12 +105,12 @@ export function Dashboard() {
                 </div>
               ) : null}
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">إنشاء لينك مخصص لضيف</p><p className="mt-1 text-xs leading-6 text-[#806b70]">اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة.</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label="اسم الضيف" value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder="مثال: أحمد محمد" className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}\n            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               {[["ردود", inv.summary.replies], ["حاضرين", inv.summary.attending], ["إجمالي الأفراد", inv.summary.guests]].map(([t, n]) => (
                 <div key={t as string} className="rounded-2xl bg-[#fbf7f3] py-3"><strong className="block text-2xl text-[#4a2d33]">{n}</strong><span className="text-xs text-[#806b70]">{t}</span></div>
               ))}
             </div>
-            {inv.rsvps.length ? (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">QR للدعوة</p><p className="mt-1 text-[11px] text-[#806b70]">اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة.</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt="QR للدعوة" loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div>\n            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
                   {inv.rsvps.map((r) => (
