@@ -129,7 +129,7 @@ export function writeLast(order: LastOrder) {
 
 export function makeOrderId(): string {
   const number = Math.floor(1000 + Math.random() * 9000)
-  return `DA3-${number}`
+  return `DA3-${Math.floor(100000000 + Math.random() * 900000000)}`
 }
 
 export function draftReady(draft: InviteDraft): boolean {
