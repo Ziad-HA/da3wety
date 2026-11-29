@@ -7,7 +7,7 @@ import { useLanguage } from "../lib/language"
 const englishFaqs = [
   { q: "What is a digital invitation?", a: "A ready-made design you can customize with names, date and venue, then share as a link or story image." },
   { q: "Do I need to wait for someone to edit it?", a: "No. You enter the details yourself and see your edits in the preview." },
-  { q: "How can I pay?", a: "Manual wallet transfer is currently available. Send your transfer receipt and order number on WhatsApp; activation follows a manual review." },
+  { q: "How can I pay?", a: "Vodafone Cash or InstaPay transfer is available. Send your transfer receipt and order number on WhatsApp; activation follows a manual review." },
   { q: "Can I send the invitation to more than one guest?", a: "Yes. Share the invitation link with as many guests as you like. Each guest can open the same invitation." },
   { q: "What if I enter a name incorrectly?", a: "You can edit freely before payment. After activation, contact support if you need a change." },
   { q: "Can I share the invitation on WhatsApp Status?", a: "Yes. Download the invitation image and share it as a story, or send the invitation link directly." },
