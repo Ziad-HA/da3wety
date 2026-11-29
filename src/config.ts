@@ -27,9 +27,28 @@ export const packages = [
     paymentNote: "تحويل يدوي — بنفعّلها أول ما نشوف إيصال",
     label: "",
   },
-  { id: "basic", name: "الباقة الأساسية", quantity: 4, price: 650, description: "أربع دعوات مستقلة لمناسباتك المختلفة", features: ["إنشاء 4 دعوات مختلفة", "تخصيص كل دعوة ومعاينتها قبل التفعيل"], label: "اختيار مناسب" },
-  { id: "plus", name: "الباقة المتقدمة", quantity: 9, price: 1000, description: "تسع دعوات مستقلة لكل مناسباتك", features: ["إنشاء 9 دعوات مختلفة", "تخصيص كل دعوة ومعاينتها قبل التفعيل"], label: "الأكثر طلبًا" },
-  { id: "premium", name: "الباقة الاحترافية", quantity: 50, price: 2500, description: "خمسون دعوة مستقلة للعائلات والمناسبات المتعددة", features: ["إنشاء 50 دعوة مختلفة", "تخصيص كل دعوة ومعاينتها قبل التفعيل"], label: "أكبر توفير" },
+] as const
+
+/** باقات خاصة بالشركاء — لا تظهر في صفحة الباقات العامة ولا تُفعّل من طلب العميل العادي. */
+export const partnerPackages = [
+  {
+    id: "partner-plus",
+    name: "الباقة المتقدمة للشركاء",
+    quantity: 9,
+    price: 1000,
+    description: "9 دعوات مستقلة للشركاء المعتمدين",
+    features: ["إنشاء 9 دعوات مختلفة", "تخصيص كل دعوة ومعاينتها قبل التفعيل"],
+    label: "للشركاء فقط",
+  },
+  {
+    id: "partner-premium",
+    name: "الباقة الاحترافية للشركاء",
+    quantity: 50,
+    price: 2500,
+    description: "50 دعوة مستقلة للشركاء المعتمدين",
+    features: ["إنشاء 50 دعوة مختلفة", "تخصيص كل دعوة ومعاينتها قبل التفعيل"],
+    label: "للشركاء فقط",
+  },
 ] as const
 
 export function getPackage(id: string | null | undefined) {
@@ -52,5 +71,5 @@ export const DATE_TOO_FAR_MESSAGE = "الطلب متاح للأفراح اللي
 export function isDateTooFar(date: string, now = new Date()) {
   const limit = new Date(now)
   limit.setMonth(limit.getMonth() + MAX_MONTHS_AHEAD)
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > limit.toISOString().slice(0, 10)
+  return /^\\d{4}-\\d{2}-\\d{2}$/.test(date) && date > limit.toISOString().slice(0, 10)
 }
