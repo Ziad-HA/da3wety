@@ -104,7 +104,7 @@ export function Gallery() {
                 <h3 className="truncate text-[11px] font-extrabold text-[#4a2d33] sm:text-base">{template.name}</h3>
                 <p className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-[1.45] text-[#90777d] sm:min-h-10 sm:text-xs sm:leading-5">{template.blurb}</p>
                 <Link to={`/preview/${template.id}`} className="mt-2 flex min-h-10 items-center justify-center rounded-xl border border-[#f0dce1] bg-white px-1.5 text-[11px] font-extrabold text-[#806b70] transition hover:border-[#d9aab5] hover:text-[#a64257] active:scale-[.98] sm:mt-4 sm:min-h-11 sm:rounded-full sm:text-sm">{isEnglish ? "Preview invitation" : "اتفرج على الدعوة"} <span className="mr-1">↗</span></Link>
-                <Link to={`/editor/${template.id}`} onClick={clearDraft} className="mt-2 flex min-h-10 items-center justify-center rounded-xl bg-[#fff0f2] px-1.5 text-[11px] font-extrabold text-[#a64257] transition hover:bg-[#a64257] hover:text-white active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Choose design" : "اختار التصميم"} <span className="mr-1">←</span></Link>
+                <Link to={`/editor/${template.id}`} onClick={clearDraft} className="mt-2 flex min-h-10 items-center justify-center rounded-xl bg-[#fff0f2] px-1.5 text-[11px] font-extrabold text-[#a64257] transition hover:bg-[#a64257] hover:text-white active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Start editing" : "ابدأ التعديل"} <span className="mr-1">←</span></Link>
               </div>
             </article>
           ))}
