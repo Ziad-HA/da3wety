@@ -88,7 +88,7 @@ function Header() {
         <div className="flex items-center gap-2">
           <NavLink
             to="/account"
-            className={({ isActive }) => `inline-flex h-11 items-center gap-2 rounded-full border-2 px-4 text-sm font-black shadow-sm transition ${isActive ? "border-[#d98b9b] bg-[#ffe9ed] text-[#922f45] shadow-[0_3px_12px_rgba(166,66,87,0.12)]" : "border-[#e7bdc6] bg-[#fff0f2] text-[#92384d] hover:border-[#c97889] hover:bg-[#ffe7ec]"}`}
+            className={({ isActive }) => `inline-flex h-11 items-center gap-2 rounded-full border-2 border-[#9f263f] bg-[#b83250] px-4 text-sm font-black text-white shadow-[0_4px_14px_rgba(184,50,80,0.3)] transition hover:border-[#862039] hover:bg-[#982943] ${isActive ? "ring-2 ring-[#f2c4ce] ring-offset-1" : ""}`}
           >
             <BottomIcon type="account" />
             <span className="whitespace-nowrap">{isEnglish ? "My account" : "حسابي"}</span>
