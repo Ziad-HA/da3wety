@@ -3,7 +3,6 @@ import { getTemplate } from "../data"
 import { FernCard } from "./FernCard"
 import { MagnoliaCard } from "./MagnoliaCard"
 import { RoyalCard } from "./RoyalCard"
-import { formatArabicDate, formatArabicTime } from "../lib/format"
 import type { FieldKey, InviteDraft, Ornament } from "../types"
 
 type Props = {
