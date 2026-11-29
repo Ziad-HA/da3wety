@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react"
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom"
 import { getPackage, site } from "../config"
-import { fetchDashboard, type Dashboard as Data, type DashboardInvite } from "../lib/api"
+import { PaymentReceiptUpload } from "../components/PaymentReceiptUpload"
+import { fetchDashboard, updateInviteDate, type Dashboard as Data, type DashboardInvite } from "../lib/api"
 import { clearDraft, writeOwnerToken } from "../lib/storage"
 import { invitePath } from "../lib/codec"
 import { useLanguage } from "../lib/language"
@@ -28,6 +29,9 @@ export function Dashboard() {
   const [copied, setCopied] = useState("")
   const [guestSearch, setGuestSearch] = useState("")
   const [guestFilter, setGuestFilter] = useState<"all" | "attending" | "declined">("all")
+  const [dateDrafts, setDateDrafts] = useState<Record<string,string>>({})
+  const [dateBusy, setDateBusy] = useState("")
+  const [dateMessage, setDateMessage] = useState("")
   const [guestNames, setGuestNames] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(`da3wety-guest-names-${token}`) || "{}") as Record<string, string> } catch { return {} } })
 
   const load = useCallback(async () => {
@@ -52,7 +56,7 @@ export function Dashboard() {
     return () => { stop = true }
   }, [load, params])
 
-  async function copy(id: string) {
+  async function saveDate(id: string, currentDate: string) {\n    const date=dateDrafts[id]??currentDate\n    setDateBusy(id);setDateMessage("")\n    const result=await updateInviteDate(token,id,date)\n    setDateBusy("")\n    if(!result.ok){setDateMessage(result.status===410?"انتهت صلاحية الطلب أو لم يعد قابلًا للتعديل.":"تعذر تعديل التاريخ. تأكد من اختيار تاريخ صحيح.");return}\n    setDateMessage("تم تحديث تاريخ المناسبة، وأسماء العروسين لم تتغير.")\n    await load()\n  }\n\n  async function copy(id: string) {
     try { await navigator.clipboard.writeText(`${window.location.origin}${invitePath(id)}`); setCopied(id); window.setTimeout(() => setCopied(""), 1800) } catch { /* ignore */ }
   }
 
