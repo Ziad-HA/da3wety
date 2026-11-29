@@ -62,7 +62,12 @@ export function Editor() {
     return isEnglish ? labels[key] ?? fallback : fallback
   }
 
-  useEffect(() => setDraft(initDraft(id)), [id])
+  useEffect(() => {
+    setDraft(initDraft(id))
+    setStep(0)
+    setActive("groom")
+    setError("")
+  }, [id])
   useEffect(() => {
     document.title = template ? (isEnglish ? `Edit ${template.name} — Da3wety` : `تعديل ${template.name} — دعوتي`) : (isEnglish ? "Edit invitation" : "تعديل الدعوة")
   }, [template, isEnglish])
