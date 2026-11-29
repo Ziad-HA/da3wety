@@ -10,7 +10,7 @@ export type DashboardInvite = {
   summary: { replies: number; attending: number; declined: number; guests: number }
   rsvps: Rsvp[]
 }
-export type Dashboard = {
+export type AccountInvite = Omit<DashboardInvite, "rsvps">\nexport type AccountOrder = {\n  id: string; packageId: string; quantity: number; amount: number\n  status: "pending" | "paid" | "rejected" | "expired"; method: string\n  createdAt: string; paidAt: string | null; expiresAt: string | null\n  remaining: number; invites: AccountInvite[]\n}\nexport type AccountData = { orders: AccountOrder[] }\n\nexport type Dashboard = {
   order: { id: string; packageId: string; quantity: number; amount: number; status: "pending" | "paid" | "rejected" | "expired"; method: string; createdAt: string; expiresAt: string | null }
   remaining: number
   invites: DashboardInvite[]
