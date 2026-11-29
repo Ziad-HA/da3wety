@@ -26,7 +26,7 @@ export function Dashboard() {
   const [data, setData] = useState<Data | null>(null)
   const [state, setState] = useState<"loading" | "error" | "ready">("loading")
   const [copied, setCopied] = useState("")
-  const [guestNames, setGuestNames] = useState<Record<string, string>>({})
+  const [guestNames, setGuestNames] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(`da3wety-guest-names-${token}`) || "{}") as Record<string, string> } catch { return {} } })
 
   const load = useCallback(async () => {
     const r = await fetchDashboard(token)
@@ -36,6 +36,7 @@ export function Dashboard() {
   }, [token])
 
   useEffect(() => { document.title = isEnglish ? (isGuestPage ? "Guest management — Da3wety" : "My order — Da3wety") : (isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"); writeOwnerToken(token) }, [token, isGuestPage, isEnglish])
+  useEffect(() => { try { localStorage.setItem(`da3wety-guest-names-${token}`, JSON.stringify(guestNames)) } catch { /* ignore */ } }, [token, guestNames])
   useEffect(() => {
     let stop = false
     let tries = 0
