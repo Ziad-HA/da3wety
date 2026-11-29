@@ -127,7 +127,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
       ? { paper: "#FFFDF9", ink: "#59483D", gold: "#B99A68", soft: "#8B7668" }
       : { paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }
 
-  const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { if (event.currentTarget.currentTime >= MUSIC_END_SECONDS) { event.currentTarget.pause(); event.currentTarget.currentTime = MUSIC_START_SECONDS; setMusicOn(false) } }} onEnded={() => setMusicOn(false)} /> : null
+  const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= MUSIC_END_SECONDS) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} /> : null
 
   if (!introSkipped && introStep < 3) {
     if (
