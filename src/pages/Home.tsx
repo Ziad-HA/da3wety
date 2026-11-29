@@ -53,10 +53,10 @@ export function Home() {
               </div>
             </div>
             <div className="absolute -left-1 top-[17%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-left-2 sm:px-4">
-              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Layla opened the invite" : "سلمى فتحت الدعوة"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "2 seconds ago" : "من ثانيتين"}</p>
+              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Personal invite for Layla" : "لينك دعوة مخصص لسلمى"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "Ready to share" : "جاهز للمشاركة"}</p>
             </div>
             <div className="absolute -right-1 bottom-[15%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-right-3 sm:px-4">
-              <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
+              <p className="text-[10px] font-semibold text-[#b58d96]">{isEnglish ? "Illustrative preview" : "مثال توضيحي"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
             </div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function Home() {
           {[
             ["01", "صمم دعوتك", "ارفع صورتكم، اكتب التاريخ والمكان، وضيف كلمتين من القلب. وشوف الدعوة بتتركب قدامك في المعاينة."],
             ["02", "ابعت لكل ضيف لينك خاص", "كل ضيف بيفتح دعوة بترحب بيه باسمه. اتشارك على واتساب بضغطة واحدة — من غير أبليكيشن."],
-            ["03", "تابع مين جاي", "شوف اللي فاتح الدعوة واللي رد لحظة بلحظة. وعدد المؤكدين بيزيد كل ما حد يقول حاضر."],
+            ["03", "تابع مين جاي", "تابع ردود الحضور والرسائل، واعرف عدد المؤكدين والضيوف اللي هيشاركوك فرحتك."],
           ].map(([number,title,description], index) => (
             <article key={number} className={`border-t border-[#dfc5c9] px-1 pb-3 pt-4 sm:pt-6 ${index === 2 ? "col-span-2 mx-auto w-full max-w-[calc(50%-0.5rem)] sm:col-span-1 sm:max-w-none" : ""}`}>
               <p className="font-latin text-4xl text-[#bd8792]">{number}</p>
