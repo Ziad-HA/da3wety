@@ -121,6 +121,14 @@ begin
     from public.rsvps
    where invite_id = new.invite_id;
 
+  if exists (
+    select 1 from public.rsvps
+     where invite_id = new.invite_id
+       and phone = new.phone
+  ) then
+    return new;
+  end if;
+
   if v_existing >= 1000 then
     raise exception 'rsvp_list_full';
   end if;
