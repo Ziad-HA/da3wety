@@ -4407,12 +4407,12 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 }
 .vaux-estate-royal .vaux-hero-card,
 .vaux-estate-royal .vaux-hero-inner {
-  background: #f7e2e8;
+  background: #f6efe6;
   border-color: rgba(145,35,66,.48);
 }
 .vaux-estate-royal .vaux-hero-bg,
 .vaux-estate-royal .vaux-story-bg {
-  filter: sepia(.18) saturate(1.45) hue-rotate(295deg) brightness(.96);
+  filter: sepia(.14) saturate(.78) brightness(1.02);
 }
 .vaux-estate-royal .vaux-hero-monogram,
 .vaux-estate-royal .vaux-footer-monogram img,
