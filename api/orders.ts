@@ -1,4 +1,4 @@
-import { getPackage, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
+import { getPackage, isDateInPast, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { authenticatedUser } from "./_lib/auth.js"
@@ -28,6 +28,7 @@ async function create(req: Req, res: Res) {
   const draft = sanitizeDraft(b.draft)
   const method = String(b.method ?? "")
   if (!draft) return send(res, 400, { error: "bad_draft" })
+  if (isDateInPast(draft.date)) return send(res, 400, { error: "date_in_past" })
   if (isDateTooFar(draft.date)) return send(res, 400, { error: "date_too_far" })
   if (String(b.packageId) !== "single") return send(res, 400, { error: "bad_package" })
   if (method !== "vodafone" && method !== "instapay") return send(res, 400, { error: "bad_method" })
