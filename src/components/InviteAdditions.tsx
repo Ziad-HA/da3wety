@@ -5,6 +5,7 @@ import type { InviteDraft } from "../types"
 type Props = {
   draft: InviteDraft
   inviteId?: string | null
+  guestName?: string
   shareUrl?: string
   preview?: boolean
   palette?: { paper?: string; ink?: string; gold?: string; soft?: string }
@@ -13,7 +14,7 @@ type Props = {
   showParents?: boolean
 }
 
-export function InviteAdditions({ draft, inviteId, shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
+export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
   const [notice, setNotice] = useState("")
   const url = shareUrl || (typeof window !== "undefined" ? window.location.href : "")
   const title = `دعوة ${draft.groom} و${draft.bride}`
@@ -75,7 +76,7 @@ export function InviteAdditions({ draft, inviteId, shareUrl = "", preview = fals
         <h2>يسعدنا معرفة تأكيد حضوركم</h2>
         <p className="invite-additions-description">سجّل بياناتك وسيصل تأكيدك مباشرة إلى العروسين.</p>
         {inviteId ? (
-          <RsvpForm inviteId={inviteId} />
+          <RsvpForm inviteId={inviteId} initialName={guestName} />
         ) : preview ? (
           <form className="invite-additions-preview-form" onSubmit={(event) => event.preventDefault()}>
             <label>الاسم<input disabled placeholder="الاسم بالكامل" /></label>
@@ -98,7 +99,7 @@ export function InviteAdditions({ draft, inviteId, shareUrl = "", preview = fals
           <button type="button" onClick={() => share("whatsapp")}>واتساب</button>
           <button type="button" onClick={() => share("other")}>مشاركة الرابط</button>
         </div>
-        {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}
+        {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}\n        {url ? <div className="mt-6 border-t border-[color-mix(in_srgb,var(--add-gold)_28%,transparent)] pt-5 text-center"><p className="text-sm font-bold">{"امسح الكود لفتح الدعوة"}</p><img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#eadfd8] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(url)}`} /><p className="mt-2 text-[10px] opacity-70">QR · DA3WETY</p></div> : null}
       </section> : null}
 
 
