@@ -4,7 +4,7 @@ import type { Session } from "@supabase/supabase-js"
 import { readOwnerToken } from "../lib/storage"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
-import { fetchLinkedOrders, linkOrderToAccount, type LinkedOrder } from "../lib/api"
+import { fetchLinkedOrders, fetchSavedDesigns, linkOrderToAccount, type LinkedOrder, type SavedDesign } from "../lib/api"
 
 function extractToken(input: string): string {
   const m = input.match(/dashboard\/([A-Za-z0-9_-]{16,})/)
@@ -22,13 +22,15 @@ export function Account() {
   const [message, setMessage] = useState("")
   const [session, setSession] = useState<Session | null>(null)
   const [orders, setOrders] = useState<LinkedOrder[]>([])
+  const [designs, setDesigns] = useState<SavedDesign[]>([])
   const [loading, setLoading] = useState(false)
 
   useEffect(() => { document.title = isEnglish ? "My orders — Da3wety" : "طلبي — دعوتي" }, [isEnglish])
 
   const refreshOrders = useCallback(async (active: Session) => {
-    const result = await fetchLinkedOrders(active)
-    if (result.ok) setOrders(result.data.orders ?? [])
+    const [ordersResult, designsResult] = await Promise.all([fetchLinkedOrders(active), fetchSavedDesigns(active)])
+    if (ordersResult.ok) setOrders(ordersResult.data.orders ?? [])
+    if (designsResult.ok) setDesigns(designsResult.data.designs ?? [])
   }, [])
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Account() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => {
       setSession(next)
       if (next) void refreshOrders(next)
-      else setOrders([])
+      else { setOrders([]); setDesigns([]) }
     })
     return () => { alive = false; subscription.unsubscribe() }
   }, [refreshOrders])
@@ -103,6 +105,20 @@ export function Account() {
               <button type="button" onClick={() => void linkCurrentOrder()} disabled={loading || (!saved && !value.trim())} className="mt-3 min-h-11 w-full rounded-full bg-[#a64257] px-5 text-sm font-bold text-white disabled:opacity-50">{loading ? (isEnglish ? "Linking…" : "جاري الربط…") : (isEnglish ? "Link order to my account" : "ربط الطلب بحسابي")}</button>
             </section>
             {message ? <p role="status" className="mt-3 rounded-xl bg-green-50 p-3 text-sm font-bold text-green-800">{message}</p> : null}
+            {designs.length ? (
+              <section className="mt-6 text-right">
+                <h2 className="font-bold text-[#4a2d33]">{isEnglish ? "Saved designs" : "تصميماتك المحفوظة"}</h2>
+                <p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Your drafts stay linked to your account and can be opened on another device." : "تصميماتك محفوظة على حسابك وتقدر تفتحها وتكملها من أي جهاز بعد تسجيل الدخول."}</p>
+                <div className="mt-3 grid gap-2">
+                  {designs.map((design) => (
+                    <Link key={design.id} to={`/editor/${design.template_id}?design=${design.id}`} className="flex items-center justify-between gap-3 rounded-2xl border border-[#f0dce1] p-4 transition hover:bg-[#fffafb]">
+                      <span><strong className="block text-sm text-[#4a2d33]">{design.title}</strong><span className="mt-1 block text-xs text-[#806b70]">{new Date(design.updated_at).toLocaleDateString(isEnglish ? "en" : "ar-EG")} · {design.template_id}</span></span>
+                      <span className="shrink-0 text-xs font-bold text-[#a64257]">{isEnglish ? "Continue →" : "كمّل التصميم ←"}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ) : session ? <p className="mt-5 text-xs leading-6 text-[#9a8187]">{isEnglish ? "No saved designs yet. Save one from the invitation editor." : "لسه مفيش تصميمات محفوظة. افتح أي تصميم واضغط «حفظ على حسابي»."}</p> : null}
             {orders.length ? (
               <section className="mt-6 text-right">
                 <h2 className="font-bold text-[#4a2d33]">{isEnglish ? "Your linked orders" : "طلباتك المرتبطة بالحساب"}</h2>
