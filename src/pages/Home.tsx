@@ -62,6 +62,40 @@ export function Home() {
         </div>
       </section>
 
+      <section className="da3-orbit-section relative isolate overflow-hidden px-4 py-14 sm:py-20" aria-labelledby="da3-orbit-title">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_48%,rgba(244,220,224,.62),transparent_58%)]" />
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "EXPLORE DA3WETY" : "اكتشف دعوتي"}</p>
+            <h2 id="da3-orbit-title" className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">{isEnglish ? "Everything for your day, one lovely place." : "كل اللي محتاجه لفرحتكم… في مكان واحد."}</h2>
+            <p className="mt-3 text-xs leading-7 text-[#806b70] sm:text-sm">{isEnglish ? "Choose a destination and explore at your own pace." : "لفّ واختار اللي حابب تعرفه عن دعوتك."}</p>
+          </div>
+          <nav className="da3-orbit mx-auto mt-7" aria-label={isEnglish ? "Explore Da3wety" : "استكشف دعوتي"}>
+            <div className="da3-orbit-halo" aria-hidden="true" />
+            <div className="da3-orbit-track" aria-hidden="true" />
+            {[
+              { label: isEnglish ? "Templates" : "التصميمات", icon: "✿", to: "/templates", tone: "rose" },
+              { label: isEnglish ? "Packages" : "الباقات", icon: "◇", to: "/packages", tone: "gold" },
+              { label: isEnglish ? "How it works" : "طريقة الاستخدام", icon: "⌘", to: "/how", tone: "sage" },
+              { label: isEnglish ? "FAQ" : "الأسئلة الشائعة", icon: "?", to: "/faq", tone: "lavender" },
+              { label: isEnglish ? "Live preview" : "معاينة دعوة", icon: "♡", to: "/preview/magnolia-ivory", tone: "blush" },
+            ].map((item, index) => (
+              <div key={item.to} className="da3-orbit-item" style={{ "--orbit-angle": `${index * 72}deg` } as React.CSSProperties}>
+                <Link to={item.to} className={`da3-orbit-chip da3-orbit-${item.tone}`}>
+                  <span className="da3-orbit-icon" aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                </Link>
+              </div>
+            ))}
+            <Link to="/templates" className="da3-orbit-center" aria-label={isEnglish ? "Explore all invitation templates" : "استكشف كل تصميمات الدعوات"}>
+              <span className="da3-orbit-center-mark">د</span>
+              <span className="da3-orbit-center-name">دعوتي</span>
+              <span className="da3-orbit-center-caption">{isEnglish ? "MADE FOR YOU" : "فرحتكم تبدأ هنا"}</span>
+            </Link>
+          </nav>
+        </div>
+      </section>
+
       <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "HOW IT WORKS" : "إزاي بتشتغل"}</p>
