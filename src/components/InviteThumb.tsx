@@ -39,7 +39,7 @@ function CardCountdown({ draft }: { draft: InviteDraft }) {
 }
 
 export function InviteThumb({ draft }: { draft: InviteDraft }) {
-  const previewDraft: InviteDraft = { ...draft, groom: "محمد", bride: "ليلى", hosts: "يتشرفان بدعوتكم" }
+  const previewDraft: InviteDraft = { ...draft, groom: "محمد", bride: "سلمى", hosts: "يتشرفان بدعوتكم" }
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.45)
 
