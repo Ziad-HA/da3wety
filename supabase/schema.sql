@@ -48,3 +48,91 @@ grant usage, select on sequence public.rsvps_id_seq to service_role;
 -- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
 alter table public.orders add column if not exists expires_at timestamptz;
 alter table public.rsvps add column if not exists phone text;
+
+
+-- Concurrency guards added after launch review.
+create unique index if not exists rsvps_invite_phone_unique
+  on public.rsvps (invite_id, phone);
+
+create or replace function public.enforce_invite_package_limit()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_status text;
+  v_quantity integer;
+  v_existing integer;
+begin
+  select status, quantity
+    into v_status, v_quantity
+    from public.orders
+   where id = new.order_id
+   for update;
+
+  if not found then
+    raise exception 'order_not_found';
+  end if;
+
+  select count(*) into v_existing
+    from public.invites
+   where order_id = new.order_id;
+
+  -- Allow exactly the first draft invite while an order awaits manual payment.
+  if v_status = 'pending' and v_existing = 0 then
+    return new;
+  end if;
+
+  if v_status <> 'paid' then
+    raise exception 'order_not_paid';
+  end if;
+
+  if v_existing >= v_quantity then
+    raise exception 'package_full';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists invites_enforce_package_limit on public.invites;
+create trigger invites_enforce_package_limit
+before insert on public.invites
+for each row execute function public.enforce_invite_package_limit();
+
+create or replace function public.enforce_rsvp_capacity()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_existing integer;
+begin
+  perform 1
+    from public.invites
+   where id = new.invite_id
+   for update;
+
+  if not found then
+    raise exception 'invite_not_found';
+  end if;
+
+  select count(*) into v_existing
+    from public.rsvps
+   where invite_id = new.invite_id;
+
+  if v_existing >= 1000 then
+    raise exception 'rsvp_list_full';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists rsvps_enforce_capacity on public.rsvps;
+create trigger rsvps_enforce_capacity
+before insert on public.rsvps
+for each row execute function public.enforce_rsvp_capacity();
+
+revoke all on function public.enforce_invite_package_limit() from public, anon, authenticated;
+revoke all on function public.enforce_rsvp_capacity() from public, anon, authenticated;
