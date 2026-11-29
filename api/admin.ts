@@ -1,4 +1,6 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
+import { expiresAt } from "./_lib/expiry.js"
+import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
 
 async function receiptUrl(path: string): Promise<string | null> {
   const base=(process.env.SUPABASE_URL??"").replace(/\/+$/,"")
@@ -10,9 +12,6 @@ async function receiptUrl(path: string): Promise<string | null> {
   if(!response.ok||!data.signedURL)return null
   return /^https?:\/\//i.test(data.signedURL)?data.signedURL:`${base}/storage/v1${data.signedURL.startsWith("/")?"":"/"}${data.signedURL}`
 }
-import { expiresAt } from "./_lib/expiry.js"
-import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
-
 /** لوحة الإدارة: مراجعة التحويلات اليدوية. محمية بمفتاح ADMIN_KEY في إعدادات Vercel. */
 export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
