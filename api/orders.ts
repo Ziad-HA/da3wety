@@ -38,7 +38,7 @@ async function create(req: Req, res: Res) {
   const pkg = getPackage(String(b.packageId))
   const token = ownerToken()
   const requestedOrderId = String(b.orderId ?? "")
-  const safeRequestedOrderId = /^DA3-\d{9}$/.test(requestedOrderId) ? requestedOrderId : ""
+  const safeRequestedOrderId = /^DA3-\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
   let order: OrderRow | undefined
   for (let attempt = 0; attempt < 4 && !order; attempt++) {
     try {
