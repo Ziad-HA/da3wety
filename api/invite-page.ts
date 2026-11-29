@@ -61,6 +61,7 @@ export default async function handler(req: Req, res: Res) {
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(desc)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
   res.setHeader("Content-Type", "text/html; charset=utf-8")
+  res.setHeader("X-Robots-Tag", "noindex, nofollow")
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600")
   res.status(200).send(html)
 }
