@@ -122,14 +122,19 @@ export function Home() {
           </div>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:grid-cols-4 sm:gap-6">
             {activeTemplates.slice(0,4).map((template) => (
-              <Link key={template.id} to={`/preview/${template.id}`} className="group min-w-0">
-                <div className="overflow-hidden rounded-[1.4rem] border border-[#eadcda] bg-white p-2 shadow-[0_12px_35px_rgba(74,45,51,.045)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_rgba(74,45,51,.1)] sm:rounded-[1.8rem] sm:p-3">
-                  <div className="overflow-hidden rounded-xl"><InviteThumb draft={draftFor(template)} /></div>
-                </div>
+              <article key={template.id} className="group min-w-0">
+                <Link to={`/preview/${template.id}`} aria-label={isEnglish ? `Watch ${template.name} invitation` : `اتفرج على دعوة ${template.name}`} className="block">
+                  <div className="overflow-hidden rounded-[1.4rem] border border-[#eadcda] bg-white p-2 shadow-[0_12px_35px_rgba(74,45,51,.045)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_rgba(74,45,51,.1)] sm:rounded-[1.8rem] sm:p-3">
+                    <div className="overflow-hidden rounded-xl"><InviteThumb draft={draftFor(template)} /></div>
+                  </div>
+                </Link>
                 <h3 className="mt-3 truncate text-xs font-extrabold text-[#493139] sm:text-sm">{template.name}</h3>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-[#8b777b] sm:text-xs">{template.blurb}</p>
-                <span className="mt-2 inline-flex text-[11px] font-bold text-[#a64257] sm:text-xs">معاينة الدعوة ←</span>
-              </Link>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <Link to={`/preview/${template.id}`} className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#dfc6c9] bg-white px-2 text-[10px] font-extrabold text-[#65434b] transition hover:border-[#b87986] hover:text-[#a64257] sm:text-xs">{isEnglish ? "Watch invitation" : "اتفرج على الدعوة"}</Link>
+                  <Link to={`/editor/${template.id}`} className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#a94e62] px-2 text-[10px] font-extrabold text-white transition hover:bg-[#913e52] sm:text-xs">{isEnglish ? "Start editing" : "ابدأ التعديل"}</Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
