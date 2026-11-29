@@ -129,7 +129,7 @@ export function ChateauInvite({ draft, rsvp, preview = false, language = "ar" }:
   return (
     <article ref={root} className="chx-site" style={style} dir={en ? "ltr" : "rtl"} lang={language}>
       <section className="chx-hero-card">
-        <ChateauCard draft={draft} />
+        <ChateauCard draft={draft} en={en} />
       </section>
 
       <section className="chx-sec chx-reveal chx-countdown-sec">
