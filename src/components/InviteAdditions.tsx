@@ -6,6 +6,7 @@ type Props = {
   draft: InviteDraft
   inviteId?: string | null
   guestName?: string
+  language?: "ar" | "en"
   shareUrl?: string
   preview?: boolean
   palette?: { paper?: string; ink?: string; gold?: string; soft?: string }
@@ -14,10 +15,11 @@ type Props = {
   showParents?: boolean
 }
 
-export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
+export function InviteAdditions({ draft, inviteId, guestName = "", language = "ar", shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
   const [notice, setNotice] = useState("")
+  const en = language === "en"
   const url = shareUrl || (typeof window !== "undefined" ? window.location.href : "")
-  const title = `دعوة ${draft.groom} و${draft.bride}`
+  const title = en ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
   const style = {
@@ -30,9 +32,9 @@ export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = ""
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(url)
-      setNotice("تم نسخ رابط الدعوة بنجاح.")
+      setNotice(en ? "Invitation link copied." : "تم نسخ رابط الدعوة بنجاح.")
     } catch {
-      setNotice("تعذر النسخ تلقائيًا. انسخ رابط الدعوة من شريط المتصفح.")
+      setNotice(en ? "Could not copy automatically. Copy the link from your browser." : "تعذر النسخ تلقائيًا. انسخ رابط الدعوة من شريط المتصفح.")
     }
   }
 
@@ -55,7 +57,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = ""
   }
 
   return (
-    <div className={`invite-additions invite-additions-${draft.templateId}`} style={style} dir="rtl" lang="ar">
+    <div className={`invite-additions invite-additions-${draft.templateId}`} style={style} dir={en ? "ltr" : "rtl"} lang={language}>
       {showParents && (preview || draft.groomFather?.trim() || draft.brideFather?.trim()) ? <section className="invite-additions-parents" aria-label="والدا العروسين">
         <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
         <p className="invite-additions-parents-intro">بكل الحب يتشرفان بدعوتكم</p>
@@ -72,9 +74,9 @@ export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = ""
       </section> : null}
       {showRsvp ? <section className="invite-additions-rsvp">
         <span className="invite-additions-ornament" aria-hidden="true">✦ ❦ ✦</span>
-        <p className="invite-additions-kicker">تأكيد الحضور</p>
-        <h2>يسعدنا معرفة تأكيد حضوركم</h2>
-        <p className="invite-additions-description">سجّل بياناتك وسيصل تأكيدك مباشرة إلى العروسين.</p>
+        <p className="invite-additions-kicker">{en ? "RSVP" : "تأكيد الحضور"}</p>
+        <h2>{en ? "Will you be joining us?" : "يسعدنا معرفة تأكيد حضوركم"}</h2>
+        <p className="invite-additions-description">{en ? "Send your response and a message directly to the couple." : "سجّل بياناتك وسيصل تأكيدك مباشرة إلى العروسين."}</p>
         {inviteId ? (
           <RsvpForm inviteId={inviteId} initialName={guestName} />
         ) : preview ? (
@@ -94,12 +96,12 @@ export function InviteAdditions({ draft, inviteId, guestName = "", shareUrl = ""
 
       {showShare ? <section className="invite-additions-share">
         <span className="invite-additions-ornament" aria-hidden="true">❦</span>
-        <h2>شاركوا الدعوة</h2>
+        <h2>{en ? "Share the invitation" : "شاركوا الدعوة"}</h2>
         <div className="clean-share">
-          <button type="button" onClick={() => share("whatsapp")}>واتساب</button>
-          <button type="button" onClick={() => share("other")}>مشاركة الرابط</button>
+          <button type="button" onClick={() => share("whatsapp")}>{en ? "WhatsApp" : "واتساب"}</button>
+          <button type="button" onClick={() => share("other")}>{en ? "Share link" : "مشاركة الرابط"}</button>
         </div>
-        {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}\n        {url ? <div className="mt-6 border-t border-[color-mix(in_srgb,var(--add-gold)_28%,transparent)] pt-5 text-center"><p className="text-sm font-bold">{"امسح الكود لفتح الدعوة"}</p><img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#eadfd8] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(url)}`} /><p className="mt-2 text-[10px] opacity-70">QR · DA3WETY</p></div> : null}
+        {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}\n        {url ? <div className="mt-6 border-t border-[color-mix(in_srgb,var(--add-gold)_28%,transparent)] pt-5 text-center"><p className="text-sm font-bold">{en ? "Scan to open the invitation" : "امسح الكود لفتح الدعوة"}</p><img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#eadfd8] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(url)}`} /><p className="mt-2 text-[10px] opacity-70">QR · DA3WETY</p></div> : null}
       </section> : null}
 
 
