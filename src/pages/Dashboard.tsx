@@ -32,7 +32,6 @@ export function Dashboard() {
   const [dateDrafts, setDateDrafts] = useState<Record<string,string>>({})
   const [dateBusy, setDateBusy] = useState("")
   const [dateMessage, setDateMessage] = useState("")
-  const [guestNames, setGuestNames] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(`da3wety-guest-names-${token}`) || "{}") as Record<string, string> } catch { return {} } })
 
   const load = useCallback(async () => {
     const r = await fetchDashboard(token)
@@ -42,7 +41,6 @@ export function Dashboard() {
   }, [token])
 
   useEffect(() => { document.title = isEnglish ? (isGuestPage ? "Guest management — Da3wety" : "My order — Da3wety") : (isGuestPage ? "إدارة المعازيم — دعوتي" : "لوحة طلبي — دعوتي"); writeOwnerToken(token) }, [token, isGuestPage, isEnglish])
-  useEffect(() => { try { localStorage.setItem(`da3wety-guest-names-${token}`, JSON.stringify(guestNames)) } catch { /* ignore */ } }, [token, guestNames])
   useEffect(() => {
     let stop = false
     let tries = 0
@@ -68,13 +66,6 @@ export function Dashboard() {
 
   async function copy(id: string) {
     try { await navigator.clipboard.writeText(`${window.location.origin}${invitePath(id)}`); setCopied(id); window.setTimeout(() => setCopied(""), 1800) } catch { /* ignore */ }
-  }
-
-  async function copyGuestLink(id: string) {
-    const name = (guestNames[id] ?? "").trim().slice(0, 60)
-    if (!name) return
-    const url = `${window.location.origin}${invitePath(id)}?to=${encodeURIComponent(name)}`
-    try { await navigator.clipboard.writeText(url); setCopied(`guest-${id}`); window.setTimeout(() => setCopied(""), 1800) } catch { setCopied("") }
   }
 
   if (state === "loading") return <main id="main" className="mx-auto max-w-lg px-4 py-20 text-center"><p role="status" className="font-display text-2xl text-[#a64257]">بنفتح لوحة طلبك…</p></main>
