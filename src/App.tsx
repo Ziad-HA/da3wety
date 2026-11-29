@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect } from "react"
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { SiteChrome } from "./components/SiteChrome"
 import { Home } from "./pages/Home"
+import { LanguageProvider } from "./lib/language"
 
 const Checkout = lazy(() => import("./pages/Checkout").then((m) => ({ default: m.Checkout })))
 const Done = lazy(() => import("./pages/Done").then((m) => ({ default: m.Done })))
@@ -68,6 +69,7 @@ function PageLoading() {
 
 export function App() {
   return (
+    <LanguageProvider>
     <BrowserRouter>
       <ScrollToTop />
       <Suspense fallback={<PageLoading />}>
@@ -103,5 +105,6 @@ export function App() {
       </Routes>
       </Suspense>
     </BrowserRouter>
+    </LanguageProvider>
   )
 }
