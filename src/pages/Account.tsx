@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import type { Session } from "@supabase/supabase-js"
 import { claimAccountOrder, fetchAccount, updateAccountInviteDate, type AccountOrder } from "../lib/api"
-import { readOwnerToken } from "../lib/storage"
+import { readOwnerToken, writeOwnerToken } from "../lib/storage"
 import { supabase } from "../lib/supabase"
 import { useLanguage } from "../lib/language"
 
@@ -221,7 +221,7 @@ export function Account() {
                         <div className="rounded-xl bg-[#fbf7f3] py-2"><strong className="block text-lg text-[#4a2d33]">{invite.summary.guests}</strong><span className="text-[10px] text-[#806b70]">إجمالي الأفراد</span></div>
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {order.status === "paid" ? <><Link to={`/i/${invite.id}`} target="_blank" className="min-h-10 rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">فتح الدعوة</Link><button type="button" onClick={() => void copyInvite(invite.id)} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">نسخ لينك الدعوة</button><Link to={`/dashboard/${readOwnerToken()}`} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">إدارة ردود الضيوف</Link></> : null}
+                        {order.status === "paid" ? <><Link to={`/i/${invite.id}`} target="_blank" className="min-h-10 rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">فتح الدعوة</Link><button type="button" onClick={() => void copyInvite(invite.id)} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">نسخ لينك الدعوة</button><Link to={`/dashboard/${order.ownerToken}`} onClick={() => writeOwnerToken(order.ownerToken)} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">إدارة ردود الضيوف</Link></> : null}
                       </div>
                       {order.status !== "rejected" ? (
                         <div className="mt-4 rounded-xl bg-[#fff8f8] p-3">
@@ -234,7 +234,7 @@ export function Account() {
                   )
                 })}
                 {order.invites.length === 0 ? <p className="py-5 text-center text-xs text-[#9a8187]">مفيش دعوات مضافة للطلب ده.</p> : null}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f5e9ec] pt-3 text-xs text-[#806b70]"><span>المتبقي في الباقة: <strong className="text-[#4a2d33]">{order.remaining}</strong> دعوة</span>{order.status === "paid" && order.remaining > 0 ? <span className="font-bold text-[#28734d]">تقدر تستخدم باقي دعوات الباقة</span> : null}</div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f5e9ec] pt-3 text-xs text-[#806b70]"><span>المتبقي في الباقة: <strong className="text-[#4a2d33]">{order.remaining}</strong> دعوة</span>{order.status === "paid" && order.remaining > 0 ? <Link to="/templates" onClick={() => writeOwnerToken(order.ownerToken)} className="font-bold text-[#28734d] underline underline-offset-4">أضف دعوة من الباقة</Link> : null}</div>
               </div>
             </section>
           )
