@@ -8,7 +8,7 @@ import { useLanguage } from "../lib/language"
 
 function csv(invite: DashboardInvite) {
   const esc = (v: string) => {
-    const safe = /^[\t\r ]*[=+\-@]/.test(v) ? `\'${v}` : v
+    const safe = /^[\t\r ]*[=+@-]/.test(v) ? `\'${v}` : v
     return `"${safe.replace(/"/g, '""')}"`
   }
   const rows = [["الاسم", "رقم الهاتف", "الحضور", "العدد", "ملاحظة"], ...invite.rsvps.map((r) => [r.name, r.phone ?? "", r.attending ? "حاضر" : "معتذر", String(r.attending ? r.guests : 0), r.note ?? ""])]
