@@ -1,7 +1,7 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
 import { param, type Req, type Res } from "./_lib/http.js"
 
-const TEMPLATES = new Set(["seal", "calla", "lace", "envelope", "night", "marble", "garden", "moon", "silk", "ink", "arch", "deco", "henna", "pearl", "nikah", "strip", "estate", "chateau", "royal-blue", "emerald-fern", "burgundy-velvet", "magnolia-ivory", "pearl-shell", "garden-gate"])
+const TEMPLATES = new Set(["arch", "burgundy-velvet", "calla", "da3wety", "deco", "envelope", "garden", "garden-gate", "henna", "ink", "lace", "magnolia-ivory", "marble", "moon", "night", "nikah", "pearl", "pearl-shell", "seal", "silk", "strip"])
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 type Meta = { groom: string; bride: string; templateId: string; date: string; venue: string }
@@ -41,7 +41,7 @@ export default async function handler(req: Req, res: Res) {
   }
   const m = await metaFor(code)
   const names = m ? `${String(m.groom).slice(0, 40)} و${String(m.bride).slice(0, 40)}` : ""
-  const id = m?.templateId.startsWith("estate") ? "estate" : m?.templateId
+  const id = m?.templateId
   const tpl = id && TEMPLATES.has(id) ? id : "da3wety"
   const title = names ? `دعوة زفاف ${names}` : "دعوة زفاف"
   const desc = names
