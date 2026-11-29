@@ -17,7 +17,7 @@ import { RealisticEnvelopeOpening } from "../components/RealisticEnvelopeOpening
 import { StripInvite } from "../components/StripInvite"
 import { draftFor, getTemplate } from "../data"
 import { isLight } from "../lib/color"
-import { clearDraft } from "../lib/storage"
+import { clearDraft, readDraft } from "../lib/storage"
 import { useLanguage } from "../lib/language"
 
 export function TemplatePreview() {
@@ -34,6 +34,8 @@ export function TemplatePreview() {
 
   const draft = useMemo(() => {
     if (!template) return null
+    const saved = readDraft()
+    if (saved?.templateId === template.id) return saved
     const previewDraft = draftFor(template)
     previewDraft.groom = "محمد"
     previewDraft.bride = "سلمى"
@@ -124,7 +126,8 @@ export function TemplatePreview() {
 
   function handleStartEditing() {
     if (!template) return
-    clearDraft()
+    const saved = readDraft()
+    if (!saved || saved.templateId !== template.id) clearDraft()
     navigate(`/editor/${template.id}`)
   }
 
