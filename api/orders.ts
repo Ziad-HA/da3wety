@@ -40,34 +40,40 @@ async function create(req: Req, res: Res) {
   const token = ownerToken()
   const requestedOrderId = String(b.orderId ?? "")
   const safeRequestedOrderId = /^DA3-\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
-  let order: OrderRow | undefined
-  for (let attempt = 0; attempt < 4 && !order; attempt++) {
-    try {
-      const rows = await db<OrderRow[]>("orders", {
-        method: "POST",
-        body: { id: attempt === 0 && safeRequestedOrderId ? safeRequestedOrderId : orderId(), package_id: pkg.id, quantity: pkg.quantity, amount: pkg.price, method, ref_no: refNo || null, owner_token: token, ...(user ? { user_id: user.id } : {}) },
-      })
-      order = rows[0]
-    } catch (error) {
-      if ((error as { status?: number }).status !== 409) throw error // 409 = رقم الطلب اتكرر، نجرب تاني
-    }
-  }
-  if (!order) return send(res, 500, { error: "server" })
+  const requestedOrderId = String(b.orderId ?? "")
+  const safeRequestedOrderId = /^DA3-\\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
+  type CreatedOrder = { order_id: string; owner_token: string; invite_id: string; status: string }
+  let created: CreatedOrder | undefined
 
-  const id = inviteId()
-  try {
-    await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
-  } catch (error) {
-    // Compensate if invite creation fails so customers never get an orphaned order.
+  // One database transaction creates both the pending order and its first invite.
+  for (let attempt = 0; attempt < 4 && !created; attempt++) {
+    const candidateOrderId = attempt === 0 && safeRequestedOrderId ? safeRequestedOrderId : orderId()
+    const candidateInviteId = inviteId()
     try {
-      await db(`orders?id=${eq(order.id)}`, { method: "DELETE", prefer: "return=minimal" })
-    } catch (cleanupError) {
-      console.error("orders:create:cleanup", cleanupError)
+      const rows = await db<CreatedOrder[]>("rpc/create_order_with_invite", {
+        method: "POST",
+        body: {
+          p_order_id: candidateOrderId,
+          p_package_id: pkg.id,
+          p_quantity: pkg.quantity,
+          p_amount: pkg.price,
+          p_method: method,
+          p_ref_no: refNo,
+          p_owner_token: token,
+          p_user_id: user?.id ?? null,
+          p_invite_id: candidateInviteId,
+          p_draft: draft,
+        },
+      })
+      created = rows[0]
+    } catch (error) {
+      if ((error as { status?: number }).status !== 409) throw error
     }
-    throw error
   }
-  await notifyOwner(`طلب جديد ${order.id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method} — عملية ${refNo}`)
-  return send(res, 201, { orderId: order.id, ownerToken: token, inviteId: id, status: order.status })
+  if (!created) return send(res, 500, { error: "server" })
+
+  await notifyOwner(`طلب جديد ${created.order_id}\\n${draft.groom} و${draft.bride}\\n${pkg.name} — ${pkg.price} ج\\n${method} — عملية ${refNo}`)
+  return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: created.status })
 }
 
 async function dashboard(req: Req, res: Res) {
