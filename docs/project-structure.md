@@ -48,4 +48,4 @@ To regenerate the envelope layers, place the four source images in a folder usin
 
 - Keep existing public asset URLs stable unless every runtime reference and any previously shared URL has been accounted for.
 - Keep service-role / secret credentials server-side; never introduce them into `VITE_*` variables.
-- Review package prices, the 30-day validity policy, payment methods, privacy wording, and deletion workflow as business/legal launch decisions before launch. Apply `supabase/migrations/20261129_invite_opens.sql` in the Supabase SQL Editor before enabling open analytics in production.
+- Review package prices, the 30-day validity policy, payment methods, privacy wording, and deletion workflow as business/legal launch decisions before launch. Apply `supabase/migrations/20261129134911_invite_opens_20261129.sql` in the Supabase SQL Editor before enabling open analytics in production.
