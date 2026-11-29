@@ -4,13 +4,15 @@ import { Invitation } from "../components/Invitation"
 import { InviteThumb } from "../components/InviteThumb"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
 import { readLast } from "../lib/storage"
+import { useLanguage } from "../lib/language"
 
 export function Home() {
+  const { isEnglish } = useLanguage()
   const last = readLast()
   const heroDraft = { ...draftFor(getTemplate("magnolia-ivory")!), groom: "صالح", bride: "ندى", venue: "قصر رويال ماكسيم", date: "2026-12-17" }
 
   useEffect(() => {
-    document.title = "دعوتي — da3wety"
+    document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي — da3wety"
   }, [])
 
   return (
@@ -23,21 +25,21 @@ export function Home() {
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-10 sm:gap-12 sm:pb-20 sm:pt-16 md:grid-cols-[1.02fr_.98fr] md:gap-14 md:py-24">
           <div className="order-1 text-center md:text-right">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.12em] text-[#a65a69] sm:text-xs">✦ صُنعت في مصر · لقصص الحب ✦</p>
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.12em] text-[#a65a69] sm:text-xs">{isEnglish ? "✦ MADE FOR YOUR LOVE STORY ✦" : "✦ صُنعت في مصر · لقصص الحب ✦"}</p>
             <h1 className="mx-auto mt-4 max-w-2xl font-display text-[2.65rem] leading-[1.28] text-[#422b32] sm:mt-5 sm:text-6xl md:mx-0 md:text-[4.2rem]">
-              دعوات بجمال حلو
-              <span className="block text-[#a94e62]">قد قصة حبكم.</span>
+              {isEnglish ? "Beautiful invitations" : "دعوات بجمال حلو"}
+              <span className="block text-[#a94e62]">{isEnglish ? "for your love story." : "قد قصة حبكم."}</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-[#806b70] sm:mt-6 sm:text-base sm:leading-9 md:mx-0">
-              ابعت لكل ضيف دعوة خاصة بيه — بيفتحها باسمه، تتشارك على واتساب، فيها مكان الفرح وزر تأكيد الحضور. وخلي تفاصيل يومكم أقرب لكل اللي بتحبوهم.
+              {isEnglish ? "Send every guest a personal invitation with their name, your venue, WhatsApp sharing and an RSVP button. Bring every detail of your day closer to the people you love." : "ابعت لكل ضيف دعوة خاصة بيه — بيفتحها باسمه، تتشارك على واتساب، فيها مكان الفرح وزر تأكيد الحضور. وخلي تفاصيل يومكم أقرب لكل اللي بتحبوهم."}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-              <Link to="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#a94e62] px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(169,78,98,.22)] transition hover:-translate-y-0.5 hover:bg-[#913e52]">اعمل دعوتك <span className="mr-3">←</span></Link>
-              <Link to="/preview/estate" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#dfc6c9] bg-white/75 px-8 text-sm font-bold text-[#65434b] transition hover:border-[#b87986] hover:bg-white">شوف نموذج الدعوة</Link>
+              <Link to="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#a94e62] px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(169,78,98,.22)] transition hover:-translate-y-0.5 hover:bg-[#913e52]">{isEnglish ? "Create your invitation" : "اعمل دعوتك"} <span className="mr-3">←</span></Link>
+              <Link to="/preview/estate" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#dfc6c9] bg-white/75 px-8 text-sm font-bold text-[#65434b] transition hover:border-[#b87986] hover:bg-white">{isEnglish ? "View an invitation" : "شوف نموذج الدعوة"}</Link>
             </div>
-            {last ? <Link to={`/done/${last.code}`} className="mt-4 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">الرجوع لآخر دعوة محفوظة</Link> : null}
+            {last ? <Link to={`/done/${last.code}`} className="mt-4 inline-block text-xs font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? "Return to your last saved invitation" : "الرجوع لآخر دعوة محفوظة"}</Link> : null}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[11px] font-semibold text-[#806b70] sm:mt-10 sm:text-xs md:justify-start">
-              <span>✓ من غير أبليكيشن</span><span>✓ ضيوفك مش محتاجين حساب</span><span>✓ متظبطة على الواتساب</span><span>✓ الدفع بالجنيه المصري</span>
+              <span>✓ {isEnglish ? "No app needed" : "من غير أبليكيشن"}</span><span>✓ {isEnglish ? "No guest account needed" : "ضيوفك مش محتاجين حساب"}</span><span>✓ {isEnglish ? "WhatsApp ready" : "متظبطة على الواتساب"}</span><span>✓ {isEnglish ? "Pay in EGP" : "الدفع بالجنيه المصري"}</span>
             </div>
           </div>
 
@@ -51,10 +53,10 @@ export function Home() {
               </div>
             </div>
             <div className="absolute -left-1 top-[17%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-left-2 sm:px-4">
-              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">ليلى فتحت الدعوة</p><p className="mt-1 text-[11px] text-[#9b8589]">من ثانيتين</p>
+              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Layla opened the invite" : "ليلى فتحت الدعوة"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "2 seconds ago" : "من ثانيتين"}</p>
             </div>
             <div className="absolute -right-1 bottom-[15%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-right-3 sm:px-4">
-              <p className="text-[11px] text-[#9b8589]">عدد المؤكدين</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
+              <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
             </div>
           </div>
         </div>
@@ -62,8 +64,8 @@ export function Home() {
 
       <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">إزاي بتشتغل</p>
-          <h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">تلات خطوات بسيطة، من الفكرة لحد ليلة العمر.</h2>
+          <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "HOW IT WORKS" : "إزاي بتشتغل"}</p>
+          <h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">{isEnglish ? "Three simple steps, from your idea to your big day." : "تلات خطوات بسيطة، من الفكرة لحد ليلة العمر."}</h2>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-14 sm:grid-cols-3 sm:gap-6">
           {[
@@ -83,8 +85,8 @@ export function Home() {
       <section className="bg-[#faf3f1] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">اختار اللي يشبهكم</p><h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">دعوات معمولة للحظاتكم.</h2></div>
-            <Link to="/templates" className="text-xs font-bold text-[#a64257] sm:text-sm">شوف كل التصميمات ←</Link>
+            <div><p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "FIND YOUR STYLE" : "اختار اللي يشبهكم"}</p><h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">{isEnglish ? "Invitations made for your moments." : "دعوات معمولة للحظاتكم."}</h2></div>
+            <Link to="/templates" className="text-xs font-bold text-[#a64257] sm:text-sm">{isEnglish ? "Explore all designs →" : "شوف كل التصميمات ←"}</Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:grid-cols-4 sm:gap-6">
             {activeTemplates.slice(0,4).map((template) => (
@@ -103,8 +105,8 @@ export function Home() {
 
       <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">المميزات</p>
-          <h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">مصنوعة بالطريقة اللي فرحكم يستاهلها.</h2>
+          <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "FEATURES" : "المميزات"}</p>
+          <h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">{isEnglish ? "Made the way your celebration deserves." : "مصنوعة بالطريقة اللي فرحكم يستاهلها."}</h2>
         </div>
         <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-8">
           <article className="rounded-[1.7rem] bg-[#faf3f1] p-6 sm:p-8">
