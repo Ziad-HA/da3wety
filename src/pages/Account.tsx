@@ -191,7 +191,6 @@ export function Account() {
               {order.status === "paid" && order.expiresAt ? <p className="px-4 pt-3 text-[11px] text-[#527566]">الباقة صالحة لحد {new Date(order.expiresAt).toLocaleDateString("ar-EG")}</p> : null}
               <div className="grid gap-3 p-4 sm:p-5">
                 {order.invites.map((invite) => {
-                  const currentDate = dates[invite.id] ?? invite.draft.date
                   return (
                     <article key={invite.id} className="rounded-2xl border border-[#f0dce1] bg-[#fffdfd] p-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -206,14 +205,11 @@ export function Account() {
                       <div className="mt-3 flex flex-wrap gap-2">
                         {order.status === "paid" ? <><Link to={`/i/${invite.id}`} target="_blank" className="min-h-10 rounded-full bg-[#a64257] px-4 py-2 text-xs font-bold text-white">فتح الدعوة</Link><button type="button" onClick={() => void copyInvite(invite.id)} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">نسخ لينك الدعوة</button><Link to={`/dashboard/${order.ownerToken}`} onClick={() => writeOwnerToken(order.ownerToken)} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]">إدارة ردود الضيوف</Link></> : null}
                       </div>
-                      {order.status !== "rejected" ? (
-                        <div className="mt-4 rounded-xl bg-[#fff8f8] p-3">
-                          <label className="block text-xs font-bold text-[#4a2d33]">تعديل تاريخ المناسبة فقط</label>
-                          <div className="mt-2 flex flex-col gap-2 sm:flex-row"><input type="date" value={currentDate} onChange={(event) => setDates((previous) => ({ ...previous, [invite.id]: event.target.value }))} className="min-h-10 min-w-0 flex-1 rounded-lg border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void saveDate(invite.id)} disabled={busy === invite.id || !currentDate || currentDate === invite.draft.date} className="min-h-10 rounded-lg bg-[#fbebee] px-4 text-xs font-bold text-[#a64257] disabled:opacity-40">{busy === invite.id ? "جاري الحفظ…" : "حفظ التاريخ"}</button></div>
-                          <p className="mt-2 text-[10px] leading-5 text-[#9a8187]">تقدر تغيّر التاريخ لو اتأجلت المناسبة. أسماء العروسين وباقي بيانات الدعوة مش بتتغير من هنا.</p>
-                        </div>
-                      ) : null}
-                    </article>
+                      <div className="mt-4 rounded-xl border border-[#f0dce1] bg-[#fff8f8] p-4">
+                        <p className="text-sm font-bold text-[#4a2d33]">محتاج تعدّل تاريخ المناسبة أو عندك مشكلة في الدعوة؟</p>
+                        <p className="mt-2 text-xs leading-6 text-[#806b70]">ابعتلنا على واتساب، هنساعدك في تعديل التاريخ أو حل أي مشكلة تخص دعوتك.</p>
+                        <a href={`https://wa.me/201276390301?text=${encodeURIComponent("مرحبًا، محتاج مساعدة بخصوص طلب دعوتي رقم " + order.id + " والدعوة " + invite.id)}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center justify-center rounded-full bg-[#278b58] px-5 py-2 text-xs font-bold text-white">تواصل معنا على واتساب</a>
+                      </div>                    </article>
                   )
                 })}
                 {order.invites.length === 0 ? <p className="py-5 text-center text-xs text-[#9a8187]">مفيش دعوات مضافة للطلب ده.</p> : null}
