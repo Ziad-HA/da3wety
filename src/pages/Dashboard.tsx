@@ -119,7 +119,7 @@ export function Dashboard() {
                 <div key={t as string} className="rounded-2xl bg-[#fbf7f3] py-3"><strong className="block text-2xl text-[#4a2d33]">{n}</strong><span className="text-xs text-[#806b70]">{t}</span></div>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">QR للدعوة</p><p className="mt-1 text-[11px] text-[#806b70]">اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة.</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt="QR للدعوة" loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div>\n            {inv.rsvps.length ? (
+            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">QR للدعوة</p><p className="mt-1 text-[11px] text-[#806b70]">اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة.</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt="QR للدعوة" loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
                   {inv.rsvps.map((r) => (
