@@ -90,10 +90,11 @@ as $$
 declare
   v_status text;
   v_quantity integer;
+  v_expires_at timestamptz;
   v_existing integer;
 begin
-  select status, quantity
-    into v_status, v_quantity
+  select status, quantity, expires_at
+    into v_status, v_quantity, v_expires_at
     from public.orders
    where id = new.order_id
    for update;
@@ -113,6 +114,10 @@ begin
 
   if v_status <> 'paid' then
     raise exception 'order_not_paid';
+  end if;
+
+  if v_expires_at is null or v_expires_at <= now() then
+    raise exception 'order_expired';
   end if;
 
   if v_existing >= v_quantity then
