@@ -128,27 +128,29 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
   )
 }
 
-/** صورة القالب في صفحة التصميمات: شكل الدعوة وهي مقفولة، من غير أسامي. */
+/** معاينة مزدوجة: شكل الدعوة من الداخل هو الأساسي، والانترو ظاهر كلقطة صغيرة. */
 export function CurtainThumb({ draft }: { draft: InviteDraft }) {
-  const intro = curtainThemes[draft.templateId]?.intro
-  if (intro) {
-    return (
-      <div className="curtain-thumb">
-        <img src={intro.poster} alt="" />
-      </div>
-    )
-  }
+  const theme = curtainThemes[draft.templateId]
+  if (!theme) return null
+  const intro = theme.intro
+
   return (
-    <div className="curtain-thumb is-fabric" dir="rtl">
-      <div className="curtain-half curtain-right" />
-      <div className="curtain-half curtain-left" />
-      <div className="curtain-valance">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div>
-      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-left" />
-      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
-      <div className="curtain-thumb-title">
-        <span>ليلة مميزة في انتظاركم</span>
-        <strong>أنتم مدعوون</strong>
-        <em>اضغط لفتح الدعوة</em>
+    <div className="curtain-showcase-thumb" dir="rtl">
+      <img className="curtain-showcase-inside" src={theme.poster} alt="شكل الدعوة من الداخل" />
+      <div className="curtain-showcase-shade" aria-hidden="true" />
+      <span className="curtain-showcase-label">الدعوة من الداخل</span>
+      <div className="curtain-showcase-intro">
+        {intro ? (
+          <img src={intro.poster} alt="" />
+        ) : (
+          <div className="curtain-showcase-fabric">
+            <div className="curtain-half curtain-right" />
+            <div className="curtain-half curtain-left" />
+            <div className="curtain-valance"><i /><i /><i /></div>
+            <img src="/curtain/burgundy-roses-left.jpg" alt="" />
+          </div>
+        )}
+        <span>الانترو</span>
       </div>
     </div>
   )
