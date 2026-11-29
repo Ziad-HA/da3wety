@@ -2,7 +2,7 @@ import { isDateTooFar } from "../src/config.js"
 import { authenticatedUser } from "./_lib/auth.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { expiresAt } from "./_lib/expiry.js"
-import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
+import { body, clientIp, limited, send, type Req, type Res } from "./_lib/http.js"
 
 type OwnedOrder = OrderRow & { user_id: string | null }
 
@@ -40,6 +40,7 @@ async function listOrders(req: Req, res: Res, userId: string) {
       const expired = order.status === "paid" && (!order.expires_at || Date.parse(order.expires_at) <= Date.now())
       return {
         id: order.id,
+        ownerToken: order.owner_token,
         packageId: order.package_id,
         quantity: order.quantity,
         amount: order.amount,
@@ -94,7 +95,8 @@ async function updateInvite(req: Req, res: Res, userId: string) {
   const b = body(req)
   const inviteId = String(b.inviteId ?? "")
   const date = String(b.date ?? "")
-  if (!/^[a-z0-9]{6,12}$/.test(inviteId) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  const parsedDate = Date.parse(`${date}T00:00:00Z`)
+  if (!/^[a-z0-9]{6,12}$/.test(inviteId) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDate) || new Date(parsedDate).toISOString().slice(0, 10) !== date) {
     return send(res, 400, { error: "bad_request" })
   }
   if (isDateTooFar(date)) return send(res, 400, { error: "date_too_far" })
