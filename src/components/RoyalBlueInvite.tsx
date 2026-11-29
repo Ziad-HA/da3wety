@@ -103,7 +103,7 @@ export function RoyalBlueInvite({ draft, preview = false, endingAdditions, langu
         <span className="royal-count-ornament" aria-hidden="true">✦ ❦ ✦</span>
         <p className="royal-count-eyebrow">{en ? "Join us for the celebration" : "مستنيينكم تشاركونا"}</p>
         <h2>{en ? "Date & venue" : "ميعادنا ومكاننا"}</h2>
-        {validDate ? <p className="royal-count-date">{new Date(`${draft.date}T00:00:00`).toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" })} · {new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number)))}</p> : null}
+        {validDate ? <p className="royal-count-date">{new Date(`${draft.date}T00:00:00`).toLocaleDateString(en ? "en-US" : "ar-EG", { day: "numeric", month: "long", year: "numeric" })} · {new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1])))}</p> : null}
         <div className="royal-detail-card"><span>⌖</span><strong>{draft.venue || (en ? "Event venue" : "مكان المناسبة")}</strong>{draft.venueAddress ? <p>{draft.venueAddress}</p> : null}{draft.city ? <small>{draft.city}</small> : null}</div>
         {locationNotice ? <p className="royal-location-notice" role="status">{locationNotice}</p> : null}
         <a className="royal-map-link" href={locationUrl} target="_blank" rel="noreferrer">{en ? "⌖ Open location" : "⌖ فتح اللوكيشن"}</a>
