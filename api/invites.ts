@@ -1,4 +1,4 @@
-import { isDateTooFar } from "../src/config.js"
+import { isDateInPast, isDateTooFar } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
 import { expiresAt } from "./_lib/expiry.js"
@@ -38,6 +38,7 @@ async function add(req: Req, res: Res) {
   const token = String(b.token ?? "")
   const draft = sanitizeDraft(b.draft)
   if (token.length < 20 || !draft) return send(res, 400, { error: "bad_request" })
+  if (isDateInPast(draft.date)) return send(res, 400, { error: "date_in_past" })
   if (isDateTooFar(draft.date)) return send(res, 400, { error: "date_too_far" })
   const orders = await db<OrderRow[]>(`orders?owner_token=${eq(token)}&select=*`)
   const order = orders[0]
@@ -53,6 +54,7 @@ async function add(req: Req, res: Res) {
     const message = error instanceof Error ? error.message : ""
     if (message.includes("package_full")) return send(res, 409, { error: "package_full" })
     if (message.includes("order_not_paid")) return send(res, 402, { error: "not_paid" })
+    if (message.includes("order_expired")) return send(res, 410, { error: "expired" })
     throw error
   }
   // دعوة جديدة بتاريخ أبعد بتمد صلاحية الباقة (بنفس القاعدة)
