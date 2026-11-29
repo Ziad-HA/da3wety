@@ -48,7 +48,18 @@ export function Checkout() {
     const token = readOwnerToken()
     if (!token) return
     let live = true
-    fetchDashboard(token).then((r) => { if (live && r.ok && r.data.order?.status === "paid" && r.data.remaining > 0) { setPaidToken(token); setPaidPkg(r.data.order.packageId) } })
+    fetchDashboard(token).then((r) => {
+      if (!live || !r.ok || !r.data.order) return
+      if (r.data.order.status === "pending") {
+        // استعادة شاشة الطلب المعلّق بعد تحديث الصفحة بدل إنشاء طلب مكرر.
+        setPlacedToken(token)
+        setPlacedId(r.data.order.id)
+        setSubmitted(true)
+      } else if (r.data.order.status === "paid" && r.data.remaining > 0) {
+        setPaidToken(token)
+        setPaidPkg(r.data.order.packageId)
+      }
+    })
     return () => { live = false }
   }, [])
   if (!draft || !draftReady(draft)) return <Navigate to="/templates" replace />
@@ -193,8 +204,7 @@ export function Checkout() {
                 {!dbOn ? <p className="mt-5 rounded-2xl bg-[#fff9ed] p-4 text-sm leading-7 text-[#795a2d]">تسجيل الطلبات غير متاح مؤقتًا. مش هيتخصم منك أي مبلغ لحد ما الخدمة ترجع.</p> : walletsArePlaceholders ? <p className="mt-5 rounded-2xl bg-[#fffafa] p-4 text-sm leading-7 text-[#806b70]">وسائل التحويل اليدوي غير مفعّلة حاليًا حتى يتم تأكيد بياناتها. جرّب لاحقًا أو تواصل معانا.</p> : <div className="mt-5 rounded-2xl bg-[#fffafa] p-4 ring-1 ring-[#f0dce1]">
                   <p className="text-sm text-[#806b70]">{isEnglish ? `Transfer ${money(bundle.price)} to` : `حوّل ${money(bundle.price)} إلى`} {destination}</p>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2"><p className="text-xl font-bold text-[#4a2d33]" dir="ltr">{destination}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(destination); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("مش قادرين ننسخ الرقم تلقائيًا؛ اضغط مطولًا على الرقم وانسخه."); } }} className="min-h-9 rounded-full border border-[#e8c8cf] bg-white px-3 text-xs font-bold text-[#a64257]">{copied ? "تم النسخ ✓" : "نسخ الرقم"}</button></div>
-                  <p className="mt-4 text-xs text-[#806b70]">{isEnglish ? "Order number — include it in the transfer note" : "رقم الطلب — اكتبه في ملاحظة التحويل"}</p>
-                  <div className="mt-1 flex flex-wrap items-center justify-between gap-2"><p className="break-all font-mono text-sm text-[#a64257]">{orderId}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(orderId); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("انسخ رقم الطلب يدويًا بالضغط المطول عليه."); } }} className="text-[11px] font-bold text-[#a64257] underline underline-offset-4">{copied ? "تم النسخ ✓" : "نسخ"}</button></div>
+                  <p className="mt-4 text-xs leading-6 text-[#806b70]">{isEnglish ? "You do not need an order number in the transfer note. After you submit this form, we will create your order and show you its confirmed number to send with the receipt." : "مش محتاج تكتب رقم طلب في ملاحظة التحويل. بعد ما تضغط إرسال طلب التفعيل هنعرض لك رقم الطلب النهائي عشان تبعته مع الإيصال على واتساب."}</p>
                   <label className="field mt-4">
                     <span>{isEnglish ? "Transfer reference number" : "رقم عملية التحويل"}</span>
                     <input value={refNo} inputMode="numeric" maxLength={30} onChange={(event) => setRefNo(event.target.value)} placeholder={isEnglish ? "e.g. 4821" : "مثال: 4821"} />
