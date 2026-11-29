@@ -52,6 +52,8 @@ alter table public.orders add column if not exists payment_receipt_path text;
 alter table public.rsvps add column if not exists phone text not null default '';
 alter table public.rsvps alter column phone set default '';
 alter table public.rsvps alter column phone set not null;
+create index if not exists orders_expires_at_idx on public.orders (expires_at);
+create index if not exists orders_user_id_created_at_idx on public.orders (user_id, created_at desc) where user_id is not null;
 do $
 begin
   if not exists (
