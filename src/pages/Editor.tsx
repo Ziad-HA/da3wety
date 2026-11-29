@@ -7,7 +7,7 @@ import { FontPicker } from "../components/FontPicker"
 import { VenueField } from "../components/VenueField"
 import { PhonePreview } from "../components/PhonePreview"
 import { CurtainHero, curtainThemes } from "../components/Curtain"
-import { getPackage } from "../config"
+import { getPackage, isDateInPast } from "../config"
 import { activeTemplates, defaultProgram, getTemplate, occasions, siteDefaults } from "../data"
 import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
@@ -99,7 +99,7 @@ export function Editor() {
       setError(isEnglish ? "Choose the event date and venue to continue." : "حدد تاريخ ومكان المناسبة عشان نكمل.");
       return;
     }
-    if (step === 1 && draft.date < new Date().toISOString().slice(0, 10)) {
+    if (step === 1 && isDateInPast(draft.date)) {
       setError(isEnglish ? "Choose today or a future date." : "اختار تاريخ النهارده أو تاريخ بعده.");
       return;
     }
