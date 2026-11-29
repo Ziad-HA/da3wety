@@ -51,6 +51,13 @@ export function Dashboard() {
     try { await navigator.clipboard.writeText(`${window.location.origin}${invitePath(id)}`); setCopied(id); window.setTimeout(() => setCopied(""), 1800) } catch { /* ignore */ }
   }
 
+  async function copyGuestLink(id: string) {
+    const name = (guestNames[id] ?? "").trim().slice(0, 60)
+    if (!name) return
+    const url = `${window.location.origin}${invitePath(id)}?to=${encodeURIComponent(name)}`
+    try { await navigator.clipboard.writeText(url); setCopied(`guest-${id}`); window.setTimeout(() => setCopied(""), 1800) } catch { setCopied("") }
+  }
+
   if (state === "loading") return <main id="main" className="mx-auto max-w-lg px-4 py-20 text-center"><p role="status" className="font-display text-2xl text-[#a64257]">بنفتح لوحة طلبك…</p></main>
   if (state === "error" || !data) {
     return (
