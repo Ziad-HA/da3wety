@@ -171,6 +171,23 @@ export const templates: Template[] = [
     vars: { paper: "#FFFDF9", ink: "#3D342C", gold: "#BA9659", soft: "#7D6F63", shell: "#EAE2D5" },
     envelope: { body: ["#F5F0E6", "#E3DACE"], flap: ["#FAF6EE", "#EAE2D6"], liner: "#F2EBE0", linerPattern: "plain", seal: "#C8A35C", sealKind: "flower", flapShape: "deep", zoom: true },
   },
+
+  {
+    id: "trial-envelope",
+    name: "ظرف تجربة",
+    blurb: "دعوة عاجية هادئة بلمسات ذهبية وختم شمع وفتح ظرف تفاعلي",
+    category: "فرح",
+    isNew: true,
+    layout: "site",
+    frame: "paper",
+    ornament: "lace",
+    groom: "محمد",
+    bride: "سلمى",
+    venue: "قاعة الاحتفالات",
+    time: "18:00",
+    vars: { paper: "#FFFDF8", ink: "#51463B", gold: "#B99A68", soft: "#8B7B69", shell: "#F3EADC" },
+    envelope: { body: ["#F3E8D8", "#DCC9AD"], flap: ["#FBF5EA", "#E9DCC8"], liner: "#F8F1E6", linerPattern: "plain", seal: "#B99A68", sealKind: "initials", flapShape: "deep" },
+  },
 ]
 
 // القوالب الموجودة في الموقع حاليًا فقط.
@@ -181,6 +198,7 @@ const activeTemplateIds = new Set<TemplateId>([
   "emerald-fern",
   "burgundy-velvet",
   "magnolia-ivory",
+  "trial-envelope",
 ])
 export const activeTemplates = templates.filter((template) => activeTemplateIds.has(template.id))
 
