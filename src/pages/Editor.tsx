@@ -7,7 +7,7 @@ import { FontPicker } from "../components/FontPicker"
 import { VenueField } from "../components/VenueField"
 import { PhonePreview } from "../components/PhonePreview"
 import { CurtainHero, curtainThemes } from "../components/Curtain"
-import { getPackage, isDateInPast } from "../config"
+import { getPackage, isDateInPast, todayInCairo } from "../config"
 import { activeTemplates, defaultProgram, getTemplate, occasions, siteDefaults } from "../data"
 import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
@@ -234,7 +234,7 @@ export function Editor() {
                   ) : (
                     <input
                       type={field.kind}
-                      min={field.kind === "date" ? new Date().toISOString().slice(0, 10) : undefined}
+                      min={field.kind === "date" ? todayInCairo() : undefined}
                       placeholder={isEnglish ? (field.key === "groom" ? "e.g. Adam" : field.key === "bride" ? "e.g. Layla" : field.key === "city" ? "e.g. Alexandria" : undefined) : (field.key === "groom" ? "مثال: محمد" : field.key === "bride" ? "مثال: ليلى" : field.key === "groomFather" ? "مثال: الأستاذ أحمد" : field.key === "brideFather" ? "مثال: الأستاذ محمود" : field.key === "city" ? "مثال: الإسكندرية" : undefined)}
                       maxLength={field.max}
                       value={draft[field.key]}
