@@ -22,6 +22,12 @@ create table if not exists public.invites (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.invite_opens (
+  id bigint generated always as identity primary key,
+  invite_id text not null references public.invites(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.rsvps (
   id bigint generated always as identity primary key,
   invite_id text not null references public.invites(id) on delete cascade,
@@ -36,13 +42,15 @@ create index if not exists orders_created_at_idx on public.orders (created_at de
 create index if not exists orders_status_idx on public.orders (status);
 create index if not exists invites_order_id_idx on public.invites (order_id);
 create index if not exists rsvps_invite_id_created_at_idx on public.rsvps (invite_id, created_at desc);
+create index if not exists invite_opens_invite_id_created_at_idx on public.invite_opens (invite_id, created_at desc);
 
 alter table public.orders enable row level security;
 alter table public.invites enable row level security;
 alter table public.rsvps enable row level security;
+alter table public.invite_opens enable row level security;
 
-revoke all on table public.orders, public.invites, public.rsvps from anon, authenticated;
-grant all on table public.orders, public.invites, public.rsvps to service_role;
+revoke all on table public.orders, public.invites, public.rsvps, public.invite_opens from anon, authenticated;
+grant all on table public.orders, public.invites, public.rsvps, public.invite_opens to service_role;
 grant usage, select on sequence public.rsvps_id_seq to service_role;
 
 -- أعمدة اتضافت بعد أول نسخة. الأوامر دي آمنة لو الأعمدة موجودة بالفعل.
