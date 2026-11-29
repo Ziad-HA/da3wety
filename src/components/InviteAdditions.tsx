@@ -19,6 +19,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
   const [notice, setNotice] = useState("")
   const en = language === "en"
   const url = shareUrl || (typeof window !== "undefined" ? window.location.href : "")
+  const qrUrl = (() => { try { const parsed = new URL(url, window.location.origin); parsed.searchParams.delete("to"); return parsed.toString() } catch { return url } })()
   const title = en ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
@@ -102,7 +103,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
           <button type="button" onClick={() => share("other")}>{en ? "Share link" : "مشاركة الرابط"}</button>
         </div>
         {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}
-        {url ? <div className="mt-6 border-t border-[color-mix(in_srgb,var(--add-gold)_28%,transparent)] pt-5 text-center"><p className="text-sm font-bold">{en ? "Scan to open the invitation" : "امسح الكود لفتح الدعوة"}</p><img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#eadfd8] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(url)}`} /><p className="mt-2 text-[10px] opacity-70">QR · DA3WETY</p></div> : null}
+        {url ? <div className="mt-6 border-t border-[color-mix(in_srgb,var(--add-gold)_28%,transparent)] pt-5 text-center"><p className="text-sm font-bold">{en ? "Scan to open the invitation" : "امسح الكود لفتح الدعوة"}</p><img className="mx-auto mt-3 h-36 w-36 rounded-xl border border-[#eadfd8] bg-white p-2" loading="lazy" alt="رمز QR لفتح الدعوة" src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(qrUrl)}`} /><p className="mt-2 text-[10px] opacity-70">QR · DA3WETY</p></div> : null}
       </section> : null}
 
 
