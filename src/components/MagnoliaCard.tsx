@@ -56,7 +56,7 @@ export function MagnoliaCard({ draft, vars, activeField, onSelect, en = false }:
           <p className="mag-text mag-day">{part({ day: "numeric" })}</p>
           {text("date", `${part({ month: "long" })} ${part({ year: "numeric" })}`, 4, 14)}
         </div>
-        <div className="mag-slot" style={at(1555, 293, 260)}>{text("time", draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : formatArabicTime(draft.time)) : (en ? "Time" : "الوقت"), 5, 9)}</div>
+        <div className="mag-slot" style={at(1555, 293, 260)}>{text("time", draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : formatArabicTime(draft.time)) : (en ? "Time" : "الوقت"), 5, 9)}</div>
 
         <div className="mag-slot" style={at(1773, 567.5, 560)}>
           {text("venue", draft.venue || (en ? "Venue" : "قصر محمد علي"), 5.4, 22, "mag-title")}
