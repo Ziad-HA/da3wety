@@ -2,6 +2,8 @@ import { useEffect, useRef, type CSSProperties } from "react"
 import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import type { InviteDraft, Template } from "../types"
+import { VenueMap } from "./VenueMap"
+import { PhotoMoments } from "./PhotoMoments"
 
 const weekdays = ["س", "ح", "ن", "ث", "ر", "خ", "ج"] // السبت أول الأسبوع
 const num = (n: number | string) => Number(n).toLocaleString("ar-EG", { useGrouping: false })
@@ -66,7 +68,7 @@ export function StripInvite({ draft, template, autoScroll }: Props) {
         <p className="strip-small">{draft.hosts || "يتشرف الأهل بدعوتكم"}</p>
         <h1 className="strip-names">{draft.groom}<i>و</i>{draft.bride}</h1>
         <p className="strip-script">لحضور {draft.occasion}</p>
-        {photo ? <div className="strip-arch"><img src={photo} alt="" loading="eager" /></div> : <div className="strip-arch strip-arch-empty" aria-hidden="true"><span>♡</span></div>}
+        <PhotoMoments draft={draft} preview />
         <p className="strip-msg">{draft.message || "ونكون سعداء بوجودكم في يومنا"}</p>
       </section>
 
@@ -79,6 +81,7 @@ export function StripInvite({ draft, template, autoScroll }: Props) {
 <section className="strip-sec">
         <h2 className="strip-title">المكان</h2>
         <p className="strip-venue">{place}</p>
+        <VenueMap draft={draft} />
         <a className="strip-btn" href={mapLink(draft)} target="_blank" rel="noreferrer">📍 اتجاهات المكان</a>
       </section>
 
