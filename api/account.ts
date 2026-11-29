@@ -1,12 +1,12 @@
 import { db, dbReady, eq } from "./_lib/db.js"
 import { body, header, limited, send, type Req, type Res } from "./_lib/http.js"
 
-const supabaseUrl = () => (process.env.SUPABASE_URL ?? "").replace(/\\/+$/, "")
+const supabaseUrl = () => (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "")
 const anonKey = () => process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? ""
 
 async function authenticatedUser(req: Req): Promise<{ id: string } | null> {
   const authorization = header(req, "authorization")
-  const token = authorization.match(/^Bearer\\s+(.+)$/i)?.[1]
+  const token = authorization.match(/^Bearer\s+(.+)$/i)?.[1]
   if (!token || !supabaseUrl() || !anonKey()) return null
   const response = await fetch(`${supabaseUrl()}/auth/v1/user`, {
     headers: { apikey: anonKey(), Authorization: `Bearer ${token}` },
