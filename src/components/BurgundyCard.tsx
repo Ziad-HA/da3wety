@@ -29,6 +29,8 @@ export function BurgundyCard({ draft, en = false, vars, activeField, onSelect }:
   return (
     <article className="invite bv-card" style={vars} dir={en ? "ltr" : "rtl"}>
       <div className="bv-frame">
+        <img className="bv-floral bv-floral-left" src="/florals/rose.webp" alt="" aria-hidden="true" />
+        <img className="bv-floral bv-floral-right" src="/florals/rose.webp" alt="" aria-hidden="true" />
         <p className="bv-basmala" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         {line("opening", "bv-verse", draft.opening || "ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها وجعل بينكم مودة ورحمة")}
         <span className="bv-divider" aria-hidden="true">❦</span>
