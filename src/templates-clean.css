@@ -239,3 +239,16 @@ html body .curtain-thumb .curtain-thumb-names { position: absolute; top: 112px; 
 .curtain-roses.is-right { transform: scaleX(-1); -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); }
 /* المعاينة فيها شريط فوق وتحت */
 .preview-page-container .curtain-screen { top: 56px; bottom: 108px; }
+
+/* الفيديو واخد الشاشة كلها */
+.curtain-main { padding-top: 0; }
+.curtain-main .curtain-page > .curtain-hero { width: 100vw; max-width: 100vw; min-width: 0; height: 100vh; height: 100svh; aspect-ratio: auto; margin-inline: calc(50% - 50vw); border-radius: 0; box-shadow: none; }
+.curtain-main .curtain-hero video { object-position: center bottom; }
+.curtain-main { overflow-x: clip; }
+.curtain-main-preview { padding-top: 56px; }
+.curtain-main-preview .curtain-page > .curtain-hero { height: calc(100vh - 164px); height: calc(100svh - 164px); }
+/* على الشاشات العريضة بنسيب الفيديو بمقاسه الطولي في النص */
+@media (min-aspect-ratio: 3/4) {
+  .curtain-main .curtain-page > .curtain-hero { width: calc(100svh * 9 / 16); max-width: 100%; min-width: 320px; margin-inline: auto; }
+}
+.curtain-hero h1 b { display: inline-block; font-weight: inherit; }

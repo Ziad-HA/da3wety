@@ -68,7 +68,7 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
       <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
       <header>
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>
-        <h1>{draft.groom} <i>{en ? "&" : "و"}</i> {draft.bride}</h1>
+        <h1><b>{draft.groom}</b> <i>{en ? "&" : "و"}</i> <b>{draft.bride}</b></h1>
         <p>{[date, draft.venue].filter(Boolean).join(" — ")}</p>
       </header>
       {valid ? (
