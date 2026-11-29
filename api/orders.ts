@@ -52,7 +52,17 @@ async function create(req: Req, res: Res) {
   if (!order) return send(res, 500, { error: "server" })
 
   const id = inviteId()
-  await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  try {
+    await db("invites", { method: "POST", body: { id, order_id: order.id, draft }, prefer: "return=minimal" })
+  } catch (error) {
+    // Compensate if invite creation fails so customers never get an orphaned order.
+    try {
+      await db(`orders?id=${eq(order.id)}`, { method: "DELETE", prefer: "return=minimal" })
+    } catch (cleanupError) {
+      console.error("orders:create:cleanup", cleanupError)
+    }
+    throw error
+  }
   await notifyOwner(`طلب جديد ${order.id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method} — عملية ${refNo}`)
   return send(res, 201, { orderId: order.id, ownerToken: token, inviteId: id, status: order.status })
 }
