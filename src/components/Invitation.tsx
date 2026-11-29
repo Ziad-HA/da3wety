@@ -94,7 +94,7 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
     const dateFormatted = draft.date
       ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { day: "numeric", month: "long" }).format(new Date(`${draft.date}T00:00:00`))
        : (en ? "December 18" : "١٨ ديسمبر")
-    const timeFormatted = draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : (en ? "9:00 PM" : "9:00 م")
+    const timeFormatted = draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : (en ? "9:00 PM" : "9:00 م")
 
     return (
       <article className="invite lavender-card" style={vars} dir={en ? "ltr" : "rtl"}>
@@ -218,7 +218,7 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
         </Line>
         <span className="dot" aria-hidden="true" />
         <Line field="time" className="t-meta" active={activeField} onSelect={onSelect}>
-          {draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : (en ? "Time" : "الوقت")}
+          {draft.time ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : (en ? "Time" : "الوقت")}
         </Line>
       </div>
       <Line field="venue" className="t-venue" active={activeField} onSelect={onSelect}>
