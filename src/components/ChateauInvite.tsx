@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { ChateauCard } from "./ChateauCard"
 import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { VenueMap } from "./VenueMap"
@@ -126,18 +127,7 @@ export function ChateauInvite({ draft, rsvp }: Props) {
   return (
     <article ref={root} className="chx-site" style={style} dir="rtl" lang="ar">
       <section className="chx-hero-card">
-        <div className="chx-hero-inner">
-            <img src="/chateau/hero_card_blank.jpg" alt="" className="chx-hero-bg" />
-            <div className="chx-hero-content">
-              <img src="/chateau/wax_seal_crop.jpg" alt="" className="chx-hero-monogram" />
-              <h1 className="chx-hero-names">
-                <span>{draft.groom}</span>
-                <span className="chx-amp">و</span>
-                <span>{draft.bride}</span>
-              </h1>
-              <p className="chx-hero-hosts">{draft.hosts || "يتشرف الأهل بدعوتكم لحضور حفل الزفاف"}</p>
-            </div>
-        </div>
+        <ChateauCard draft={draft} />
       </section>
 
       <section className="chx-sec chx-reveal chx-countdown-sec">

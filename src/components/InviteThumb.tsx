@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import type { InviteDraft } from "../types"
+import { ChateauCard } from "./ChateauCard"
 import { EstateCard } from "./EstateCard"
 import { Invitation } from "./Invitation"
 
@@ -73,6 +74,18 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
             alt=""
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
+        </div>
+      </div>
+    )
+  }
+
+  if (draft.templateId === "chateau") {
+    return (
+      <div ref={box} className="invite-thumb">
+        <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
+          <div className="chx-site chateau-thumb" dir="rtl" lang="ar">
+            <ChateauCard draft={draft} />
+          </div>
         </div>
       </div>
     )

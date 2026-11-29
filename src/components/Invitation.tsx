@@ -91,14 +91,14 @@ export function Invitation({ draft, activeField, onSelect }: Props) {
       ? new Intl.DateTimeFormat("ar-EG", { weekday: "long" }).format(eventDate)
       : "الجمعة"
     const dateFormatted = draft.date
-      ? draft.date.split("-").slice(1).reverse().join("-")
-      : "18-12"
+      ? new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(new Date(`${draft.date}T00:00:00`))
+      : "١٨ ديسمبر"
     const timeFormatted = draft.time ? formatArabicTime(draft.time) : "9:00 م"
 
     return (
       <article className="invite lavender-card" style={vars} dir="rtl">
         <div className="lavender-wrapper">
-          <img src="/cards/lavender_blank.jpg" alt="" className="lavender-bg" />
+          <img src="/cards/burgundy_blank.jpg" alt="" className="lavender-bg" />
           <div className="lavender-content">
             {/* Top message */}
             <div className="lavender-header">

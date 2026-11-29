@@ -175,10 +175,12 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
     )
   }
 
+  const isCardPage = ["emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId)
+
   return (
     <>
     {audio}
-    <main className={`invite-public-page invite-floral-flow min-h-dvh px-4 py-8${isStrip ? " strip-page" : ""}${isSite ? " site-page" : ""}${draft.templateId === "royal-blue" ? " royal-blue-page" : ""}${draft.templateId === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`} style={{ background: isStrip ? "#4b4e30" : isSite ? (draft.templateId === "chateau" ? "#F5F2EA" : draft.templateId === "royal-blue" ? "#EAF0F7" : draft.templateId === "magnolia-ivory" ? "#F7F1E8" : "#EFE7D1") : template.vars.shell, color: isStrip ? "#f4efe2" : isSite ? (draft.templateId === "chateau" ? "#1E4030" : draft.templateId === "magnolia-ivory" ? "#59483D" : "#5E1C2A") : isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"`, "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`, "--flow-paper": template.vars.paper, "--flow-ink": template.vars.ink, "--flow-gold": template.vars.gold, "--flow-shell": template.vars.shell, "--opening-ink": isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--opening-accent": isLight(template.vars.shell) ? template.vars.gold : "#f2d9a4" } as CSSProperties}>
+    <main className={`tpl-clean tpl-${draft.templateId} invite-public-page invite-floral-flow min-h-dvh px-4 py-8${isStrip ? " strip-page" : ""}${isSite ? " site-page" : ""}${draft.templateId === "royal-blue" ? " royal-blue-page" : ""}${draft.templateId === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`} style={{ background: isStrip ? "#4b4e30" : isSite ? (draft.templateId === "chateau" ? "#F5F2EA" : draft.templateId === "royal-blue" ? "#EAF0F7" : draft.templateId === "magnolia-ivory" ? "#F7F1E8" : "#EFE7D1") : template.vars.shell, color: isStrip ? "#f4efe2" : isSite ? (draft.templateId === "chateau" ? "#1E4030" : draft.templateId === "magnolia-ivory" ? "#59483D" : "#5E1C2A") : isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"`, "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`, "--flow-paper": template.vars.paper, "--flow-ink": template.vars.ink, "--flow-gold": template.vars.gold, "--flow-shell": template.vars.shell, "--opening-ink": isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--opening-accent": isLight(template.vars.shell) ? template.vars.gold : "#f2d9a4" } as CSSProperties}>
       <div className={`mx-auto grid w-full ${isSite ? (draft.templateId === "royal-blue" ? "max-w-5xl" : "max-w-6xl") : "max-w-md"} justify-items-center gap-5`}>
         {isGarden ? (
           <>
@@ -244,8 +246,9 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
           <Invitation draft={draft} />
         </div>
-        {draft.templateId === "emerald-fern" ? <SiteInvite draft={draft} template={template} sectionsOnly /> : null}
+        {isCardPage ? <SiteInvite draft={draft} template={template} sectionsOnly /> : null}
         <InviteAdditions draft={draft} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+        {isCardPage ? null : <>
         <section className="invite-welcome-message w-full rounded-[26px] border border-white/70 bg-white/80 p-5 text-center shadow-lg">
           <span className="text-2xl text-[#b83b50]">❦</span>
           <p className="mt-2 text-base font-bold leading-8 text-[#633c47]">{draft.message || "وجودكم هو أجمل هدية، وبتكتمل فرحتنا بيكم."}</p>
@@ -256,12 +259,14 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
           {eventDate && !Number.isNaN(eventDate.getTime()) ? <div className="mt-3 grid grid-cols-4 gap-2" dir="rtl">{[[days,"يوم"],[hours,"ساعة"],[minutes,"دقيقة"],[seconds,"ثانية"]].map(([value,label]) => <div key={String(label)} className="rounded-2xl bg-white px-1 py-3 shadow-sm"><strong className="block font-display text-2xl text-[#a64257]">{String(value).padStart(2,"0")}</strong><span className="mt-1 block text-[10px] text-[#806b70]">{label}</span></div>)}</div> : <p className="mt-3 text-sm">ميعاد المناسبة هيتحدد قريبًا</p>}
         </section>
         {photos.length ? <section className="invite-photo-moments w-full rounded-[26px] border border-white/70 bg-white/80 p-4 shadow-lg"><p className="mb-3 text-center font-bold text-[#4a2d33]">صور من حكايتنا ♡</p><div className="grid grid-cols-2 gap-2">{photos.map((photo, index) => <img key={photo} src={photo} alt={`صورة من المناسبة ${index + 1}`} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />)}</div></section> : null}
+        </>}
           </>
         )}
         {!isSite ? <>
-          <VenueMap draft={draft} />
-          <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="btn-ghost w-full justify-center bg-white/80">📍 افتح الموقع على الخريطة</a>
-          {inviteId ? <RsvpForm inviteId={inviteId} /> : null}
+          {isCardPage ? null : <>
+            <VenueMap draft={draft} />
+            <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="btn-ghost w-full justify-center bg-white/80">📍 افتح الموقع على الخريطة</a>
+          </>}
           {rsvpLink ? <a href={rsvpLink} target="_blank" rel="noreferrer" className={`${inviteId ? "btn-ghost bg-white/80" : "btn-gold"} w-full justify-center`}>{inviteId ? "أو كلّمنا على واتساب" : "أكد حضورك على واتساب ♡"}</a> : null}
           <div className="w-full"><StoryActions draft={draft} code={code} /></div>
           <section className="w-full rounded-[26px] border border-white/70 bg-white/80 p-4 text-center shadow-lg">

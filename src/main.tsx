@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import { App } from "./App"
 import "./index.css"
 import "./romance.css"
+import "./templates-clean.css"
 
 // بعد أي نشر جديد، صفحة مفتوحة من قبله ممكن تطلب ملف قديم — نعمل تحديث مرة واحدة.
 window.addEventListener("vite:preloadError", (event) => {

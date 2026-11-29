@@ -161,14 +161,8 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
       </section>
 
       {draft.story ? <section className="vaux-sec site-reveal vaux-story-sec">
-        <div className="vaux-story-wrapper">
-          <img src="/vaux/story_frame.jpg" alt="" className="vaux-story-bg" />
-          <div className="vaux-story-content" style={{ padding: "10% 13%", gap: "0.35rem" }}>
-            <span className="vaux-story-kicker" style={{ fontSize: "clamp(0.62rem, 2.4vw, 0.76rem)", lineHeight: 1.4 }}>{en ? "OUR STORY" : "حكايتنا"}</span>
-            <h2 className="vaux-story-heading" style={{ fontSize: "clamp(1.35rem, 5.2vw, 1.85rem)", lineHeight: 1.25, margin: "0.15rem 0 0.3rem" }}>{en ? "A new chapter begins" : "بداية حكاية جديدة"}</h2>
-            <div className="vaux-story-text" style={{ width: "100%", maxWidth: "100%", fontSize: "clamp(0.72rem, 2.8vw, 0.86rem)", lineHeight: 1.65, fontStyle: "normal" }}>{draft.story.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index} style={{ margin: index ? "0.35rem 0 0" : 0 }}>{line}</p>)}</div>
-          </div>
-        </div>
+        <h2 className="vaux-script-title">{en ? "Our story" : "حكايتنا"}</h2>
+        {draft.story.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index} className="vaux-body-text">{line}</p>)}
       </section> : null}
 
       {(draft.photoOne || draft.photoTwo) ? <section className="vaux-sec site-reveal vaux-gallery-sec">
@@ -185,11 +179,9 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
           <h2 className="vaux-script-title">{en ? "When & where" : "ميعادنا ومكاننا"}</h2>
           {validDate ? <p className="vaux-body-text">{en ? date.toLocaleDateString("en-US", { dateStyle: "long" }) : formatArabicDate(draft.date)}</p> : null}
           <p className="vaux-time-display">{draft.time ? formatTime(draft.time, en ? "en-US" : "ar-EG") : (en ? "6:00 PM" : "السادسة مساءً")}</p>
-          <p className="vaux-body-meta">{[draft.venue, draft.city].filter(Boolean).join(" — ")}</p>
           <div className="vaux-location-card">
             <span className="vaux-kicker">{en ? "WEDDING LOCATION" : "مكان الحفل"}</span>
-            <h3 className="vaux-venue-name">{draft.venue || (en ? "Wedding venue" : "مكان الحفل")}</h3>
-            <p className="vaux-body-text">{en ? "Open the location on the map or share it with family and friends." : "يمكنك فتح الموقع مباشرة على خرائط Google أو مشاركة اللوكيشن مع الأهل والأصدقاء."}</p>
+            <h3 className="vaux-venue-name">{[draft.venue || (en ? "Wedding venue" : "مكان الحفل"), draft.city].filter(Boolean).join(" — ")}</h3>
             {shareNotice ? <p className="vaux-share-status" role="status">{shareNotice}</p> : null}
             <div className="vaux-btn-row vaux-location-actions">
               <a href={locationUrl} target="_blank" rel="noreferrer" className="vaux-btn">{en ? "Open map ⌖" : "فتح اللوكيشن ⌖"}</a>
@@ -230,17 +222,11 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
       </section> : null}
 
       {showShareSection && shareUrl ? <section className="vaux-sec site-reveal vaux-share-sec">
-        <span className="vaux-kicker">{en ? "SHARE THE JOY" : "شاركوا فرحتنا"}</span>
-        <h2 className="vaux-script-title">{en ? "Share with family & friends" : "شارك الدعوة مع الأهل والأصدقاء"}</h2>
-        <div className="vaux-share-grid" aria-label="مشاركة الدعوة">
-          <button type="button" onClick={() => shareInvitation("whatsapp")}><b>◉</b><span>{en ? "WhatsApp" : "واتساب"}</span></button>
-          <button type="button" onClick={() => shareInvitation("facebook")}><b>f</b><span>Facebook</span></button>
-          <button type="button" onClick={() => shareInvitation("x")}><b>𝕏</b><span>X / Twitter</span></button>
-          <button type="button" onClick={() => shareInvitation("instagram")}><b>◎</b><span>Instagram</span></button>
-          <button type="button" onClick={() => shareInvitation("tiktok")}><b>♪</b><span>TikTok</span></button>
-          <button type="button" onClick={() => shareInvitation("other")}><b>↗</b><span>{en ? "More" : "مشاركة أخرى"}</span></button>
+        <h2 className="vaux-script-title">{en ? "Share the invitation" : "شاركوا الدعوة"}</h2>
+        <div className="clean-share">
+          <button type="button" onClick={() => shareInvitation("whatsapp")}>{en ? "WhatsApp" : "واتساب"}</button>
+          <button type="button" onClick={() => shareInvitation("other")}>{en ? "Share link" : "مشاركة الرابط"}</button>
         </div>
-        <p className="vaux-share-note">{en ? "For Instagram and TikTok, the invitation link will be copied automatically." : "في إنستجرام وتيك توك سيتم نسخ رابط الدعوة تلقائيًا."}</p>
         {shareNotice ? <p className="vaux-share-status" role="status" aria-live="polite">{shareNotice}</p> : null}
         <div style={{ width: 164, margin: "1.25rem auto 0", padding: 10, borderRadius: 16, background: "#fff", border: "1px solid rgba(94,28,42,.14)" }}>
           <img src={"https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" + encodeURIComponent(shareUrl)} alt="رمز QR لفتح دعوة الزفاف" width="144" height="144" style={{ display: "block", width: "100%", height: "auto" }} loading="lazy" />

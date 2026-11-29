@@ -262,7 +262,7 @@ export function TemplatePreview() {
       ) : (
         /* Full Invitation View once envelope is opened */
         <main
-          className={`invite-public-page invite-floral-flow min-h-dvh px-4 pb-36 pt-16 sm:pb-32 sm:pt-20${template.id === "emerald-fern" ? " emerald-fern-page" : ""}${
+          className={`tpl-clean tpl-${template.id} invite-public-page invite-floral-flow min-h-dvh px-4 pb-36 pt-16 sm:pb-32 sm:pt-20${template.id === "emerald-fern" ? " emerald-fern-page" : ""}${
             isStrip ? " strip-page" : ""
           }${isSite ? " site-page" : ""}${template.id === "royal-blue" ? " royal-blue-page" : ""}${template.id === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`}
           style={
@@ -304,21 +304,10 @@ export function TemplatePreview() {
               <StripInvite draft={draft} template={template} autoScroll />
             ) : (
               <>
-                {draft.templateId === "emerald-fern" ? null : (
-                  <header className="invite-public-heading text-center">
-                    <span className="invite-public-kicker">دعوة من القلب · بكل الحب</span>
-                    <h1 className="mt-2 font-display text-3xl">
-                      {draft.groom} <i>و</i> {draft.bride}
-                    </h1>
-                    <p className="mt-2 text-sm opacity-80">
-                      يسعدنا وجودكم ومشاركتنا أجمل لحظاتنا ♡
-                    </p>
-                  </header>
-                )}
                 <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full max-w-[390px] overflow-hidden rounded-[24px] shadow-2xl"}>
                   <Invitation draft={draft} />
                 </div>
-                {draft.templateId === "emerald-fern" ? <SiteInvite draft={draft} template={template} preview sectionsOnly /> : null}
+                <SiteInvite draft={draft} template={template} preview sectionsOnly />
               </>
             )}
             {template.id !== "royal-blue" && template.id !== "estate" && template.id !== "estate-classic" ? (

@@ -93,17 +93,11 @@ export function InviteAdditions({ draft, inviteId, shareUrl = "", preview = fals
 
       {showShare ? <section className="invite-additions-share">
         <span className="invite-additions-ornament" aria-hidden="true">❦</span>
-        <p className="invite-additions-kicker">شاركوا فرحتنا</p>
-        <h2>شارك الدعوة مع الأهل والأصدقاء</h2>
-        <div className="invite-additions-socials" aria-label="مشاركة الدعوة">
-          <button type="button" onClick={() => share("whatsapp")}><b>◉</b><span>واتساب</span></button>
-          <button type="button" onClick={() => share("facebook")}><b>f</b><span>Facebook</span></button>
-          <button type="button" onClick={() => share("x")}><b>𝕏</b><span>X / Twitter</span></button>
-          <button type="button" onClick={() => share("instagram")}><b>◎</b><span>Instagram</span></button>
-          <button type="button" onClick={() => share("tiktok")}><b>♪</b><span>TikTok</span></button>
-          <button type="button" onClick={() => share("other")}><b>↗</b><span>مشاركة أخرى</span></button>
+        <h2>شاركوا الدعوة</h2>
+        <div className="clean-share">
+          <button type="button" onClick={() => share("whatsapp")}>واتساب</button>
+          <button type="button" onClick={() => share("other")}>مشاركة الرابط</button>
         </div>
-        <p className="invite-additions-note">في إنستجرام وتيك توك سيتم نسخ رابط الدعوة تلقائيًا.</p>
         {notice ? <p className="invite-additions-status" role="status" aria-live="polite">{notice}</p> : null}
       </section> : null}
 
@@ -122,17 +116,9 @@ export function InviteClosingSections({ palette }: { palette?: { paper?: string;
   } as CSSProperties
   return (
     <div className="invite-additions invite-closing-only" style={style} dir="rtl" lang="ar">
-      <section className="invite-additions-closing invite-additions-waiting" aria-label="في انتظاركم">
-        <div className="invite-additions-floral" aria-hidden="true">❦ ✦ ❦</div>
+      <section className="invite-additions-closing" aria-label="في انتظاركم">
         <h2>في انتظاركم</h2>
         <p>وجودكم وسطنا هو أجمل هدية لينا</p>
-        <span className="invite-additions-monogram" aria-hidden="true">♡</span>
-      </section>
-      <section className="invite-additions-closing invite-additions-love" aria-label="بكل حب">
-        <span className="invite-additions-closing-kicker">بكل حب</span>
-        <h2>مستنيين نشوفكم</h2>
-        <p>يسعدنا حضوركم بأجمل إطلالة تليق بليلتنا.</p>
-        <div className="invite-additions-floral" aria-hidden="true">✦ ❦ ✦</div>
       </section>
     </div>
   )

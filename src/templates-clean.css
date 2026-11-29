@@ -1,0 +1,118 @@
+/* القوالب من جوه: «هادي وراقي». لون لكل قالب، خلفية واحدة، من غير صناديق ورموز زيادة.
+   كل القواعد تحت .tpl-clean (صفحة الدعوة بعد الفتح)، فالظرف مش بيتأثر. */
+.tpl-clean { --c-bg: #fdf6f5; --c-ink: #4a1f2e; --c-accent: #8b2c48; --c-line: #d9bd8c; }
+.tpl-chateau { --c-bg: #f7f4ea; --c-ink: #243b30; --c-accent: #3f614c; }
+.tpl-royal-blue { --c-bg: #f6f8fc; --c-ink: #1c3150; --c-accent: #2f4e7d; }
+.tpl-emerald-fern { --c-bg: #f6f2e6; --c-ink: #24382b; --c-accent: #425f49; }
+.tpl-burgundy-velvet { --c-bg: #fbf5f3; --c-ink: #43161f; --c-accent: #7a2032; }
+.tpl-magnolia-ivory { --c-bg: #fdf1ef; --c-ink: #54202c; --c-accent: #8b2f45; }
+
+html body main.tpl-clean.tpl-clean.tpl-clean { background: var(--c-bg) !important; color: var(--c-ink) !important; }
+html body main.tpl-clean.tpl-clean.tpl-clean::before, html body main.tpl-clean.tpl-clean.tpl-clean::after { display: none !important; }
+
+/* الحاويات: شفافة ومن غير ظل أو إطار */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-site, .chx-site, .royal-invite, .invite-additions, .preview-content, .vaux-reception-copy, .chx-reception-copy, .chx-countdown-content) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--c-ink) !important;
+}
+html body .tpl-clean.tpl-clean.tpl-clean section:not(.vaux-hero-card):not(.chx-hero-card):not(.fern-full) {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+  width: 100%; max-width: 30rem; margin: 0 auto !important; padding: 2.4rem 1.25rem !important; text-align: center; color: var(--c-ink) !important;
+}
+html body .tpl-clean.tpl-clean.tpl-clean section section { padding-inline: 0 !important; }
+html body .tpl-clean.tpl-clean.tpl-clean section:not(.vaux-hero-card):not(.chx-hero-card)::before,
+html body .tpl-clean.tpl-clean.tpl-clean section:not(.vaux-hero-card):not(.chx-hero-card)::after { display: none !important; }
+html body .tpl-clean.tpl-clean.tpl-clean .preview-content { gap: 0 !important; }
+/* أقسام فاضية أو زخارف مكررة */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.royal-count-ornament, .invite-additions-ornament, .invite-additions-floral, .invite-additions-monogram, .royal-flower-divider, .royal-flower-bottom, .vaux-share-note, .invite-additions-note) { display: none !important; }
+
+/* العناوين: خط واحد وتحته فاصل رفيع */
+html body .tpl-clean.tpl-clean.tpl-clean section :is(h2, .vaux-script-title, .chx-script-title) {
+  margin: .15rem 0 1.1rem !important; font-family: "Aref Ruqaa", "Amiri", serif !important; font-size: clamp(1.6rem, 7vw, 2rem) !important; font-weight: 700 !important; line-height: 1.6 !important; color: var(--c-accent) !important; text-shadow: none !important;
+}
+html body .tpl-clean.tpl-clean.tpl-clean section :is(h2, .vaux-script-title, .chx-script-title)::after { content: ""; display: block; width: 3.5rem; height: 1px; margin: .5rem auto 0; background: var(--c-line); }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-kicker, .chx-kicker, .royal-count-eyebrow, .invite-additions-kicker, .invite-additions-closing-kicker) {
+  display: block; margin: 0 0 .2rem !important; font-size: .82rem !important; font-weight: 700; letter-spacing: 0 !important; color: color-mix(in srgb, var(--c-accent) 75%, #b08a4a) !important; opacity: 1 !important;
+}
+/* قسم فيه عنوان فرعي وعنوان رئيسي: كفاية الرئيسي */
+html body .tpl-clean.tpl-clean.tpl-clean section :is(.vaux-kicker, .chx-kicker, .royal-count-eyebrow, .invite-additions-kicker):has(~ h2) { display: none !important; }
+html body .tpl-clean.tpl-clean.tpl-clean section :is(p, small, label, li, time, summary, strong, span:not(.vaux-kicker):not(.chx-kicker)) { color: var(--c-ink); opacity: 1; text-shadow: none; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-body-text, .vaux-body-meta, .chx-body-text, .chx-body-meta, .royal-opening-text, .royal-count-date, .chx-subhead, .vaux-time-display, .chx-time-display, .invite-additions-description, .invite-additions p) {
+  color: var(--c-ink) !important; font-family: "Amiri", serif !important; font-size: 1.08rem !important; line-height: 2 !important; opacity: 1 !important;
+}
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-time-display, .chx-time-display) { font-size: 1.6rem !important; font-weight: 700; }
+
+/* العداد: أرقام من غير مربعات */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-count, .chx-count, .royal-count-grid) { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 0 !important; max-width: 20rem; margin: .8rem auto 0 !important; background: transparent !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-count-item, .chx-count-item, .royal-count-cell) { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: .2rem !important; min-height: 0 !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-count-item, .chx-count-item, .royal-count-cell) + :is(.vaux-count-item, .chx-count-item, .royal-count-cell) { border-inline-start: 1px solid var(--c-line) !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-count-item, .chx-count-item, .royal-count-cell) strong { display: block; color: var(--c-accent) !important; font-family: "Amiri", serif !important; font-size: 2.1rem !important; line-height: 1.3 !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-count-item, .chx-count-item, .royal-count-cell) span { font-size: .78rem !important; color: var(--c-ink) !important; }
+
+/* المكان */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-location-card, .royal-detail-card) { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: .4rem 0 !important; margin: 0 auto !important; width: 100% !important; }
+html body .tpl-clean.tpl-clean.tpl-clean .vaux-location-card .vaux-kicker, html body .tpl-clean.tpl-clean.tpl-clean .royal-detail-card > span { display: none !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-venue-name, .royal-detail-card strong) { display: block; font-size: 1.15rem !important; font-weight: 700; color: var(--c-ink) !important; margin: 0 0 .8rem !important; }
+
+/* الأزرار: شكل واحد */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-btn-row, .chx-btn-row) { display: flex !important; flex-wrap: wrap; justify-content: center; gap: .5rem !important; margin: .6rem 0 0 !important; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-btn, .chx-btn, .royal-map-link, .royal-calendar-link, .clean-share button) {
+  display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; min-height: 2.7rem; margin: .25rem !important; padding: .55rem 1.15rem !important; border-radius: 999px !important; border: 1px solid color-mix(in srgb, var(--c-accent) 45%, transparent) !important; background: transparent !important; color: var(--c-accent) !important; box-shadow: none !important; font-size: .86rem !important; font-weight: 700; text-decoration: none;
+}
+html body .tpl-clean.tpl-clean.tpl-clean :is(a.vaux-btn, a.chx-btn, a.royal-map-link, .clean-share button:first-child) { background: var(--c-accent) !important; border-color: var(--c-accent) !important; color: #fff !important; }
+.clean-share { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* النموذج */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.vaux-rsvp-wrapper, .chx-rsvp-wrapper, .invite-additions-preview-form, section form) { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; width: 100%; }
+html body .tpl-clean.tpl-clean.tpl-clean form label, html body .tpl-clean.tpl-clean.tpl-clean form label span { color: var(--c-ink) !important; font-size: .88rem; font-weight: 700; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(input, textarea, .invite-additions-choice span) { background: #fff !important; border: 1px solid color-mix(in srgb, var(--c-accent) 20%, transparent) !important; border-radius: 14px !important; color: var(--c-ink) !important; box-shadow: none !important; text-align: center; }
+html body .tpl-clean.tpl-clean.tpl-clean .invite-additions-choice span { display: flex; align-items: center; justify-content: center; }
+html body .tpl-clean.tpl-clean.tpl-clean :is(.invite-additions-preview-form button, form button[type="submit"]) { width: 100%; border: 0 !important; border-radius: 999px !important; background: var(--c-accent) !important; color: #fff !important; box-shadow: none !important; opacity: 1 !important; }
+html body .tpl-clean.tpl-clean.tpl-clean form button[type="submit"] span { color: inherit !important; }
+
+/* والدا العروسين */
+html body .tpl-clean.tpl-clean.tpl-clean section.invite-additions-parents > img { width: 7rem !important; height: auto !important; margin-inline: auto !important; mix-blend-mode: multiply; }
+html body .tpl-clean.tpl-clean.tpl-clean section.invite-additions-parents > img:last-child { display: none !important; }
+
+/* الصورة */
+html body .tpl-clean.tpl-clean.tpl-clean section.royal-photo-section > img[aria-hidden] { display: none !important; }
+html body .tpl-clean.tpl-clean.tpl-clean section.royal-photo-section > div { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; }
+
+/* كلام الختام */
+html body .tpl-clean.tpl-clean.tpl-clean .invite-closing-only { width: 100%; padding-bottom: 1rem; }
+
+/* قصر ڤاليري: الرسومات تذوب في الخلفية */
+html body .tpl-chateau .chx-countdown-bg { position: static !important; opacity: 1 !important; }
+html body .tpl-chateau :is(.chx-roses-bg, .chx-venue-illustration, .chx-dove-img, .chx-lights-img) { display: block; width: 100% !important; max-width: 22rem !important; height: auto !important; margin: 0 auto .8rem !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; mix-blend-mode: multiply; opacity: 1 !important; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+html body .tpl-chateau .chx-dove-img { max-width: 11rem !important; }
+html body .tpl-chateau .chx-lights-divider { margin: 1rem 0 0 !important; }
+html body .tpl-chateau .chx-countdown-content { position: static !important; padding: 0 !important; }
+
+.tpl-clean .site-reveal, .tpl-clean .chx-reveal { transition-duration: .5s; }
+
+/* من غير تكرار */
+html body .tpl-clean.tpl-clean.tpl-clean :is(.royal-count-date, .chx-subhead, .chx-roses-bg, .chx-lights-divider) { display: none !important; }
+
+/* كارت المخملي النبيتي */
+.lavender-card .lavender-header { top: 22.5%; font-size: clamp(.72rem, 2.9vw, 1rem); }
+.lavender-card .lavender-name { color: #6b1a2c; }
+
+html body .tpl-clean.tpl-clean.tpl-clean:is(.tpl-estate, .tpl-chateau, .tpl-emerald-fern, .tpl-burgundy-velvet) section.invite-additions-parents > img { display: none !important; }
+
+/* كارت ڤاليري: الأسماء والتاريخ والمكان في المساحة الفاضية فوق القصر */
+.chx-hero-inner { container-type: inline-size; }
+.chx-hero-inner .chx-hero-content { position: absolute; inset: 17% 14% 31%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2cqw; padding: 0; text-align: center; }
+.chx-hero-inner .chx-hero-content > * { position: static; margin: 0; }
+.chx-hero-inner .chx-hero-names { font-family: "Gulzar", "Aref Ruqaa", serif; font-weight: 400; font-size: 11cqw; line-height: 1.75; }
+.chx-hero-inner .chx-hero-hosts { font-family: "Amiri", serif; font-size: 4.2cqw; line-height: 1.7; }
+.chx-hero-date { padding: 1.4cqw 5cqw; border-block: 1px solid #c9ad72; color: #243b30; font: 700 4.6cqw/1.7 "Amiri", serif; }
+.chx-hero-venue { color: #3f614c; font: 400 4cqw/1.7 "Amiri", serif; }
+
+.lavender-card .lavender-header { left: 20%; right: 20%; }
+.lavender-card .lavender-footer { transform: translateY(-1.2em); }
+
+.chx-hero-inner .chx-hero-names { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 3cqw; }
+.chateau-thumb.chx-site { width: 100%; height: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; overflow: hidden; }
+.chateau-thumb .chx-hero-inner { width: 100%; height: 100%; }
+.chateau-thumb .chx-hero-bg { width: 100%; height: 100%; object-fit: cover; }
+.lavender-card .lavender-venue-box { margin-top: -1.4em; }
+.lavender-card .lavender-footer { transform: translateY(-2.4em); }
