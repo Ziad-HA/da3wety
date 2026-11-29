@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { SiteInvite } from "../components/SiteInvite"
 import { ImageAssistantField } from "../components/ImageAssistantField"
@@ -13,6 +13,9 @@ import { encodeDraft } from "../lib/codec"
 import { money } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { draftReady, initDraft, readSelectedPackage, writeDraft } from "../lib/storage"
+import { supabase } from "../lib/supabase"
+import { fetchSavedDesigns, saveSavedDesign } from "../lib/api"
+import type { Session } from "@supabase/supabase-js"
 import { DATE_TOO_FAR_MESSAGE, isDateTooFar } from "../config"
 import type { FieldKey, InviteDraft } from "../types"
 import { useLanguage } from "../lib/language"
@@ -37,12 +40,18 @@ export function Editor() {
   const { isEnglish } = useLanguage()
   const { id } = useParams()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const requestedDesignId = searchParams.get("design")
   const template = getTemplate(id)
   const selectedPackage = getPackage(readSelectedPackage())
   const [draft, setDraft] = useState<InviteDraft>(() => initDraft(id))
   const [active, setActive] = useState<FieldKey | null>("groom")
   const [error, setError] = useState("")
   const [step, setStep] = useState(0)
+  const [session, setSession] = useState<Session | null>(null)
+  const [designId, setDesignId] = useState<string | null>(null)
+  const [syncReady, setSyncReady] = useState(false)
+  const [syncStatus, setSyncStatus] = useState<"idle" | "saving" | "saved" | "error">("idle")
   const steps = [{ title: isEnglish ? "Names" : "الأسماء", hint: isEnglish ? "Enter the couple’s names." : "اكتب اسم العريس والعروسة" }, { title: isEnglish ? "Date & venue" : "الموعد والمكان", hint: isEnglish ? "Choose the event date and venue." : "حدد يوم الفرح والقاعة" }, { title: isEnglish ? "Finishing touches" : "الصور واللمسات", hint: isEnglish ? "Add a photo, music and optional details." : "ضيف صورة وموسيقى وأي تفاصيل اختيارية" }]
   const requiredItems = [
     { label: isEnglish ? "Groom’s name" : "اسم العريس", done: Boolean(draft.groom.trim()) },
@@ -63,6 +72,50 @@ export function Editor() {
   }
 
   useEffect(() => setDraft(initDraft(id)), [id])
+  useEffect(() => {
+    let alive = true
+    if (!supabase) { setSyncReady(true); return }
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!alive) return
+      setSession(data.session)
+      if (data.session && requestedDesignId) {
+        const result = await fetchSavedDesigns(data.session)
+        if (!alive) return
+        const saved = result.ok ? result.data.designs?.find((item) => item.id === requestedDesignId) : null
+        if (saved) {
+          setDraft(saved.draft)
+          writeDraft(saved.draft)
+          setDesignId(saved.id)
+          setSyncStatus("saved")
+        }
+      }
+      if (alive) setSyncReady(true)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => { alive = false; subscription.unsubscribe() }
+  }, [requestedDesignId])
+  useEffect(() => {
+    if (!session || !designId || !syncReady) return
+    const timer = window.setTimeout(async () => {
+      setSyncStatus("saving")
+      const result = await saveSavedDesign(session, { id: designId, draft })
+      setSyncStatus(result.ok ? "saved" : "error")
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [draft, designId, session, syncReady])
+  async function saveDesignToAccount() {
+    if (!session) {
+      navigate(`/auth?return=${encodeURIComponent(window.location.pathname + window.location.search)}`)
+      return
+    }
+    const nextId = designId ?? crypto.randomUUID()
+    setSyncStatus("saving")
+    const result = await saveSavedDesign(session, { id: nextId, draft })
+    if (!result.ok) { setSyncStatus("error"); return }
+    setDesignId(nextId)
+    setSyncReady(true)
+    setSyncStatus("saved")
+  }
   useEffect(() => {
     document.title = template ? (isEnglish ? `Edit ${template.name} — Da3wety` : `تعديل ${template.name} — دعوتي`) : (isEnglish ? "Edit invitation" : "تعديل الدعوة")
   }, [template, isEnglish])
@@ -188,7 +241,7 @@ export function Editor() {
               <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#a64257] text-xs font-extrabold text-white">{step + 1}</span><p className="text-xs font-bold text-[#b83b50]">{steps[step].title}</p></div>
               <h2 className="mt-2 text-2xl font-extrabold text-[#4a2d33]">{step === 0 ? "أصحاب الفرحة" : step === 1 ? "ميعاد ومكان المناسبة" : "إضافات على ذوقك"}</h2>
             </div>
-            <div className="flex shrink-0 flex-col items-end gap-1"><span className="rounded-full bg-[#fff8f8] px-3 py-1.5 text-[11px] font-semibold text-[#9a8187]">{isEnglish ? "Saved automatically on this device" : "بتتحفظ على جهازك تلقائيًا"}</span><a href="#live-preview" className="text-[11px] font-bold text-[#a64257] underline underline-offset-4 lg:hidden">{isEnglish ? "View preview ↓" : "شوف المعاينة ↓"}</a></div>
+            <div className="flex shrink-0 flex-col items-end gap-1"><span className="rounded-full bg-[#fff8f8] px-3 py-1.5 text-[11px] font-semibold text-[#9a8187]">{!session ? (isEnglish ? "Saved on this device" : "محفوظ على الجهاز ده") : syncStatus === "saving" ? (isEnglish ? "Syncing…" : "جاري المزامنة…") : syncStatus === "saved" ? (isEnglish ? "Synced to your account ✓" : "متزامن مع حسابك ✓") : syncStatus === "error" ? (isEnglish ? "Sync failed — retry" : "المزامنة فشلت — حاول تاني") : (isEnglish ? "Account sync available" : "المزامنة متاحة لحسابك")}</span><button type="button" onClick={() => void saveDesignToAccount()} className="text-[11px] font-bold text-[#a64257] underline underline-offset-4">{isEnglish ? (designId ? "Sync design now" : "Save to my account") : (designId ? "زامن التصميم الآن" : "احفظ التصميم على حسابي")}</button><a href="#live-preview" className="text-[11px] font-bold text-[#a64257] underline underline-offset-4 lg:hidden">{isEnglish ? "View preview ↓" : "شوف المعاينة ↓"}</a></div>
           </div>
 
           <div className="mt-5 rounded-2xl border border-[#f3e6e9] bg-[#fffdfd] p-4">
