@@ -33,7 +33,7 @@ export function RoyalCard({ draft, vars, activeField, onSelect, en = false }: Pr
   const date = draft.date ? new Date(`${draft.date}T00:00:00`) : null
   const day = date && !Number.isNaN(date.getTime()) ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { weekday: "long" }).format(date)  : (en ? "Day" : "اليوم")
   const shortDate = date && !Number.isNaN(date.getTime()) ? new Intl.DateTimeFormat(en ? "en-US" : "ar-EG", { day: "numeric", month: "long" }).format(date) : (en ? "Date" : formatArabicDate(""))
-  const time = draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, ...draft.time.split(":").map(Number))) : formatArabicTime(draft.time)) : (en ? "Time" : "الوقت")
+  const time = draft.time ? (en ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, Number(draft.time.split(":")[0]), Number(draft.time.split(":")[1]))) : formatArabicTime(draft.time)) : (en ? "Time" : "الوقت")
 
   return (
     <article className="invite fern-card royal-card" style={vars} dir={en ? "ltr" : "rtl"}>
