@@ -1,4 +1,4 @@
-import { db, dbReady, eq, type OrderRow } from "./_lib/db.js"
+import { db, dbReady, eq } from "./_lib/db.js"
 import { body, header, limited, send, type Req, type Res } from "./_lib/http.js"
 
 const supabaseUrl = () => (process.env.SUPABASE_URL ?? "").replace(/\\/+$/, "")
