@@ -15,7 +15,8 @@ Use a deployed Preview environment with test data before enabling real customer 
 - [ ] Open every active template preview and complete each opening animation.
 - [ ] Edit names, date, time, venue, map, RSVP number, photos, and audio; refresh and confirm the draft behaves as expected.
 - [ ] Confirm date validation matches the advertised three-month booking window.
-- [ ] Apply `supabase/migrations/20261129_invite_opens.sql` in Supabase before testing open analytics.
+- [x] Create the `invite_opens` table with RLS enabled and service-role-only access in the connected Supabase project.
+- [ ] Confirm the migration is applied in any separate Preview/Staging Supabase project before testing analytics.
 - [ ] Complete a test manual-payment order; verify the pending order and invitation are created exactly once.
 - [ ] Approve and reject test orders from the admin page; verify status and invitation access.
 - [ ] Open the customer dashboard from its private token link on a second browser/device.
@@ -45,7 +46,7 @@ Use a deployed Preview environment with test data before enabling real customer 
 
 ## Known limitations to resolve or consciously accept
 
-- Invitation open/view analytics are not implemented; the dashboard currently reports RSVP responses and attendance only.
+- Open analytics are implemented for database-backed invitations; verify the counter and last-opened timestamp in an end-to-end test. Legacy self-contained links do not report opens.
 - Google/Facebook sign-in is not yet linked to order ownership.
-- InstaPay is unavailable while its configured value remains a placeholder. Current order creation supports Vodafone Cash and InstaPay only; Paymob code is not wired into order creation.
-- The app currently uses a one-week-after-event validity rule. Confirm that policy before publishing prices and terms.
+- Current order creation supports Vodafone Cash and InstaPay manual transfers only; confirm the displayed InstaPay recipient and Vodafone Cash number before accepting live transfers. Paymob code is not wired into order creation.
+- The app now uses 30 days after the event date (or 30 days after activation if the event date has already passed); verify this rule with a real test order before launch.
