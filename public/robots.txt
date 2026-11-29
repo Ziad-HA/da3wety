@@ -7,6 +7,5 @@ Disallow: /checkout
 Disallow: /done/
 Disallow: /dashboard/
 Disallow: /guests/
-Disallow: /i/
 
 Sitemap: https://da3wety.vercel.app/sitemap.xml
