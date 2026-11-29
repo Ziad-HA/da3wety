@@ -6,6 +6,7 @@ import { GardenOpening } from "../components/GardenOpening"
 import { GardenInvite } from "../components/GardenInvite"
 import { Invitation } from "../components/Invitation"
 import { OpeningEnvelope } from "../components/OpeningEnvelope"
+import { RomanticPetals } from "../components/RomanticPetals"
 import { SiteInvite } from "../components/SiteInvite"
 import { ChateauInvite } from "../components/ChateauInvite"
 import { RoyalBlueInvite } from "../components/RoyalBlueInvite"
@@ -280,12 +281,13 @@ export function TemplatePreview() {
             } as CSSProperties
           }
         >
+          <RomanticPetals />
           <div className={`preview-content mx-auto grid w-full ${isSite ? (template.id === "royal-blue" ? "preview-content-site max-w-5xl" : "preview-content-site max-w-6xl") : "max-w-3xl"} justify-items-center gap-5` }>
             {isGarden ? (
               <GardenInvite draft={draft} />
             ) : isSite ? (
               template.id === "chateau" ? (
-                <ChateauInvite draft={draft} />
+                <ChateauInvite draft={draft} preview />
               ) : template.id === "royal-blue" ? (
                 <RoyalBlueInvite
                   draft={draft}

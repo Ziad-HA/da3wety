@@ -1,3 +1,4 @@
+import { PhotoMoments } from "./PhotoMoments"
 import { EstateCard } from "./EstateCard"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { formatArabicDate } from "../lib/format"
@@ -165,13 +166,7 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
         {draft.story.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index} className="vaux-body-text">{line}</p>)}
       </section> : null}
 
-      {(draft.photoOne || draft.photoTwo) ? <section className="vaux-sec site-reveal vaux-gallery-sec">
-        <span className="vaux-kicker">{en ? "OUR MOMENTS" : "لحظات من حكايتنا"}</span>
-        <h2 className="vaux-script-title">{en ? "Photo moments" : "صورنا"}</h2>
-        <div style={{ display: "grid", gridTemplateColumns: draft.photoOne && draft.photoTwo ? "1fr 1fr" : "1fr", gap: "0.75rem", maxWidth: 420, margin: "1rem auto 0" }}>
-          {[draft.photoOne, draft.photoTwo].filter(Boolean).map((src, index) => <img key={src} src={src} alt={`صورة من حكاية العروسين ${index + 1}`} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 14, border: "1px solid color-mix(in srgb, var(--ink) 18%, transparent)" }} />)}
-        </div>
-      </section> : null}
+      <PhotoMoments draft={draft} preview={preview} en={en} />
 
       <section className="vaux-sec site-reveal vaux-reception-sec royal-details-section">
         <div className="vaux-reception-copy">

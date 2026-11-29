@@ -52,7 +52,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     return () => observer.disconnect()
   }, [])
 
-  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern") {
+  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern" || draft.templateId === "magnolia-ivory") {
     return (
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
@@ -62,18 +62,13 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     )
   }
 
-  if (
-    draft.templateId === "burgundy-velvet" ||
-    draft.templateId === "magnolia-ivory"
-  ) {
+  if (draft.templateId === "burgundy-velvet") {
     return (
       <div ref={box} className="invite-thumb">
-        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: 8 }}>
-          <img
-            src={`/envelopes/${draft.templateId}/envelope_closed.jpg`}
-            alt=""
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          />
+        <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
+          <div className="burgundy-thumb">
+            <Invitation draft={draft} />
+          </div>
         </div>
       </div>
     )

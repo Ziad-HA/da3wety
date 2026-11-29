@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { PhotoMoments } from "./PhotoMoments"
 import { ChateauCard } from "./ChateauCard"
 import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
@@ -77,9 +78,9 @@ function Countdown({ draft }: { draft: InviteDraft }) {
   )
 }
 
-type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string }
+type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string; preview?: boolean }
 
-export function ChateauInvite({ draft, rsvp }: Props) {
+export function ChateauInvite({ draft, rsvp, preview = false }: Props) {
   const root = useRef<HTMLElement>(null)
   const style = {
     "--chx-paper": "#F5F2EA",
@@ -157,6 +158,8 @@ export function ChateauInvite({ draft, rsvp }: Props) {
           <p className="chx-body-text">{draft.opening || "ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها وجعل بينكم مودة ورحمة"}</p>
         </div>
       </section>
+
+      <PhotoMoments draft={draft} preview={preview} />
 
       <section className="chx-sec chx-reveal chx-reception-sec">
           <img src="/chateau/orangerie_illustration.jpg" alt="" className="chx-venue-illustration" />
