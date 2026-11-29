@@ -68,7 +68,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <div className="burgundy-thumb">
-            <Invitation draft={draft} />
+            <Invitation draft={previewDraft} />
           </div>
         </div>
       </div>
