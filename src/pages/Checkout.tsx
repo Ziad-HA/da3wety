@@ -9,7 +9,7 @@ import { addInvite, createOrder, fetchDashboard, getHealth, type Health } from "
 import { money } from "../lib/format"
 import { clearDraft, consumePackageInvite, draftReady, makeOrderId, readActivePackage, readDraft, readOwnerToken, readSelectedPackage, writeLast, writeOwnerToken } from "../lib/storage"
 import type { PayMethod } from "../types"
-import { useLanguage } from "../lib/language"
+import { useLanguage } from "../lib/language"\nimport { supabase } from "../lib/supabase"
 
 const methods: { id: PayMethod; title: string; titleEn: string; text: string; textEn: string; icon: typeof IconWallet }[] = [
   { id: "vodafone", title: "فودافون كاش", titleEn: "Vodafone Cash", text: "حوّل المبلغ واكتب رقم العملية", textEn: "Transfer the amount and enter the transaction number.", icon: IconWallet },
@@ -76,7 +76,7 @@ export function Checkout() {
       if (!isWalletMethodAvailable(method as "vodafone" | "instapay")) { setError("وسيلة التحويل دي غير متاحة حاليًا."); return }
       if (refNo.trim().length < 4) { setError("اكتب رقم عملية التحويل، وأقله ٤ أرقام."); return }
       setBusy(true)
-      const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim() })
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null\n      const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim() }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
       setPlacedId(r.data.orderId)
