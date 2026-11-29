@@ -235,7 +235,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 onToggleLanguage={toggleLanguage}
                 endingAdditions={<>
                   {["estate", "estate-classic", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId) ? (
-                    <InviteAdditions draft={draft} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
+                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
                   ) : null}
                   <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                 </>}
@@ -245,7 +245,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
         ) : isStrip ? (
           <>
             <StripInvite draft={draft} template={template} autoScroll />
-            <InviteAdditions draft={draft} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+            <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
           </>
         ) : (
           <>
@@ -253,7 +253,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           <Invitation draft={draft} />
         </div>
         {isCardPage ? <SiteInvite draft={draft} template={template} sectionsOnly /> : null}
-        <InviteAdditions draft={draft} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+        <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
         {isCardPage ? null : <>
         <section className="invite-welcome-message w-full rounded-[26px] border border-white/70 bg-white/80 p-5 text-center shadow-lg">
           <span className="text-2xl text-[#b83b50]">❦</span>
