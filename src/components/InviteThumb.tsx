@@ -39,6 +39,7 @@ function CardCountdown({ draft }: { draft: InviteDraft }) {
 }
 
 export function InviteThumb({ draft }: { draft: InviteDraft }) {
+  const previewDraft: InviteDraft = { ...draft, groom: "محمد", bride: "ليلى", hosts: "يتشرفان بدعوتكم" }
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.45)
 
@@ -56,7 +57,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     return (
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
-          <Invitation draft={draft} />
+          <Invitation draft={previewDraft} />
         </div>
       </div>
     )
@@ -79,7 +80,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <div className="chx-site chateau-thumb" dir="rtl" lang="ar">
-            <ChateauCard draft={draft} />
+            <ChateauCard draft={previewDraft} />
           </div>
         </div>
       </div>
@@ -93,7 +94,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
         {/* بنرسمه بمقاس الموبايل وبعدين نصغّره، فيطلع نسخة طبق الأصل */}
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <div className="vaux-site vaux-estate-royal estate-thumb" dir="rtl" lang="ar">
-            <EstateCard draft={draft} />
+            <EstateCard draft={previewDraft} />
           </div>
         </div>
       </div>
@@ -105,7 +106,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
         <Invitation draft={draft} />
       </div>
-      <CardCountdown draft={draft} />
+      <CardCountdown draft={previewDraft} />
     </div>
   )
 }
