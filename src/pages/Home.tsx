@@ -115,7 +115,7 @@ export function Home() {
                 <p className="text-[11px] text-[#a67a7e]">أنت مدعو</p><p className="mt-2 font-display text-2xl text-[#87475a]">صالح & ندى</p><p className="mt-2 text-[11px] text-[#9a7c80]">إلى خالد</p><p className="mt-3 border-t border-[#eadcda] pt-3 text-[11px] text-[#9a7c80]">اضغط لفتح الدعوة</p>
               </div>
             </div>
-            <p className="text-[11px] font-bold text-[#b36a78]">1 · دعوة لكل ضيف</p><h3 className="mt-2 text-lg font-extrabold text-[#493139]">لينك واحد لكل ضيوفك.</h3><p className="mt-2 text-xs leading-8 text-[#806b70] sm:text-sm">شارك نفس الدعوة مع كل ضيوفك، وتابع ردودهم من لوحة إدارة المعازيم بسهولة.</p>
+            <p className="text-[11px] font-bold text-[#b36a78]">1 · مشاركة سهلة</p><h3 className="mt-2 text-lg font-extrabold text-[#493139]">لينك واحد لكل ضيوفك.</h3><p className="mt-2 text-xs leading-8 text-[#806b70] sm:text-sm">شارك نفس الدعوة مع كل ضيوفك، وتابع ردودهم من لوحة إدارة المعازيم بسهولة.</p>
           </article>
           <article className="rounded-[1.7rem] bg-[#faf3f1] p-6 sm:p-8">
             <div className="mb-7 flex min-h-40 items-center justify-center rounded-2xl border border-[#eadcda] bg-white p-5">
