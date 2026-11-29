@@ -41,7 +41,7 @@ export const walletsArePlaceholders =
 export const MAX_MONTHS_AHEAD = 3
 export const DATE_TOO_FAR_MESSAGE = "الطلب متاح للأفراح اللي ميعادها خلال 3 شهور. ارجع اطلب لما الميعاد يقرب."
 
-function cairoToday(now = new Date()): string {
+export function todayInCairo(now = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Africa/Cairo",
     year: "numeric",
@@ -60,9 +60,9 @@ function addMonthsClamped(date: string, months: number): string {
 }
 
 export function isDateInPast(date: string, now = new Date()): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < cairoToday(now)
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < todayInCairo(now)
 }
 
 export function isDateTooFar(date: string, now = new Date()): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > addMonthsClamped(cairoToday(now), MAX_MONTHS_AHEAD)
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > addMonthsClamped(todayInCairo(now), MAX_MONTHS_AHEAD)
 }
