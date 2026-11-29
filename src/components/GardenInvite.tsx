@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
+import { VenueMap } from "./VenueMap"
+import { PhotoMoments } from "./PhotoMoments"
 import type { InviteDraft } from "../types"
 
 type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string }
@@ -28,8 +30,11 @@ export function GardenInvite({ draft, rsvp }: Props) {
       <p className="garden-venue">{draft.venue}</p>
       <p className="garden-city">{draft.city}</p>
       <a className="garden-outline-btn" href={location} target="_blank" rel="noreferrer">عرض الموقع على الخريطة</a>
+      <VenueMap draft={draft} />
       <GardenBotanical className="garden-botanical garden-botanical-bottom" />
     </section>
+
+    <PhotoMoments draft={draft} />
 
     <section className="garden-section garden-countdown">
       <p className="garden-eyebrow">اللحظة المنتظرة</p><h2>باقي على فرحتنا</h2>
