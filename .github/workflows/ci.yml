@@ -24,5 +24,7 @@ jobs:
         run: npm ci
       - name: Verify referenced public assets
         run: npm run check:assets
+      - name: Check image preparation script syntax
+        run: python -m py_compile scripts/prepare_envelopes.py
       - name: Type-check app and API, then build
         run: npm run build
