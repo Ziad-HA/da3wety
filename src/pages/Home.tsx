@@ -13,7 +13,7 @@ export function Home() {
 
   useEffect(() => {
     document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي — da3wety"
-  }, [])
+  }, [isEnglish])
 
   return (
     <main id="main" className="da3-home overflow-hidden bg-[#fffdfa] text-[#38252b]">
