@@ -78,7 +78,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
         <h2>{en ? "Will you be joining us?" : "يسعدنا معرفة تأكيد حضوركم"}</h2>
         <p className="invite-additions-description">{en ? "Send your response and a message directly to the couple." : "سجّل بياناتك وسيصل تأكيدك مباشرة إلى العروسين."}</p>
         {inviteId ? (
-          <RsvpForm inviteId={inviteId} initialName={guestName} />
+          <RsvpForm inviteId={inviteId} language={language} initialName={guestName} />
         ) : preview ? (
           <form className="invite-additions-preview-form" onSubmit={(event) => event.preventDefault()}>
             <label>الاسم<input disabled placeholder="الاسم بالكامل" /></label>
