@@ -290,7 +290,7 @@ export function TemplatePreview() {
               <GardenInvite draft={draft} />
             ) : isSite ? (
               template.id === "chateau" ? (
-                <ChateauInvite draft={draft} preview />
+                <ChateauInvite language={isEnglish ? "en" : "ar"} draft={draft} preview />
               ) : template.id === "royal-blue" ? (
                 <RoyalBlueInvite
                   draft={draft}
