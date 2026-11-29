@@ -32,7 +32,7 @@ export function TemplatePreview() {
     if (!template) return null
     const previewDraft = draftFor(template)
     previewDraft.groom = "محمد"
-    previewDraft.bride = "سلمى"
+    previewDraft.bride = "ليلى"
     previewDraft.groomFather = "أحمد"
     previewDraft.brideFather = "محمد"
     previewDraft.date = "2027-01-10"
