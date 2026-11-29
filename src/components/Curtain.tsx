@@ -2,15 +2,58 @@ import { useEffect, useRef, useState } from "react"
 import type { InviteDraft, TemplateId } from "../types"
 
 /** القوالب اللي اتحولت لشكل الستارة. لإضافة قالب: حط الفيديو والصورة في public/curtain. */
-export const curtainThemes: Partial<Record<TemplateId, { video: string; poster: string }>> = {
+type CurtainTheme = { video?: string; poster: string; intro?: { video: string; poster: string } }
+
+export const curtainThemes: Partial<Record<TemplateId, CurtainTheme>> = {
   "burgundy-velvet": { video: "/curtain/burgundy.mp4", poster: "/curtain/burgundy.jpg" },
+  // لسه ناقص فيديو العرسان: لما يوصل يتحط في video وتتغير poster لأول لقطة منه
+  "pearl-shell": { poster: "/curtain/pearl-end.jpg", intro: { video: "/curtain/pearl-open.mp4", poster: "/curtain/pearl-closed.jpg" } },
 }
 
 const OPEN_MS = 1800
 
 const initial = (name: string) => Array.from(name.trim())[0] ?? "♡"
 
-export function CurtainOpening({ draft, onOpen, onComplete }: { draft: InviteDraft; onOpen: () => void; onComplete: () => void }) {
+type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void }
+
+export function CurtainOpening(props: OpeningProps) {
+  const intro = curtainThemes[props.draft.templateId]?.intro
+  return intro ? <VideoOpening {...props} intro={intro} /> : <FabricOpening {...props} />
+}
+
+/** شاشة دخول بفيديو: واقف على أول لقطة، والضغطة تشغله، وبعد ما يخلص تظهر الدعوة. */
+function VideoOpening({ intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const timer = useRef(0)
+  const [open, setOpen] = useState(false)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function finish() {
+    window.clearTimeout(timer.current)
+    onComplete()
+  }
+
+  function start() {
+    if (open) return
+    setOpen(true)
+    onOpen()
+    // لو الفيديو ماحملش أو اتمنع، الضيف مايفضلش محبوس
+    timer.current = window.setTimeout(finish, 11000)
+    video.current?.play().catch(finish)
+  }
+
+  return (
+    <main className={`curtain-screen video-opening${open ? " is-open" : ""}`} dir="rtl" lang="ar">
+      <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
+      <div className="curtain-invite">
+        <span>أنتم مدعوون</span>
+        <button type="button" onClick={start}>اضغط للدخول</button>
+      </div>
+    </main>
+  )
+}
+
+function FabricOpening({ draft, onOpen, onComplete }: OpeningProps) {
   const templateId: TemplateId = draft.templateId
   const [open, setOpen] = useState(false)
   const timer = useRef(0)
@@ -65,7 +108,9 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
 
   return (
     <section className="curtain-hero" dir={en ? "ltr" : "rtl"} style={{ fontFamily: `"${en ? draft.englishFont || "Cormorant Garamond" : draft.arabicFont || "Amiri"}", serif` }}>
-      <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
+      {theme.video
+        ? <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
+        : <img src={theme.poster} alt="" />}
       <header>
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>
         <h1><b>{draft.groom}</b> <i>{en ? "&" : "و"}</i> <b>{draft.bride}</b></h1>
@@ -85,6 +130,15 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
 
 /** صورة القالب في صفحة التصميمات: ستارة مفتوحة نصها وباين منها العرسان. */
 export function CurtainThumb({ draft }: { draft: InviteDraft }) {
+  const intro = curtainThemes[draft.templateId]?.intro
+  if (intro) {
+    return (
+      <div className="curtain-thumb" dir="rtl">
+        <img src={intro.poster} alt="" />
+        <div className="curtain-thumb-names">{draft.groom} <i>و</i> {draft.bride}</div>
+      </div>
+    )
+  }
   return (
     <div className="curtain-thumb" dir="rtl">
       <img src={curtainThemes[draft.templateId]?.poster} alt="" />

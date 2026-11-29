@@ -36,7 +36,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
   }
 
   return (
-    <div className="curtain-page" dir={en ? "ltr" : "rtl"} lang={language}>
+    <div className={`curtain-page theme-${draft.templateId}`} dir={en ? "ltr" : "rtl"} lang={language}>
       <CurtainHero draft={draft} en={en} />
       {guestName ? <p className="curtain-guest">{en ? `Welcome ${guestName}` : `أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا`}</p> : null}
       <Invitation draft={draft} en={en} />

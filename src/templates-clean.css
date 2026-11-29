@@ -252,3 +252,13 @@ html body .curtain-thumb .curtain-thumb-names { position: absolute; top: 112px; 
   .curtain-main .curtain-page > .curtain-hero { width: calc(100svh * 9 / 16); max-width: 100%; min-width: 320px; margin-inline: auto; }
 }
 .curtain-hero h1 b { display: inline-block; font-weight: inherit; }
+
+/* محارة اللؤلؤ */
+.video-opening video, .curtain-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-opening .curtain-invite { justify-content: flex-end; padding-bottom: 4svh; gap: 8px; color: #fff3dc; }
+.video-opening .curtain-invite span { font-size: 30px; text-shadow: 0 2px 12px #000; }
+.video-opening .curtain-invite button { min-height: 52px; border: 1px solid #f0d39a; border-radius: 999px; padding: 10px 40px; background: rgba(60,30,35,.6); color: inherit; font-size: 19px; cursor: pointer; }
+.curtain-main:has(.theme-pearl-shell) { background: linear-gradient(180deg, #5b3a4a, #8a5f5a 40%, #5b3a4a); }
+html body .theme-pearl-shell .invite.bv-card { background: #fff8ec; color: #5a3a2e; }
+html body .theme-pearl-shell .bv-card :is(.bv-basmala, .bv-name), .theme-pearl-shell .bv-names { color: #8a4f45; }
+.theme-pearl-shell :is(.curtain-panel, .curtain-closing) { background: rgba(70,40,50,.55); }

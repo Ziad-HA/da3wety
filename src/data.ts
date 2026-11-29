@@ -188,6 +188,21 @@ export const templates: Template[] = [
     vars: { paper: "#FFFDF8", ink: "#51463B", gold: "#B99A68", soft: "#8B7B69", shell: "#F3EADC" },
     envelope: { body: ["#F3E8D8", "#DCC9AD"], flap: ["#FBF5EA", "#E9DCC8"], liner: "#F8F1E6", linerPattern: "plain", seal: "#B99A68", sealKind: "initials", flapShape: "deep" },
   },
+  {
+    id: "pearl-shell",
+    name: "محارة اللؤلؤ",
+    blurb: "محارة بتتفتح على لؤلؤة قدام الغروب وكارت كريمي بإطار دهبي",
+    category: "فرح",
+    isNew: true,
+    frame: "envelope",
+    ornament: "seal",
+    groom: "محمد",
+    bride: "سلمى",
+    venue: "قاعة على البحر",
+    time: "18:00",
+    vars: { paper: "#FFF8EC", ink: "#5A3A2E", gold: "#B8904F", soft: "#8A6B5C", shell: "#F3E3D3" },
+    envelope: { body: ["#F3E3D3", "#E2C6AE"], flap: ["#FBF1E6", "#EBD7C3"], liner: "#F8EDE0", linerPattern: "plain", seal: "#B8904F", sealKind: "initials", flapShape: "deep" },
+  },
 ]
 
 // القوالب الموجودة في الموقع حاليًا فقط.
