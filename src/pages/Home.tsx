@@ -53,10 +53,12 @@ export function Home() {
               </div>
             </div>
             <div className="absolute -left-1 top-[17%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-left-2 sm:px-4">
-              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "Layla opened the invite" : "سلمى فتحت الدعوة"}</p><p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "2 seconds ago" : "من ثانيتين"}</p>
+              <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "A personal invitation" : "دعوة خاصة لكل ضيف"}</p>
+              <p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "With their name" : "باسمه وتفاصيل فرحتكم"}</p>
             </div>
             <div className="absolute -right-1 bottom-[15%] z-20 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-right-3 sm:px-4">
-              <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Confirmed guests" : "عدد المؤكدين"}</p><p className="mt-0.5 font-display text-2xl text-[#a94e62]">12 <span className="font-sans text-[11px] text-[#54816a]">+3 النهارده</span></p>
+              <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Guest responses" : "تأكيد الحضور"}</p>
+              <p className="mt-0.5 text-sm font-bold text-[#a94e62]">{isEnglish ? "Easy to follow" : "كل الردود في مكان واحد"}</p>
             </div>
           </div>
         </div>
