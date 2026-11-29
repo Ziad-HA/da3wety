@@ -53,7 +53,10 @@ def process(theme: str, source: Path, output_root: Path) -> None:
     mask = cv2.GaussianBlur(mask, (5, 5), 0)
     seal = cv2.cvtColor(crop, cv2.COLOR_BGR2BGRA)
     seal[:, :, 3] = mask
-    write_image(out / "seal.png", seal)
+    ok, encoded = cv2.imencode(".webp", seal, [cv2.IMWRITE_WEBP_QUALITY, 92])
+    if not ok:
+        raise RuntimeError(f"Could not encode seal for {theme}")
+    (out / "seal.webp").write_bytes(encoded.tobytes())
 
     apex = info["apex_y"]
     flap_mask = np.zeros((HEIGHT, WIDTH), dtype=np.uint8)
