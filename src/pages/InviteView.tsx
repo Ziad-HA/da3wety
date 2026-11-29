@@ -24,7 +24,6 @@ import { useLanguage } from "../lib/language"
 export function InviteView() {
   const { code = "" } = useParams()
   const state = useInvite(code)
-  const guestName = new URLSearchParams(window.location.search).get("to")?.slice(0, 60) ?? ""
 
   useEffect(() => { if (state.status !== "ready") document.title = "دعوة" }, [state.status])
 
@@ -58,10 +57,10 @@ export function InviteView() {
       </main>
     )
   }
-  return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} guestName={guestName} />
+  return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} />
 }
 
-function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
+function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: string | null; code: string }) {
   const template = getTemplate(draft.templateId)
   const [now, setNow] = useState(() => Date.now())
   const [introStep, setIntroStep] = useState(0)
@@ -193,13 +192,12 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     <main className={`tpl-clean tpl-${draft.templateId} invite-public-page invite-floral-flow min-h-dvh px-4 py-8${isStrip ? " strip-page" : ""}${isSite ? " site-page" : ""}${draft.templateId === "royal-blue" ? " royal-blue-page" : ""}${draft.templateId === "magnolia-ivory" ? " magnolia-ivory-page" : ""}`} style={{ background: isStrip ? "#4b4e30" : isSite ? (draft.templateId === "chateau" ? "#F5F2EA" : draft.templateId === "royal-blue" ? "#EAF0F7" : draft.templateId === "magnolia-ivory" ? "#F7F1E8" : "#EFE7D1") : template.vars.shell, color: isStrip ? "#f4efe2" : isSite ? (draft.templateId === "chateau" ? "#1E4030" : draft.templateId === "magnolia-ivory" ? "#59483D" : "#5E1C2A") : isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"`, "--invite-font-en": `"${draft.englishFont || "Cormorant Garamond"}"`, "--flow-paper": template.vars.paper, "--flow-ink": template.vars.ink, "--flow-gold": template.vars.gold, "--flow-shell": template.vars.shell, "--opening-ink": isLight(template.vars.shell) ? template.vars.ink : "#fff6ea", "--opening-accent": isLight(template.vars.shell) ? template.vars.gold : "#f2d9a4" } as CSSProperties}>
       <RomanticPetals />
       {!["estate", "estate-classic", "emerald-fern", "burgundy-velvet", "magnolia-ivory"].includes(draft.templateId) ? <button type="button" onClick={toggleLanguage} className="fixed right-4 top-4 z-[80] rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-extrabold text-[#a64257] shadow-lg" aria-label={language === "ar" ? "Switch to English" : "التبديل للعربية"}>{language === "ar" ? "EN" : "عربي"}</button> : null}
-      {guestName ? <p className="w-full rounded-2xl border border-white/60 bg-white/75 px-4 py-3 text-center font-bold text-[#633c47] shadow-sm">{`أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا ♡`}</p> : null}
       <div className={`mx-auto grid w-full ${isSite ? (draft.templateId === "royal-blue" ? "max-w-5xl" : "max-w-6xl") : "max-w-md"} justify-items-center gap-5`}>
         {isGarden ? (
           <>
           <GardenInvite
             draft={draft}
-            rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : undefined}
+            rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} /> : undefined}
             shareUrl={window.location.href}
           />
           <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
@@ -223,7 +221,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                   language={language}
                   draft={draft}
                   endingAdditions={<>
-                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
+                    <InviteAdditions draft={draft} language={language} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
                     <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                   </>}
                 />
