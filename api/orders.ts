@@ -1,6 +1,6 @@
 import { getPackage, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
-import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
+import { db, dbReady, eq, type InviteOpenRow, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
 import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
@@ -64,8 +64,16 @@ async function dashboard(req: Req, res: Res) {
 
   const invites = await db<InviteRow[]>(`invites?order_id=${eq(order.id)}&select=*&order=created_at.asc`)
   let rsvps: RsvpRow[] = []
+  let opens: InviteOpenRow[] = []
   if (invites.length) {
-    rsvps = await db<RsvpRow[]>(`rsvps?invite_id=in.(${invites.map((i) => i.id).join(",")})&select=*&order=created_at.desc&limit=1000`)
+    const ids = invites.map((i) => i.id).join(",")
+    rsvps = await db<RsvpRow[]>(`rsvps?invite_id=in.(${ids})&select=*&order=created_at.desc&limit=1000`)
+    try {
+      opens = await db<InviteOpenRow[]>(`invite_opens?invite_id=in.(${ids})&select=*&order=created_at.desc&limit=10000`)
+    } catch (error) {
+      // توافق مؤقت مع قواعد البيانات التي لم تطبق عليها ترحيلة invite_opens بعد.
+      if ((error as { status?: number }).status !== 404) throw error
+    }
   }
   return send(res, 200, {
     order: { id: order.id, packageId: order.package_id, quantity: order.quantity, amount: order.amount, status: order.status === "paid" && (!order.expires_at || Date.parse(order.expires_at) <= Date.now()) ? "expired" : order.status, method: order.method, createdAt: order.created_at, expiresAt: order.expires_at },
@@ -77,7 +85,7 @@ async function dashboard(req: Req, res: Res) {
         id: invite.id,
         draft: invite.draft,
         createdAt: invite.created_at,
-        summary: { replies: mine.length, attending: yes.length, declined: mine.length - yes.length, guests: yes.reduce((n, r) => n + r.guests, 0) },
+        summary: { replies: mine.length, attending: yes.length, declined: mine.length - yes.length, guests: yes.reduce((n, r) => n + r.guests, 0), opens: opens.filter((o) => o.invite_id === invite.id).length, lastOpenedAt: opens.find((o) => o.invite_id === invite.id)?.created_at ?? null },
         rsvps: mine.map((r) => ({ id: r.id, name: r.name, phone: r.phone ?? "", attending: r.attending, guests: r.guests, note: r.note, createdAt: r.created_at })),
       }
     }),
