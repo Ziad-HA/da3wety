@@ -1,4 +1,5 @@
-import { db, dbReady, eq, type OrderRow } from "./_lib/db.js"
+import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
+import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, limited, param, send, type Req, type Res } from "./_lib/http.js"
 import { createPaymentUrl, paymobReady, verifyHmac } from "./_lib/paymob.js"
 
@@ -52,7 +53,14 @@ async function webhook(req: Req, res: Res) {
   const ok = obj.success === true && obj.pending !== true && obj.is_voided !== true && obj.is_refunded !== true
   const amountOk = Number(obj.amount_cents) === row.amount * 100 && obj.currency === "EGP"
   if (ok && amountOk && integrationOk && row.status === "pending") {
-    await db("orders?id=" + eq(row.id), { method: "PATCH", body: { status: "paid", paid_at: new Date().toISOString() }, prefer: "return=minimal" })
+    const now = new Date()
+    const invites = await db<InviteRow[]>(`invites?order_id=${eq(row.id)}&select=draft`)
+    const expiry = expiresAt(now, invites.map((invite) => (invite.draft as { date?: unknown } | null)?.date))
+    await db("orders?id=" + eq(row.id) + "&status=eq.pending", {
+      method: "PATCH",
+      body: { status: "paid", paid_at: now.toISOString(), expires_at: expiry },
+      prefer: "return=minimal",
+    })
   }
   return send(res, 200, { received: true })
 }
