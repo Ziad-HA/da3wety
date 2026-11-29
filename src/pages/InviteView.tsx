@@ -22,6 +22,7 @@ import type { InviteDraft } from "../types"
 export function InviteView() {
   const { code = "" } = useParams()
   const state = useInvite(code)
+  const guestName = new URLSearchParams(window.location.search).get("to")?.slice(0, 60) ?? ""
 
   useEffect(() => { if (state.status !== "ready") document.title = "دعوة" }, [state.status])
 
@@ -55,10 +56,10 @@ export function InviteView() {
       </main>
     )
   }
-  return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} />
+  return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} guestName={guestName} />
 }
 
-function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: string | null; code: string }) {
+function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
   const template = getTemplate(draft.templateId)
   const [now, setNow] = useState(() => Date.now())
   const [introStep, setIntroStep] = useState(0)
@@ -188,7 +189,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
           <>
           <GardenInvite
             draft={draft}
-            rsvp={inviteId ? <RsvpForm inviteId={inviteId} language="ar" /> : undefined}
+            rsvp={inviteId ? <RsvpForm inviteId={inviteId} language="ar" initialName={guestName} /> : undefined}
             shareUrl={window.location.href}
           />
           <InviteAdditions draft={draft} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
@@ -199,7 +200,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
               <>
               <ChateauInvite
                 draft={draft}
-                rsvp={inviteId ? <RsvpForm inviteId={inviteId} /> : null}
+                rsvp={inviteId ? <RsvpForm inviteId={inviteId} initialName={guestName} /> : null}
                 shareUrl={window.location.href}
               />
               <InviteAdditions draft={draft} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
@@ -210,7 +211,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
                 <RoyalBlueInvite
                   draft={draft}
                   endingAdditions={<>
-                    <InviteAdditions draft={draft} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
+                    <InviteAdditions draft={draft} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
                     <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                   </>}
                 />
@@ -220,7 +221,7 @@ function InviteBody({ draft, inviteId, code }: { draft: InviteDraft; inviteId: s
                 draft={draft}
                 template={template}
                 preview={false}
-                rsvp={inviteId ? (formLanguage) => <RsvpForm inviteId={inviteId} language={formLanguage} /> : undefined}
+                rsvp={inviteId ? (formLanguage) => <RsvpForm inviteId={inviteId} language={formLanguage} initialName={guestName} /> : undefined}
                 shareUrl={window.location.href}
                 showRsvpSection={false}
                 showShareSection={false}
