@@ -93,6 +93,7 @@ export function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/done/:code" element={<Done />} />
           <Route path="/dashboard/:token" element={<Dashboard />} />
+          <Route path="/guests/:token" element={<Dashboard />} />
           <Route path="/pay-result" element={<PayResult />} />
           <Route path="/admin" element={<Admin />} />
         </Route>
