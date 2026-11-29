@@ -230,11 +230,6 @@ html body .bv-card .bv-name { font-size: 11cqw; font-weight: 700; line-height: 1
 
 .curtain-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1c0509; font-family: "Amiri", serif; }
 .curtain-thumb > img { width: 100%; height: 100%; object-fit: cover; }
-.curtain-thumb-side { position: absolute; top: 0; bottom: 0; width: 24%; background: repeating-linear-gradient(90deg, #22040a 0, #8c2034 20px, #a52b40 26px, #22040a 46px); box-shadow: 0 0 26px rgba(0,0,0,.7); }
-.curtain-thumb-side.is-right { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 78% 58%); }
-.curtain-thumb-side.is-left { left: 0; clip-path: polygon(0 0, 100% 0, 22% 58%, 70% 100%, 0 100%); }
-html body .curtain-thumb .curtain-thumb-names { position: absolute; top: 112px; inset-inline: 0; margin: 0; padding: 8px 20px; color: #f6dfae !important; font-size: 38px !important; line-height: 1.6; text-align: center; background: radial-gradient(ellipse, rgba(20,2,6,.88), transparent 72%); }
-.curtain-thumb-names i { color: #d9b46b; font-style: normal; }
 .curtain-roses { width: 44%; max-width: 230px; }
 .curtain-roses.is-right { transform: scaleX(-1); -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); mask-image: radial-gradient(ellipse 100% 100% at 0 100%, #000 45%, transparent 96%); }
 /* المعاينة فيها شريط فوق وتحت */
@@ -262,3 +257,11 @@ html body .curtain-thumb .curtain-thumb-names { position: absolute; top: 112px; 
 html body .theme-pearl-shell .invite.bv-card { background: #fff8ec; color: #5a3a2e; }
 html body .theme-pearl-shell .bv-card :is(.bv-basmala, .bv-name), .theme-pearl-shell .bv-names { color: #8a4f45; }
 .theme-pearl-shell :is(.curtain-panel, .curtain-closing) { background: rgba(70,40,50,.55); }
+
+.curtain-thumb > img { display: block; }
+.curtain-thumb.is-fabric > img.curtain-roses { height: auto; width: 46%; }
+.curtain-thumb-title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+html body .curtain-thumb .curtain-thumb-title > * { color: #f0d39a !important; font-style: normal; text-shadow: 0 2px 10px #000; }
+html body .curtain-thumb .curtain-thumb-title span { font-size: 20px !important; }
+html body .curtain-thumb .curtain-thumb-title strong { font-size: 52px !important; line-height: 1.5; }
+html body .curtain-thumb .curtain-thumb-title em { margin-top: 14px; border: 1px solid #d9b46b; border-radius: 999px; padding: 8px 28px; background: rgba(40,5,12,.7); font-size: 19px !important; }

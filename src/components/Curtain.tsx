@@ -127,24 +127,28 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
   )
 }
 
-/** صورة القالب في صفحة التصميمات: ستارة مفتوحة نصها وباين منها العرسان. */
+/** صورة القالب في صفحة التصميمات: شكل الدعوة وهي مقفولة، من غير أسامي. */
 export function CurtainThumb({ draft }: { draft: InviteDraft }) {
   const intro = curtainThemes[draft.templateId]?.intro
   if (intro) {
     return (
-      <div className="curtain-thumb" dir="rtl">
+      <div className="curtain-thumb">
         <img src={intro.poster} alt="" />
-        <div className="curtain-thumb-names">{draft.groom} <i>و</i> {draft.bride}</div>
       </div>
     )
   }
   return (
-    <div className="curtain-thumb" dir="rtl">
-      <img src={curtainThemes[draft.templateId]?.poster} alt="" />
-      <div className="curtain-thumb-side is-right" />
-      <div className="curtain-thumb-side is-left" />
+    <div className="curtain-thumb is-fabric" dir="rtl">
+      <div className="curtain-half curtain-right" />
+      <div className="curtain-half curtain-left" />
       <div className="curtain-valance">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div>
-      <div className="curtain-thumb-names">{draft.groom} <i>و</i> {draft.bride}</div>
+      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-left" />
+      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
+      <div className="curtain-thumb-title">
+        <span>ليلة مميزة في انتظاركم</span>
+        <strong>أنتم مدعوون</strong>
+        <em>اضغط لفتح الدعوة</em>
+      </div>
     </div>
   )
 }
