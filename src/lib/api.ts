@@ -88,5 +88,5 @@ export const startPayment = (token: string) =>
   call<{ url?: string; error?: string }>("/api/pay?action=create", { method: "POST", json: { token } })
 
 export const adminList = (key: string) => call<{ orders: AdminOrder[] }>("/api/admin", { headers: { "x-admin-key": key } })
-export const adminAct = (key: string, orderId: string, action: "verify" | "reject") =>
+export const adminAct = (key: string, orderId: string, action: "approve" | "verify" | "reject") =>
   call<{ ok?: boolean; status?: string; verified?: boolean }>("/api/admin", { method: "POST", json: { orderId, action }, headers: { "x-admin-key": key } })
