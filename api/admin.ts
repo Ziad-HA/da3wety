@@ -1,4 +1,5 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
+import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
 
 /** لوحة الإدارة: متابعة الطلبات والتحقق اليدوي من التحويلات. */
@@ -25,11 +26,21 @@ export default async function handler(req: Req, res: Res) {
       const b = body(req)
       const id = String(b.orderId ?? "")
       const action = String(b.action ?? "")
-      if (!["verify", "reject"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      if (!["approve", "verify", "reject"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
       const current = await db<OrderRow[]>(`orders?id=${eq(id)}&select=id,status,ref_no`)
       if (!current.length) return send(res, 404, { error: "not_found" })
       const order = current[0]
       const now = new Date().toISOString()
+      if (action === "approve") {
+        if (order.status !== "pending") return send(res, 409, { error: "not_pending" })
+        const drafts = await db<InviteRow[]>(`invites?order_id=${eq(id)}&select=draft`)
+        const paidAt = new Date()
+        const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.pending`, {
+          method: "PATCH",
+          body: { status: "paid", paid_at: paidAt.toISOString(), expires_at: expiresAt(paidAt, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)), ref_no: "admin-verified" },
+        })
+        return rows.length ? send(res, 200, { ok: true, status: "paid", verified: true }) : send(res, 409, { error: "order_changed" })
+      }
       if (action === "verify") {
         if (order.status !== "paid" || order.ref_no !== "customer-confirmed") return send(res, 409, { error: "not_unverified" })
         const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.paid&ref_no=eq.customer-confirmed`, {
