@@ -19,6 +19,8 @@ export default async function handler(req: Req, res: Res) {
 
 /** قراءة دعوة عامة (للضيوف). مش بتظهر إلا بعد تفعيل الطلب. */
 async function read(req: Req, res: Res) {
+  // Rejected invitations must stop serving immediately; never keep public invite responses in shared caches.
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate")
   const id = param(req, "id")
   if (!/^[a-z0-9]{6,12}$/.test(id)) return send(res, 404, { error: "not_found" })
   const invites = await db<InviteRow[]>(`invites?id=${eq(id)}&select=*`)
@@ -28,7 +30,6 @@ async function read(req: Req, res: Res) {
   if (orders[0]?.status === "rejected") return send(res, 200, { status: "expired" })
   if (orders[0]?.status !== "paid") return send(res, 200, { status: "pending" })
   if (!orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return send(res, 200, { status: "expired" })
-  res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=300")
   return res.status(200).json({ status: "ready", inviteId: invite.id, draft: invite.draft })
 }
 
