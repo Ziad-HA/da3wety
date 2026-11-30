@@ -6,14 +6,14 @@ import { DATE_TOO_FAR_MESSAGE, getPackage, isDateTooFar, isWalletMethodAvailable
 import { getTemplate } from "../data"
 import { addInvite, createOrder, fetchDashboard, getHealth, type Health } from "../lib/api"
 import { money } from "../lib/format"
-import { clearDraft, draftReady, makeOrderId, readDraft, readOwnerToken, readSelectedPackage, readPendingOrder, writePendingOrder, writeOwnerToken } from "../lib/storage"
+import { clearDraft, clearPendingOrder, draftReady, makeOrderId, readDraft, readOwnerToken, readSelectedPackage, writeOwnerToken } from "../lib/storage"
 import type { PayMethod } from "../types"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
 
 const methods: { id: PayMethod; title: string; titleEn: string; text: string; textEn: string; icon: typeof IconWallet }[] = [
-  { id: "vodafone", title: "فودافون كاش", titleEn: "Vodafone Cash", text: "حوّل المبلغ واكتب رقم العملية", textEn: "Transfer the amount and enter the transaction number.", icon: IconWallet },
-  { id: "instapay", title: "إنستاباي", titleEn: "InstaPay", text: "تحويل فوري من تطبيق البنك", textEn: "Instant transfer from your banking app.", icon: IconBank },
+  { id: "vodafone", title: "فودافون كاش", titleEn: "Vodafone Cash", text: "حوّل المبلغ على الرقم الموضح وأكّد التحويل", textEn: "Transfer to the number shown and confirm your transfer.", icon: IconWallet },
+  { id: "instapay", title: "إنستاباي", titleEn: "InstaPay", text: "حوّل باستخدام رقم الموبايل على InstaPay", textEn: "Transfer using the mobile number on InstaPay.", icon: IconBank },
 ]
 
 export function Checkout() {
@@ -24,17 +24,12 @@ export function Checkout() {
   const [paidRemaining, setPaidRemaining] = useState(0)
   const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
   const [health, setHealth] = useState<Health | null>(null)
-  // Restore a pending payment after browser back, refresh, or reopening checkout.
-  const [savedOrder] = useState(() => readPendingOrder())
-  const [method, setMethod] = useState<PayMethod>(savedOrder?.method ?? "vodafone")
+  const [method, setMethod] = useState<PayMethod>("vodafone")
   const [paidToken, setPaidToken] = useState("")
-  const [placedToken, setPlacedToken] = useState(savedOrder?.ownerToken ?? "")
-  const [placedId, setPlacedId] = useState(savedOrder?.orderId ?? "")
-  const [orderId] = useState(() => savedOrder?.orderId ?? makeOrderId())
-  const [refNo, setRefNo] = useState(savedOrder?.refNo ?? "")
+  const [orderId] = useState(() => makeOrderId())
+  const [selfConfirmed, setSelfConfirmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
-  const [submitted, setSubmitted] = useState(Boolean(savedOrder))
   const [copied, setCopied] = useState(false)
 
   useEffect(() => { document.title = isEnglish ? "Checkout — Da3wety" : "تأكيد الطلب — دعوتي" }, [isEnglish])
@@ -74,22 +69,16 @@ export function Checkout() {
     }
     if (dbOn) {
       if (!isWalletMethodAvailable(method as "vodafone" | "instapay")) { setError("وسيلة التحويل دي غير متاحة حاليًا."); return }
-      if (refNo.trim().length < 4) { setError("اكتب رقم عملية التحويل، وأقله ٤ أرقام."); return }
+      if (!selfConfirmed) { setError("أكد الأول إنك أتممت التحويل بالفعل."); return }
       setBusy(true)
       const session = supabase ? (await supabase.auth.getSession()).data.session : null
-      const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim(), orderId }, session?.access_token)
+      const r = await createOrder({ draft, packageId: bundle.id, method, orderId }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
-      writePendingOrder({
-        orderId: r.data.orderId,
-        ownerToken: r.data.ownerToken,
-        method,
-        refNo: refNo.trim(),
-      })
-      setPlacedId(r.data.orderId)
+      clearPendingOrder()
+      clearDraft()
       setBusy(false)
-      setPlacedToken(r.data.ownerToken)
-      setSubmitted(true)
+      navigate("/done/" + r.data.inviteId)
       return
     }
     setError("تسجيل الطلبات غير متاح مؤقتًا. مفيش أي مبلغ هيتخصم، حاول تاني بعد شوية أو تواصل معانا.")
@@ -132,16 +121,7 @@ export function Checkout() {
 
           {tooFar ? <p className="mt-4 rounded-xl bg-[#fff9ed] px-4 py-3 text-sm font-bold leading-7 text-[#795a2d]" role="alert">{DATE_TOO_FAR_MESSAGE} متحوّلش أي مبلغ دلوقتي.</p> : null}
 
-          {submitted && !cont ? (
-            <div className="mt-5 rounded-2xl border border-[#e8c9a4] bg-[#fff9ed] p-5">
-              <h2 className="font-bold text-[#795a2d]">{isEnglish ? "Your payment is awaiting review" : "طلبك مستني مراجعة التحويل"}</h2>
-              <p className="mt-2 text-sm leading-7 text-[#806b70]">{isEnglish ? "Your order details are ready. Send your transfer receipt and order number to support. We’ll activate your package after reviewing the payment." : "جهّزنا تفاصيل طلبك. ابعت صورة إيصال التحويل ورقم الطلب لخدمة العملاء، وبعد مراجعة الدفع هنأكد التفعيل يدويًا."}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-bold text-[#4a2d33]">{isEnglish ? "Order number:" : "رقم الطلب:"} {placedId || orderId}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(placedId || orderId); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("انسخ رقم الطلب يدويًا بالضغط المطول عليه."); } }} className="min-h-9 rounded-full border border-[#e8c8cf] bg-white px-3 text-xs font-bold text-[#a64257]">{copied ? (isEnglish ? "Copied ✓" : "تم النسخ ✓") : (isEnglish ? "Copy order number" : "نسخ رقم الطلب")}</button></div>
-              <a className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[#a64257] px-5 py-3 text-sm font-bold text-white" href={"https://wa.me/" + site.whatsapp + "?text=" + encodeURIComponent("طلب دعوتي " + (placedId || orderId) + " — رقم العملية " + refNo.trim() + " — أرفقت إيصال التحويل")} target="_blank" rel="noreferrer">{isEnglish ? "Send payment receipt on WhatsApp" : "ابعت إيصال التحويل على واتساب"}</a>
-              {placedToken ? <Link to={`/dashboard/${placedToken}`} className="mt-3 flex min-h-11 items-center justify-center rounded-full border border-[#e8c8cf] bg-white px-5 text-sm font-bold text-[#a64257]">{isEnglish ? "Open my dashboard" : "افتح لوحة طلبي"}</Link> : null}
-              <p className="mt-3 text-xs leading-6 text-[#9a6a45]">{isEnglish ? "Important: your order is not complete until you receive an activation confirmation." : "مهم: متعتبرش الطلب مكتمل قبل ما توصلك رسالة تأكيد التفعيل."}</p>
-            </div>
-          ) : cont ? (
+          {cont ? (
             <div className="mt-5 rounded-2xl border border-[#cce4d8] bg-[#f2faf5] p-5">
               <h2 className="font-bold text-[#176447]">{isEnglish ? "Your package has already been paid for" : "الدفع اتسجل للباقة بالفعل"}</h2>
               <p className="mt-2 text-sm leading-7 text-[#527566]">{isEnglish ? `No additional payment is needed. Confirm to add this invitation; ${remainingAfterThis} invitations will remain.` : `مش هتدفع تاني. اضغط تأكيد لإضافة الدعوة دي، وهيبقى متاح لك بعدها ${remainingAfterThis} دعوة.`}</p>
@@ -178,24 +158,23 @@ export function Checkout() {
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2"><p className="text-xl font-bold text-[#4a2d33]" dir="ltr">{destination}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(destination); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("مش قادرين ننسخ الرقم تلقائيًا؛ اضغط مطولًا على الرقم وانسخه."); } }} className="min-h-9 rounded-full border border-[#e8c8cf] bg-white px-3 text-xs font-bold text-[#a64257]">{copied ? "تم النسخ ✓" : "نسخ الرقم"}</button></div>
                   <p className="mt-4 text-xs text-[#806b70]">{isEnglish ? "Order number — include it in the transfer note" : "رقم الطلب — اكتبه في ملاحظة التحويل"}</p>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-2"><p className="break-all font-mono text-sm text-[#a64257]">{orderId}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(orderId); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("انسخ رقم الطلب يدويًا بالضغط المطول عليه."); } }} className="text-[11px] font-bold text-[#a64257] underline underline-offset-4">{copied ? "تم النسخ ✓" : "نسخ"}</button></div>
-                  <label className="field mt-4">
-                    <span>{isEnglish ? "Transfer reference number" : "رقم عملية التحويل"}</span>
-                    <input value={refNo} inputMode="numeric" maxLength={30} onChange={(event) => setRefNo(event.target.value)} placeholder={isEnglish ? "e.g. 4821" : "مثال: 4821"} />
+                  <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#ead5d9] bg-white p-3 text-sm leading-6 text-[#62464d]">
+                    <input type="checkbox" checked={selfConfirmed} onChange={(event) => setSelfConfirmed(event.target.checked)} className="mt-1 h-4 w-4 accent-[#a64257]" />
+                    <span>أؤكد أنني حوّلت المبلغ بالفعل إلى الرقم الموضح، وأفهم أن التفعيل يتم فورًا بناءً على إقراري دون تحقق آلي من وصول التحويل.</span>
                   </label>
                 </div>}
               {walletsArePlaceholders ? <p className="mt-4 text-xs leading-6 text-[#9a6a45]">بيانات المحافظ الحالية تجريبية. حدّثها من src/config.ts قبل استقبال الطلبات.</p> : null}
-              {!walletsArePlaceholders && dbOn ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafa] p-4"><p className="text-xs font-extrabold text-[#4a2d33]">بعد التحويل اعمل 3 خطوات بسيطة:</p><ol className="mt-2 grid gap-2 text-xs leading-6 text-[#806b70]"><li>١. اكتب رقم عملية التحويل هنا.</li><li>٢. اضغط إرسال طلب التفعيل.</li><li>٣. ابعت صورة الإيصال على واتساب، واكتب رقم الطلب في الرسالة.</li></ol></div> : null}
-              {!walletsArePlaceholders && method !== "paymob" ? <p className="mt-2 text-xs leading-6 text-[#9a6a45]">إرسال الطلب لا يعني تأكيد الدفع. التفعيل بيتم بعد مراجعة الإيصال يدويًا.</p> : null}
+              {!walletsArePlaceholders && dbOn ? <p className="mt-4 rounded-xl bg-[#fff9ed] p-3 text-xs leading-6 text-[#795a2d]">تنبيه: الدعوة هتتفعل فور تأكيدك، لكن الموقع مش بيتحقق من وصول التحويل حاليًا. برجاء التأكد من التحويل قبل الضغط.</p> : null}
             </>
           )}
 
           {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
-          {!submitted || cont ? <div className="fixed inset-x-0 bottom-0 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3e6e9] bg-white/95 px-4 py-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur sm:static sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
+          <div className="fixed inset-x-0 bottom-0 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3e6e9] bg-white/95 px-4 py-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur sm:static sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
             <div><p className="text-xs text-[#806b70]">{cont ? "المطلوب الآن" : "إجمالي الباقة"}</p><p className="text-xl font-bold text-[#4a2d33]">{cont ? "بدون دفع إضافي" : money(bundle.price)}</p></div>
-            <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || tooFar || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay")))}>
-              {busy ? "بنجهّز الدعوة..." : cont ? "أضف الدعوة للباقة" : !dbOn ? "الطلبات غير متاحة مؤقتًا" : walletsArePlaceholders ? "الدفع غير متاح حاليًا" : "إرسال طلب التفعيل"}
+            <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || tooFar || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay") || !selfConfirmed))}>
+              {busy ? "بنجهّز الدعوة..." : cont ? "أضف الدعوة للباقة" : !dbOn ? "الطلبات غير متاحة مؤقتًا" : walletsArePlaceholders ? "الدفع غير متاح حاليًا" : "أؤكد التحويل وتفعيل الدعوة"}
             </button>
-          </div> : null}
+          </div>
         </section>
       </div>
     </main>
