@@ -12,13 +12,13 @@ export default async function handler(req: Req, res: Res) {
     if (req.method === "GET") {
       const orders = await db<OrderRow[]>("orders?select=*&order=created_at.desc&limit=200")
       const ids = orders.map((o) => o.id)
-      const invites = ids.length ? await db<InviteRow[]>(`invites?order_id=in.(${ids.join(",")})&select=id,order_id,draft`) : []
+      const invites = ids.length ? await db<InviteRow[]>(`invites?order_id=in.(${ids.join(",")})&select=id,order_id,draft,revoked_at`) : []
       return send(res, 200, {
         orders: orders.map((o) => ({
           id: o.id, ownerToken: o.owner_token, packageId: o.package_id, quantity: o.quantity,
           amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,
           createdAt: o.created_at, paidAt: o.paid_at, expiresAt: o.expires_at,
-          invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft })),
+          invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft, revokedAt: (i as InviteRow & { revoked_at?: string | null }).revoked_at ?? null })),
         })),
       })
     }
@@ -26,7 +26,17 @@ export default async function handler(req: Req, res: Res) {
       const b = body(req)
       const id = String(b.orderId ?? "")
       const action = String(b.action ?? "")
-      if (!["approve", "verify", "reject"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      if (!["approve", "verify", "reject", "revoke_invite", "restore_invite"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      if (action === "revoke_invite" || action === "restore_invite") {
+        const inviteId = String(b.inviteId ?? "")
+        if (!/^[a-z0-9]{6,12}$/.test(inviteId)) return send(res, 400, { error: "bad_invite_id" })
+        const rows = await db<InviteRow[]>(`invites?id=${eq(inviteId)}&select=id,revoked_at`, {
+          method: "PATCH",
+          body: { revoked_at: action === "revoke_invite" ? new Date().toISOString() : null },
+        })
+        if (!rows.length) return send(res, 404, { error: "invite_not_found" })
+        return send(res, 200, { ok: true, revoked: action === "revoke_invite" })
+      }
       const current = await db<OrderRow[]>(`orders?id=${eq(id)}&select=id,status,ref_no`)
       if (!current.length) return send(res, 404, { error: "not_found" })
       const order = current[0]
