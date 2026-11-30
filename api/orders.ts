@@ -2,6 +2,7 @@ import { getPackage, isDateInPast, isDateTooFar, isWalletMethodAvailable } from 
 import { sanitizeDraft } from "../src/lib/sanitize.js"
 import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { authenticatedUser } from "./_lib/auth.js"
+import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, param, send, type Req, type Res } from "./_lib/http.js"
 import { notifyOwner } from "./_lib/notify.js"
 import { inviteId, orderId, ownerToken } from "./_lib/ids.js"
@@ -33,8 +34,8 @@ async function create(req: Req, res: Res) {
   if (String(b.packageId) !== "single") return send(res, 400, { error: "bad_package" })
   if (method !== "vodafone" && method !== "instapay") return send(res, 400, { error: "bad_method" })
   if (!isWalletMethodAvailable(method)) return send(res, 400, { error: "payment_method_unavailable" })
-  const refNo = String(b.refNo ?? "").replace(/[^\dA-Za-z-]/g, "").slice(0, 30)
-  if (refNo.length < 4) return send(res, 400, { error: "bad_ref" })
+  // Temporary customer self-attestation; this does not verify that money arrived.
+  const refNo = "customer-confirmed"
 
   const pkg = getPackage(String(b.packageId))
   const token = ownerToken()
@@ -70,8 +71,16 @@ async function create(req: Req, res: Res) {
   }
   if (!created) return send(res, 500, { error: "server" })
 
-  await notifyOwner(`طلب جديد ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method} — عملية ${refNo}`)
-  return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: created.status })
+  const now = new Date()
+  const expiry = expiresAt(now, [draft.date])
+  const activated = await db<OrderRow[]>(`orders?id=${eq(created.order_id)}&status=eq.pending`, {
+    method: "PATCH",
+    body: { status: "paid", paid_at: now.toISOString(), expires_at: expiry },
+  })
+  if (!activated.length) return send(res, 409, { error: "activation_failed" })
+
+  await notifyOwner(`طلب اتفعّل بإقرار العميل (غير متحقق آليًا): ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method}`)
+  return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: "paid" })
 }
 
 async function dashboard(req: Req, res: Res) {
