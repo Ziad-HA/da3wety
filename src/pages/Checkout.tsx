@@ -6,7 +6,7 @@ import { DATE_TOO_FAR_MESSAGE, getPackage, isDateTooFar, isWalletMethodAvailable
 import { getTemplate } from "../data"
 import { addInvite, createOrder, fetchDashboard, getHealth, type Health } from "../lib/api"
 import { money } from "../lib/format"
-import { clearDraft, draftReady, makeOrderId, readDraft, readOwnerToken, readSelectedPackage, writeOwnerToken } from "../lib/storage"
+import { clearDraft, draftReady, makeOrderId, readDraft, readOwnerToken, readSelectedPackage, readPendingOrder, writePendingOrder, writeOwnerToken } from "../lib/storage"
 import type { PayMethod } from "../types"
 import { useLanguage } from "../lib/language"
 import { supabase } from "../lib/supabase"
@@ -24,15 +24,17 @@ export function Checkout() {
   const [paidRemaining, setPaidRemaining] = useState(0)
   const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
   const [health, setHealth] = useState<Health | null>(null)
-  const [method, setMethod] = useState<PayMethod>("vodafone")
+  // Restore a pending payment after browser back, refresh, or reopening checkout.
+  const [savedOrder] = useState(() => readPendingOrder())
+  const [method, setMethod] = useState<PayMethod>(savedOrder?.method ?? "vodafone")
   const [paidToken, setPaidToken] = useState("")
-  const [placedToken, setPlacedToken] = useState("")
-  const [placedId, setPlacedId] = useState("")
-  const [orderId] = useState(() => makeOrderId())
-  const [refNo, setRefNo] = useState("")
+  const [placedToken, setPlacedToken] = useState(savedOrder?.ownerToken ?? "")
+  const [placedId, setPlacedId] = useState(savedOrder?.orderId ?? "")
+  const [orderId] = useState(() => savedOrder?.orderId ?? makeOrderId())
+  const [refNo, setRefNo] = useState(savedOrder?.refNo ?? "")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
-  const [submitted, setSubmitted] = useState(false)
+  const [submitted, setSubmitted] = useState(Boolean(savedOrder))
   const [copied, setCopied] = useState(false)
 
   useEffect(() => { document.title = isEnglish ? "Checkout — Da3wety" : "تأكيد الطلب — دعوتي" }, [isEnglish])
@@ -78,6 +80,12 @@ export function Checkout() {
       const r = await createOrder({ draft, packageId: bundle.id, method, refNo: refNo.trim(), orderId }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
+      writePendingOrder({
+        orderId: r.data.orderId,
+        ownerToken: r.data.ownerToken,
+        method,
+        refNo: refNo.trim(),
+      })
       setPlacedId(r.data.orderId)
       setBusy(false)
       setPlacedToken(r.data.ownerToken)
