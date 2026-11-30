@@ -26,19 +26,19 @@ export default async function handler(req: Req, res: Res) {
   const tpl = id && TEMPLATES.has(id) ? id : "da3wety"
   const couple = Boolean(m) && COUPLE.has(tpl)
   // v بيتغير مع الأسامي أو التاريخ عشان واتساب ما يحتفظش بصورة قديمة
-  const version = m ? createHash("sha1").update(`1|${tpl}|${m.groom}|${m.bride}|${m.date}`).digest("hex").slice(0, 10) : ""
+  const version = m ? createHash("sha1").update(`2|${tpl}|${m.groom}|${m.bride}|${m.date}`).digest("hex").slice(0, 10) : ""
   const image = couple && m ? `${origin}/api/og-image?code=${encodeURIComponent(code)}&v=${version}` : `${origin}/og/${tpl}.jpg`
-  const title = names ? `دعوة زفاف ${names}` : "دعوة زفاف"
+  const title = "فرحتنا مش هتكمل غير بيكم 🥹🤍"
   const desc = names
-    ? `${names} بيدعوكم لحضور فرحهم${m?.venue ? ` في ${String(m.venue).slice(0, 60)}` : ""}. افتح الدعوة وشاركنا الفرحة ♡`
-    : "افتح الدعوة وشاركنا الفرحة ♡"
+    ? `مستنيينكم في فرحنا 💍✨ ${names}${m?.venue ? ` — ${String(m.venue).slice(0, 60)}` : ""} 💌`
+    : "مستنيينكم في فرحنا 💍✨"
   const tags = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(desc)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
-    `<meta property="og:image:width" content="${couple ? 1080 : 1200}" />`,
-    `<meta property="og:image:height" content="${couple ? 1080 : 630}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
     `<meta property="og:url" content="${esc(`${origin}/i/${code}`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ].join("\n    ")

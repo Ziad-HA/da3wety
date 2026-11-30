@@ -51,7 +51,7 @@ export function Done() {
       <div className="mx-auto mb-9 max-w-2xl text-center">
         <span className="inline-flex rounded-full bg-[#edf7ef] px-4 py-2 text-sm font-bold text-[#38764a]">{isEnglish ? "Your invitation is ready to share" : "الدعوة جاهزة للمشاركة"}</span>
         <h1 className="mt-4 font-display text-4xl text-[#4a2d33] md:text-5xl">{isEnglish ? "Your celebration is ready to share" : "فرحتكم تكمل بوجودهم"}</h1>
-        <p className="mt-3 leading-8 text-[#806b70]">{isEnglish ? "Download the invitation image for your WhatsApp Status, or copy the link and send it to your guests." : "حمّل صورة الدعوة لستوري واتساب، أو انسخ اللينك وابعته للضيوف."}</p>
+        <p className="mt-3 leading-8 text-[#806b70]">{isEnglish ? "Download your story video or image, and send the link to your guests." : "حمّل فيديو أو صورة الدعوة للستوري، وابعت اللينك للضيوف."}</p>
       </div>
       <div className="grid items-start gap-8 md:grid-cols-[minmax(0,340px)_1fr]">
         <div className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_14px_40px_rgba(74,45,51,0.10)] ring-1 ring-[#f0dce1]">

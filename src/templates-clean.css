@@ -337,3 +337,7 @@ html body .curtain-main .curtain-scroll span { color: #f6dfae !important; font-s
 @media (prefers-reduced-motion: reduce) { .curtain-scroll i { animation: none; } }
 /* صفحة الضيف مافيهاش شريط تنقل سفلي، فمبنسيبش فراغ ليه تحت العلامة */
 html body:has(.made-with) { padding-bottom: env(safe-area-inset-bottom); }
+.story-video { width: 100%; max-width: 280px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #14070a; box-shadow: 0 14px 40px rgba(74,45,51,.25); }
+.story-progress { display: grid; gap: 8px; text-align: center; font-size: 13px; color: #806b70; }
+.story-progress i { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #f3e6e9 30%, #a64257 50%, #f3e6e9 70%) 0 0 / 200% 100%; animation: story-load 1.4s linear infinite; }
+@keyframes story-load { to { background-position: -200% 0; } }

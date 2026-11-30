@@ -2,6 +2,8 @@ import { useRef, useState } from "react"
 import { invitePath } from "../lib/codec"
 import { downloadStory, fileName } from "../lib/download"
 import { mapLink } from "../lib/maps"
+import { shareText } from "../lib/shareText"
+import { StoryVideo } from "./StoryVideo"
 import type { InviteDraft } from "../types"
 import { Invitation } from "./Invitation"
 
@@ -11,6 +13,9 @@ export function StoryActions({ draft, code, language = "ar", storyOnly = false }
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [copied, setCopied] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
+  // فيديو الستوري لصاحب الدعوة بس، وللقوالب اللي ليها فيديو
+  const video = !storyOnly && ["burgundy-velvet", "pearl-shell", "garden-gate"].includes(draft.templateId)
   const link = `${window.location.origin}${invitePath(code)}`
 
   async function save() {
@@ -27,10 +32,10 @@ export function StoryActions({ draft, code, language = "ar", storyOnly = false }
   }
 
   async function share() {
-    const text = en ? `Wedding invitation: ${draft.groom} & ${draft.bride}\n${link}` : `دعوة ${draft.groom} و${draft.bride}\n${link}`
+    const text = `${shareText(draft, en)}\n${link}`
     if (navigator.share) {
       try {
-        await navigator.share({ title: `دعوة ${draft.groom} و${draft.bride}`, text, url: link })
+        await navigator.share({ title: `دعوة ${draft.groom} و${draft.bride}`, text })
         return
       } catch {
         /* المستخدم قفل نافذة المشاركة */
@@ -50,9 +55,10 @@ export function StoryActions({ draft, code, language = "ar", storyOnly = false }
           <Invitation draft={draft} />
         </div>
       </div>
-      <button type="button" className="btn-gold w-full" onClick={save} disabled={busy}>
+      {video ? <StoryVideo code={code} en={en} onFail={() => setVideoFailed(true)} /> : null}
+      {video && !videoFailed ? null : <button type="button" className="btn-gold w-full" onClick={save} disabled={busy}>
         {busy ? (en ? "Preparing image..." : "بنجهّز الصورة...") : (en ? "Download invitation story" : "حمّل ستوري واتساب")}
-      </button>
+      </button>}
       {/* في صفحة الضيف المشاركة والخريطة موجودين فوق، فمبنكررهمش */}
       {storyOnly ? null : <>
       <button type="button" className="btn-dark w-full" onClick={share}>

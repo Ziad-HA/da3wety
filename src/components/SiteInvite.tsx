@@ -1,3 +1,4 @@
+import { shareText } from "../lib/shareText"
 import { PhotoMoments } from "./PhotoMoments"
 import { EstateCard } from "./EstateCard"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
@@ -88,7 +89,7 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
   }
 
   async function shareInvitation(platform: "whatsapp" | "facebook" | "x" | "instagram" | "tiktok" | "other") {
-    const text = `${inviteTitle}\n${shareUrl}`
+    const text = `${shareText(draft, en)}\n${shareUrl}`
     const encodedUrl = encodeURIComponent(shareUrl)
     if (platform === "instagram" || platform === "tiktok") {
       await copyText(shareUrl, en ? `Invitation link copied. Open ${platform === "instagram" ? "Instagram" : "TikTok"} and paste it.` : `تم نسخ رابط الدعوة. افتح ${platform === "instagram" ? "إنستجرام" : "تيك توك"} والصقه في المكان المناسب.`)
@@ -96,7 +97,7 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
     }
     if (platform === "other") {
       if (navigator.share) {
-        try { await navigator.share({ title: inviteTitle, text, url: shareUrl }); setShareNotice(en ? "Share options opened." : "تم فتح خيارات المشاركة."); return }
+        try { await navigator.share({ title: inviteTitle, text }); setShareNotice(en ? "Share options opened." : "تم فتح خيارات المشاركة."); return }
         catch { /* المستخدم أغلق نافذة المشاركة */ }
       }
       await copyText(shareUrl, en ? "Invitation link copied." : "تم نسخ رابط الدعوة للمشاركة.")

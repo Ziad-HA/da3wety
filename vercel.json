@@ -42,6 +42,10 @@
   "functions": {
     "api/og-image.ts": {
       "includeFiles": "api/{_og,_fonts}/**"
+    },
+    "api/story-video.ts": {
+      "includeFiles": "{api/_fonts/**,public/curtain/*.mp4,public/audio/*.mp3,node_modules/ffmpeg-static/ffmpeg}",
+      "maxDuration": 180
     }
   }
 }

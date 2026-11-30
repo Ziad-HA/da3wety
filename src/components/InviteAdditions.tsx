@@ -1,3 +1,4 @@
+import { shareText } from "../lib/shareText"
 import { useState, type CSSProperties } from "react"
 import { RsvpForm } from "./RsvpForm"
 import type { InviteDraft } from "../types"
@@ -22,7 +23,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
   const qrUrl = (() => { try { const parsed = new URL(url, window.location.origin); parsed.searchParams.delete("to"); return parsed.toString() } catch { return url } })()
   const title = en ? `Invitation ${draft.groom} & ${draft.bride}` : `دعوة ${draft.groom} و${draft.bride}`
   const encodedUrl = encodeURIComponent(url)
-  const encodedTitle = encodeURIComponent(title)
+  const encodedTitle = encodeURIComponent(shareText(draft, en))
   const style = {
     "--add-paper": palette?.paper || "#fffaf5",
     "--add-ink": palette?.ink || "#633c47",
@@ -45,10 +46,10 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
       return
     }
     if (network === "other" && navigator.share) {
-      try { await navigator.share({ title, url }); return } catch { /* user cancelled */ }
+      try { await navigator.share({ title, text: shareText(draft, en), url }); return } catch { /* user cancelled */ }
     }
     const targets: Record<string, string> = {
-      whatsapp: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+      whatsapp: `https://wa.me/?text=${encodedTitle}%0A${encodedUrl}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       x: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
       other: url,
