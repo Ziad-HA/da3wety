@@ -5,7 +5,7 @@ export const site = {
   whatsapp: "201276390301",
   email: "zh.nobii@gmail.com",
   vodafoneCash: "01098616961",
-  instapay: "@z.nobii99",
+  instapay: "01098616961",
 }
 
 export type PackageId = "single" | "basic" | "plus" | "premium"
@@ -29,9 +29,8 @@ export function getPackage(id: string | null | undefined) {
 }
 
 export function isWalletMethodAvailable(method: "vodafone" | "instapay") {
-  return method === "vodafone"
-    ? /^01[0-9]{9}$/.test(site.vodafoneCash) && site.vodafoneCash !== "01000000000"
-    : site.instapay.includes("@") && site.instapay !== "da3wetna@instapay"
+  const number = method === "vodafone" ? site.vodafoneCash : site.instapay
+  return /^01[0-9]{9}$/.test(number) && number !== "01000000000"
 }
 
 export const walletsArePlaceholders =
