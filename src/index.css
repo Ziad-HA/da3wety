@@ -2331,8 +2331,9 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 .vaux-thumb-content { z-index:1; }
 .vaux-thumb-monogram.vaux-coded-monogram { width:13%; aspect-ratio:1; max-width:90px; position:absolute; top:14%; left:50%; transform:translateX(-50%); }
 @media(max-width:640px) {
- .romantic-preview { max-width:100%; padding:8px; }
- .romantic-preview-frame { padding:9px; }
+ .romantic-preview { width:100%; max-width:100%; padding:0; }
+ .romantic-preview-frame { padding:6px; border-radius:12px; }
+ .romantic-preview-paper { border-radius:8px; }
 }
 
 .garden-thumb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 30%,#fffdf6,#eeeadd);color:#35523f;overflow:hidden}
