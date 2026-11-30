@@ -28,7 +28,7 @@ export type AdminOrder = {
   id: string; ownerToken: string; packageId: string; quantity: number; amount: number; method: string
   status: "pending" | "paid" | "rejected" | "expired"
   refNo: string | null; createdAt: string; paidAt: string | null; expiresAt: string | null
-  invites: { id: string; draft: InviteDraft }[]
+  invites: { id: string; draft: InviteDraft; revokedAt: string | null }[]
 }
 
 export type ApiResult<T> = { ok: boolean; status: number; data: T }
@@ -88,5 +88,5 @@ export const startPayment = (token: string) =>
   call<{ url?: string; error?: string }>("/api/pay?action=create", { method: "POST", json: { token } })
 
 export const adminList = (key: string) => call<{ orders: AdminOrder[] }>("/api/admin", { headers: { "x-admin-key": key } })
-export const adminAct = (key: string, orderId: string, action: "approve" | "verify" | "reject") =>
-  call<{ ok?: boolean; status?: string; verified?: boolean }>("/api/admin", { method: "POST", json: { orderId, action }, headers: { "x-admin-key": key } })
+export const adminAct = (key: string, orderId: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) =>
+  call<{ ok?: boolean; status?: string; verified?: boolean; revoked?: boolean }>("/api/admin", { method: "POST", json: { orderId, action, inviteId }, headers: { "x-admin-key": key } })
