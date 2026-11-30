@@ -47,10 +47,10 @@ export function Admin() {
           <li key={o.id} className="rounded-2xl border border-[#f0dce1] bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs text-[#a64257]">{o.id}</span>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold ${o.status === "paid" ? "bg-[#edf7ef] text-[#38764a]" : o.status === "rejected" ? "bg-red-50 text-red-800" : "bg-[#fff4de] text-[#795a2d]"}`}>{o.status}</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-bold ${o.status === "paid" ? "bg-[#edf7ef] text-[#38764a]" : o.status === "rejected" ? "bg-red-50 text-red-800" : "bg-[#fff4de] text-[#795a2d]"}`}>{o.refNo === "customer-confirmed" ? "تفعيل بإقرار العميل" : o.status}</span>
             </div>
             <p className="mt-2 text-sm text-[#4a2d33]">{o.invites.map((i) => `${i.draft.groom} و${i.draft.bride}${i.draft.date ? ` (الفرح ${i.draft.date})` : ""}`).join("، ")}</p>
-            <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>
+            <p className="mt-1 text-xs text-[#806b70]">{o.packageId} · {o.amount} ج · {o.method}{o.refNo === "customer-confirmed" ? " · العميل أقرّ بالتحويل (غير متحقق)" : o.refNo ? ` · عملية ${o.refNo}` : ""} · {new Date(o.createdAt).toLocaleString("ar-EG")}</p>
             <button type="button" onClick={() => copyLink(o.id, o.ownerToken)} className="mt-3 min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك العميل ✓" : "نسخ لينك لوحة العميل"}</button>
             {o.status === "pending" ? (
               <>
