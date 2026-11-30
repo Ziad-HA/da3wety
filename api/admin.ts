@@ -1,8 +1,7 @@
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
-import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
 
-/** لوحة الإدارة: مراجعة التحويلات اليدوية. محمية بمفتاح ADMIN_KEY في إعدادات Vercel. */
+/** لوحة الإدارة: متابعة الطلبات والتحقق اليدوي من التحويلات. */
 export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
   const key = process.env.ADMIN_KEY ?? ""
@@ -10,12 +9,14 @@ export default async function handler(req: Req, res: Res) {
   if (key.length < 6 || !safeEqual(header(req, "x-admin-key"), key)) return send(res, 401, { error: "unauthorized" })
   try {
     if (req.method === "GET") {
-      const orders = await db<OrderRow[]>("orders?select=*&order=created_at.desc&limit=100")
+      const orders = await db<OrderRow[]>("orders?select=*&order=created_at.desc&limit=200")
       const ids = orders.map((o) => o.id)
       const invites = ids.length ? await db<InviteRow[]>(`invites?order_id=in.(${ids.join(",")})&select=id,order_id,draft`) : []
       return send(res, 200, {
         orders: orders.map((o) => ({
-          id: o.id, ownerToken: o.owner_token, packageId: o.package_id, amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no, createdAt: o.created_at, paidAt: o.paid_at,
+          id: o.id, ownerToken: o.owner_token, packageId: o.package_id, quantity: o.quantity,
+          amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,
+          createdAt: o.created_at, paidAt: o.paid_at, expiresAt: o.expires_at,
           invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft })),
         })),
       })
@@ -24,18 +25,27 @@ export default async function handler(req: Req, res: Res) {
       const b = body(req)
       const id = String(b.orderId ?? "")
       const action = String(b.action ?? "")
-      if (!["approve", "reject"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
-      const current = await db<OrderRow[]>(`orders?id=${eq(id)}&select=id,status`)
+      if (!["verify", "reject"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      const current = await db<OrderRow[]>(`orders?id=${eq(id)}&select=id,status,ref_no`)
       if (!current.length) return send(res, 404, { error: "not_found" })
-      if (current[0].status !== "pending") return send(res, 409, { error: "order_not_pending" })
-      const now = new Date()
-      const drafts = await db<InviteRow[]>(`invites?order_id=${eq(id)}&select=draft`)
-      const patch = action === "approve"
-        ? { status: "paid", paid_at: now.toISOString(), expires_at: expiresAt(now, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)) }
-        : { status: "rejected" }
-      // Only one admin action may transition a pending order.
-      const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.pending`, { method: "PATCH", body: patch })
-      return rows.length ? send(res, 200, { ok: true, status: rows[0].status }) : send(res, 409, { error: "order_not_pending" })
+      const order = current[0]
+      const now = new Date().toISOString()
+      if (action === "verify") {
+        if (order.status !== "paid" || order.ref_no !== "customer-confirmed") return send(res, 409, { error: "not_unverified" })
+        const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.paid&ref_no=eq.customer-confirmed`, {
+          method: "PATCH", body: { ref_no: "admin-verified" },
+        })
+        return rows.length ? send(res, 200, { ok: true, status: "paid", verified: true }) : send(res, 409, { error: "order_changed" })
+      }
+      // Pending orders can be rejected; self-attested orders can also be revoked if no transfer arrived.
+      if (order.status !== "pending" && !(order.status === "paid" && order.ref_no === "customer-confirmed")) {
+        return send(res, 409, { error: "order_not_rejectable" })
+      }
+      const condition = order.status === "pending" ? "status=eq.pending" : "status=eq.paid&ref_no=eq.customer-confirmed"
+      const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&${condition}`, {
+        method: "PATCH", body: { status: "rejected", expires_at: now },
+      })
+      return rows.length ? send(res, 200, { ok: true, status: "rejected" }) : send(res, 409, { error: "order_changed" })
     }
     return send(res, 405, { error: "method" })
   } catch (error) {
