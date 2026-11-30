@@ -26,6 +26,7 @@ async function read(req: Req, res: Res) {
   const invites = await db<InviteRow[]>(`invites?id=${eq(id)}&select=*`)
   const invite = invites[0]
   if (!invite) return send(res, 404, { error: "not_found" })
+  if ((invite as InviteRow & { revoked_at?: string | null }).revoked_at) return send(res, 200, { status: "expired" })
   const orders = await db<OrderRow[]>(`orders?id=${eq(invite.order_id)}&select=status,expires_at`)
   if (orders[0]?.status === "rejected") return send(res, 200, { status: "expired" })
   if (orders[0]?.status !== "paid") return send(res, 200, { status: "pending" })
