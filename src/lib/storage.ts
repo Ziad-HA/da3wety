@@ -74,6 +74,42 @@ export function draftReady(draft: InviteDraft): boolean {
   return Boolean(draft.groom.trim() && draft.bride.trim() && draft.date && draft.venue.trim())
 }
 
+const PENDING_ORDER_KEY = "da3wety-pending-order"
+
+export type PendingOrderSession = {
+  orderId: string
+  ownerToken: string
+  method: "vodafone" | "instapay"
+  refNo: string
+}
+
+export function readPendingOrder(): PendingOrderSession | null {
+  try {
+    const raw = localStorage.getItem(PENDING_ORDER_KEY)
+    if (!raw) return null
+    const value = JSON.parse(raw) as Partial<PendingOrderSession>
+    if (
+      typeof value.orderId !== "string" ||
+      typeof value.ownerToken !== "string" ||
+      (value.method !== "vodafone" && value.method !== "instapay") ||
+      typeof value.refNo !== "string"
+    ) return null
+    return value as PendingOrderSession
+  } catch {
+    return null
+  }
+}
+
+export function writePendingOrder(order: PendingOrderSession) {
+  try { localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(order)) } catch {
+    console.warn("تعذر حفظ بيانات طلب الدفع على الجهاز.")
+  }
+}
+
+export function clearPendingOrder() {
+  try { localStorage.removeItem(PENDING_ORDER_KEY) } catch { /* storage may be unavailable */ }
+}
+
 const OWNER_TOKEN_KEY = "da3wetna-owner-token"
 
 export function readOwnerToken(): string {
