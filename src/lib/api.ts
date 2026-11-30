@@ -25,8 +25,9 @@ export type Dashboard = {
   invites: DashboardInvite[]
 }
 export type AdminOrder = {
-  id: string; ownerToken: string; packageId: string; amount: number; method: string; status: "pending" | "paid" | "rejected"
-  refNo: string | null; createdAt: string; paidAt: string | null
+  id: string; ownerToken: string; packageId: string; quantity: number; amount: number; method: string
+  status: "pending" | "paid" | "rejected" | "expired"
+  refNo: string | null; createdAt: string; paidAt: string | null; expiresAt: string | null
   invites: { id: string; draft: InviteDraft }[]
 }
 
@@ -87,5 +88,5 @@ export const startPayment = (token: string) =>
   call<{ url?: string; error?: string }>("/api/pay?action=create", { method: "POST", json: { token } })
 
 export const adminList = (key: string) => call<{ orders: AdminOrder[] }>("/api/admin", { headers: { "x-admin-key": key } })
-export const adminAct = (key: string, orderId: string, action: "approve" | "reject") =>
-  call<{ ok?: boolean }>("/api/admin", { method: "POST", json: { orderId, action }, headers: { "x-admin-key": key } })
+export const adminAct = (key: string, orderId: string, action: "verify" | "reject") =>
+  call<{ ok?: boolean; status?: string; verified?: boolean }>("/api/admin", { method: "POST", json: { orderId, action }, headers: { "x-admin-key": key } })
