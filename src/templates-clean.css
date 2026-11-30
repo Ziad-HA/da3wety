@@ -341,3 +341,43 @@ html body:has(.made-with) { padding-bottom: env(safe-area-inset-bottom); }
 .story-progress { display: grid; gap: 8px; text-align: center; font-size: 13px; color: #806b70; }
 .story-progress i { height: 6px; border-radius: 99px; background: linear-gradient(90deg, #f3e6e9 30%, #a64257 50%, #f3e6e9 70%) 0 0 / 200% 100%; animation: story-load 1.4s linear infinite; }
 @keyframes story-load { to { background-position: -200% 0; } }
+
+/* ===== وضوح الخطوط في الدعوات: الكلام الصغير بخط Cairo وبحجم أكبر، والأسامي زي ما هي ===== */
+html body .curtain-hero header :is(span, p), html body .curtain-hero footer > span,
+html body .curtain-hero footer small, html body .curtain-hero .curtain-scroll span { font-family: "Cairo", sans-serif !important; font-weight: 700; opacity: 1; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+html body .curtain-hero header span { font-size: 17px; }
+html body .curtain-hero header h1 { font-size: clamp(34px, 11vw, 48px); font-weight: 700; text-shadow: 0 2px 12px rgba(0,0,0,.85); }
+html body .curtain-hero header p { font-size: 17px; line-height: 1.8; }
+html body .curtain-hero footer > span { font-size: 18px; }
+html body .curtain-hero footer strong { font-family: "Cairo", sans-serif; font-size: 25px; }
+html body .curtain-hero footer small { font-size: 14px; }
+html body .curtain-hero .curtain-scroll span { font-size: 15px; }
+html body .curtain-page :is(.curtain-panel, .curtain-closing, .curtain-guest) { font-family: "Cairo", sans-serif; font-size: 17px; font-weight: 600; line-height: 2; }
+html body .curtain-page :is(.curtain-panel, .curtain-closing) p { font-family: "Cairo", sans-serif; font-size: 17px; }
+html body .curtain-page :is(.curtain-panel, .curtain-closing) h2 { font-family: "Amiri", serif; font-size: 32px; font-weight: 700; }
+html body .curtain-page .curtain-actions > * { font-size: 16px; font-weight: 700; }
+html body .invite.bv-card { font-weight: 700; }
+:where(html body) .bv-card :where(p, button.edit-line) { font-size: 4.7cqw; line-height: 1.6; }
+html body .bv-card .bv-basmala { font-size: 6.8cqw; }
+html body .bv-card :is(.bv-hosts, .bv-message, .bv-verse) { color: #5d3a33; }
+html body .theme-pearl-shell .bv-card :is(.bv-hosts, .bv-message, .bv-verse) { color: #5a3a2e; }
+html body .theme-garden-gate .bv-card :is(.bv-hosts, .bv-message, .bv-verse) { color: #2f4232; }
+.bv-details { font-size: 4.7cqw; }
+html body .bv-card .bv-name { font-size: 12cqw; }
+html body .real-env-seal-label { font-family: "Cairo", sans-serif !important; font-size: 18px !important; font-weight: 800 !important; }
+html body .magnolia-ivory-page .invite-additions :is(p, label, span, strong, small) { font-weight: 700; }
+
+/* ===== انترو الفيديو (المحارة والبوابة): كتابة كبيرة على خلفية غامقة تحتها ===== */
+html body .curtain-screen.video-opening .curtain-invite { justify-content: flex-start; gap: 4px; padding: max(4svh, 18px) 20px max(4svh, 20px); isolation: isolate; }
+.video-opening .curtain-invite::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(22,10,12,.88), rgba(22,10,12,.6) 20%, transparent 36%, transparent 80%, rgba(22,10,12,.8)); }
+html body .curtain-screen.video-opening .curtain-invite span { font-family: "El Messiri", "Cairo", sans-serif !important; font-size: clamp(44px, 14vw, 58px); font-weight: 700 !important; line-height: 1.4; color: #fff6e4; text-shadow: 0 3px 14px rgba(0,0,0,.8); }
+html body .curtain-screen.video-opening .curtain-invite p { margin: 0; max-width: 100%; font-family: "Cairo", sans-serif; font-size: 22px; font-weight: 700; line-height: 1.7; color: #f6dfae; overflow-wrap: anywhere; }
+html body .curtain-screen.video-opening .curtain-invite p b { font-weight: 800; color: #fff6e4; }
+html body .curtain-screen.video-opening .curtain-invite button { width: min(100%, 300px); flex: none; min-height: 60px; margin-top: auto; border: 0; background: linear-gradient(180deg, #fff3d6, #e9c987); color: #3a1c10; font-family: "Cairo", sans-serif !important; font-size: 22px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+html body .magnolia-card-art .mag-text:not(.mag-title):not(.mag-name) { font-family: "Cairo", sans-serif; font-weight: 700; color: #5c1a2e; }
+@media (max-width: 400px) { .preview-page-container header :is(a, button) { white-space: nowrap; padding-inline: 9px; font-size: 11px; } }
+:where(html body) .bv-card .bv-parents :where(p, button.edit-line) { font-size: 5cqw; }
+:where(html body) .bv-card :where(.bv-hosts, .bv-message) { font-size: 5cqw; }
+html body .curtain-page .invite-additions-rsvp :is(p, label, span:not(.invite-additions-ornament)), html body .magnolia-ivory-page .invite-additions-rsvp :is(p, label) { font-family: "Cairo", sans-serif !important; font-size: 15px !important; line-height: 1.8; }
+html body .invite.bv-card .bv-parents :is(p, button) { font-size: 5.2cqw; line-height: 1.6; }
+html body .invite.bv-card :is(.bv-hosts, .bv-message, .bv-detail) { font-size: 5.1cqw; }

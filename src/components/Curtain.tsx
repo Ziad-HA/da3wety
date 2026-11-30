@@ -22,7 +22,7 @@ export function CurtainOpening(props: OpeningProps) {
 }
 
 /** شاشة دخول بفيديو: واقف على أول لقطة، والضغطة تشغله، وبعد ما يخلص تظهر الدعوة. */
-function VideoOpening({ intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
+function VideoOpening({ draft, intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
   const video = useRef<HTMLVideoElement>(null)
   const timer = useRef(0)
   const [open, setOpen] = useState(false)
@@ -48,6 +48,7 @@ function VideoOpening({ intro, onOpen, onComplete }: OpeningProps & { intro: { v
       <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onPlaying={() => { setPlaying(true); if (open) { window.clearTimeout(timer.current); timer.current = window.setTimeout(finish, 11000) } }} onWaiting={() => setPlaying(false)} onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
       <div className="curtain-invite">
         <span>أنتم مدعوون</span>
+        {draft.groom && draft.bride ? <p>{draft.occasion || "فرح"} <b>{draft.groom}</b> و <b>{draft.bride}</b></p> : null}
         <button type="button" onClick={start}>اضغط للدخول</button>
       </div>
       {open && !playing ? <p className="curtain-loading" role="status"><i aria-hidden="true" />بنفتح الدعوة…</p> : null}
