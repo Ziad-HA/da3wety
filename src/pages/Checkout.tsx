@@ -160,7 +160,7 @@ export function Checkout() {
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-2"><p className="break-all font-mono text-sm text-[#a64257]">{orderId}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(orderId); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("انسخ رقم الطلب يدويًا بالضغط المطول عليه."); } }} className="text-[11px] font-bold text-[#a64257] underline underline-offset-4">{copied ? "تم النسخ ✓" : "نسخ"}</button></div>
                   <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#ead5d9] bg-white p-3 text-sm leading-6 text-[#62464d]">
                     <input type="checkbox" checked={selfConfirmed} onChange={(event) => setSelfConfirmed(event.target.checked)} className="mt-1 h-4 w-4 accent-[#a64257]" />
-                    <span>أؤكد أنني حوّلت المبلغ بالفعل إلى الرقم الموضح، وأفهم أن التفعيل يتم فورًا بناءً على إقراري دون تحقق آلي من وصول التحويل.</span>
+                    <span>{isEnglish ? "I confirm that I have transferred the amount to the number shown. I understand the invitation will activate immediately based on my confirmation, without automatic payment verification." : "أؤكد أنني حوّلت المبلغ بالفعل إلى الرقم الموضح، وأفهم أن التفعيل يتم فورًا بناءً على إقراري دون تحقق آلي من وصول التحويل."}</span>
                   </label>
                 </div>}
               {walletsArePlaceholders ? <p className="mt-4 text-xs leading-6 text-[#9a6a45]">بيانات المحافظ الحالية تجريبية. حدّثها من src/config.ts قبل استقبال الطلبات.</p> : null}
