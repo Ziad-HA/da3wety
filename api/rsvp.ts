@@ -26,9 +26,10 @@ export default async function handler(req: Req, res: Res) {
     const note = clean(b.note, 200)
     if (!/^[a-z0-9]{6,12}$/.test(id) || name.length < 2 || phoneDigits.length < 8 || phoneDigits.length > 15 || !/^[0-9+() .-]{8,24}$/.test(phone) || typeof b.attending !== "boolean") return send(res, 400, { error: "bad_request" })
 
-    const invites = await db<InviteRow[]>(`invites?id=${eq(id)}&select=id,order_id`)
+    const invites = await db<InviteRow[]>(`invites?id=${eq(id)}&select=id,order_id,revoked_at`)
     const invite = invites[0]
     if (!invite) return send(res, 404, { error: "not_found" })
+    if ((invite as InviteRow & { revoked_at?: string | null }).revoked_at) return send(res, 410, { error: "expired" })
     const orders = await db<OrderRow[]>(`orders?id=${eq(invite.order_id)}&select=status,expires_at`)
     if (orders[0]?.status !== "paid") return send(res, 403, { error: "inactive" })
     if (!orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return send(res, 410, { error: "expired" })
