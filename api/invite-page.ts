@@ -2,6 +2,8 @@ import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
 import { param, type Req, type Res } from "./_lib/http.js"
 
 const TEMPLATES = new Set(["arch", "burgundy-velvet", "calla", "da3wety", "deco", "envelope", "garden", "garden-gate", "henna", "ink", "lace", "magnolia-ivory", "marble", "moon", "night", "nikah", "pearl", "pearl-shell", "seal", "silk", "strip"])
+/** القوالب اللي ليها فيديو عرسان: صورة الواتساب من الفيديو نفسه (مربعة). غيّر الاسم لو غيرت الصورة عشان واتساب بيحتفظ بالقديمة. */
+const COUPLE = new Set(["burgundy-velvet", "pearl-shell", "garden-gate"])
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 type Meta = { groom: string; bride: string; templateId: string; date: string; venue: string }
@@ -41,6 +43,7 @@ export default async function handler(req: Req, res: Res) {
   const names = m ? `${String(m.groom).slice(0, 40)} و${String(m.bride).slice(0, 40)}` : ""
   const id = m?.templateId
   const tpl = id && TEMPLATES.has(id) ? id : "da3wety"
+  const couple = COUPLE.has(tpl)
   const title = names ? `دعوة زفاف ${names}` : "دعوة زفاف"
   const desc = names
     ? `${names} بيدعوكم لحضور فرحهم${m?.venue ? ` في ${String(m.venue).slice(0, 60)}` : ""}. افتح الدعوة وشاركنا الفرحة ♡`
@@ -49,9 +52,9 @@ export default async function handler(req: Req, res: Res) {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(desc)}" />`,
-    `<meta property="og:image" content="${origin}/og/${tpl}.jpg" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image" content="${origin}/og/${tpl}${couple ? "-couple" : ""}.jpg" />`,
+    `<meta property="og:image:width" content="${couple ? 1080 : 1200}" />`,
+    `<meta property="og:image:height" content="${couple ? 1080 : 630}" />`,
     `<meta property="og:url" content="${esc(`${origin}/i/${code}`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ].join("\n    ")
