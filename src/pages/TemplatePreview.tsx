@@ -51,6 +51,13 @@ export function TemplatePreview() {
     }
   }, [template])
 
+  function playFailed(error: unknown) {
+    setMusicPlaying(false)
+    // التشغيل التلقائي قبل أي ضغطة ممنوع في المتصفحات: مش عطل
+    if (error instanceof DOMException && error.name === "NotAllowedError") return
+    setMusicError("مش قادرين نشغّل النشيد. جرّب زر التشغيل مرة تانية.")
+  }
+
   function playFrom75() {
     const audio = audioRef.current
     if (!audio || !draft?.musicUrl) return
@@ -72,10 +79,7 @@ export function TemplatePreview() {
     // Keep the seek tied to the metadata event when the file is not ready yet.
     if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
       seekToStart()
-      audio.play().then(() => setMusicPlaying(true)).catch(() => {
-        setMusicPlaying(false)
-        setMusicError("مش قادرين نشغّل النشيد. جرّب زر التشغيل مرة تانية.")
-      })
+      audio.play().then(() => setMusicPlaying(true)).catch(playFailed)
       return
     }
 
@@ -85,10 +89,9 @@ export function TemplatePreview() {
     }
     audio.addEventListener("loadedmetadata", onMetadata, { once: true })
     const playback = audio.play()
-    playback.then(() => setMusicPlaying(true)).catch(() => {
+    playback.then(() => setMusicPlaying(true)).catch((error) => {
       audio.removeEventListener("loadedmetadata", onMetadata)
-      setMusicPlaying(false)
-      setMusicError("مش قادرين نشغّل النشيد. جرّب زر التشغيل مرة تانية.")
+      playFailed(error)
     })
   }
 

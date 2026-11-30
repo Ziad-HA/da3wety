@@ -303,10 +303,8 @@ html body .theme-garden-gate .bv-card :is(.bv-basmala, .bv-name), .theme-garden-
 /* خريطة مصر وموقع الفرح */
 .venue-map-card{margin:1.25rem auto;padding:1rem;max-width:34rem;border:1px solid color-mix(in srgb,var(--venue-accent) 36%,transparent);border-radius:1.5rem;background:linear-gradient(145deg,color-mix(in srgb,var(--venue-accent) 8%,white),rgba(255,255,255,.88));color:var(--venue-ink);box-shadow:0 12px 32px rgba(50,35,30,.08);text-align:center}
 .venue-map-title{font-weight:800;font-size:1rem;margin:0 0 .6rem}
-.venue-egypt-map{position:relative;width:min(100%,16rem);height:16rem;margin:auto;display:grid;place-items:center}
-.venue-egypt-map svg{height:100%;width:100%;overflow:visible}
-.venue-egypt-label{position:absolute;bottom:.55rem;left:50%;transform:translateX(-50%);display:grid;gap:.12rem;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid color-mix(in srgb,var(--venue-accent) 28%,white);white-space:nowrap}
-.venue-egypt-label span{font-size:.65rem;opacity:.65}.venue-egypt-label strong{font-size:.82rem}.venue-egypt-label small{font-size:.62rem;color:var(--venue-accent)}
+.venue-egypt-map{width:min(100%,18rem);margin:auto}
+.venue-egypt-map svg{display:block;width:100%;height:auto;overflow:visible}
 .venue-map-address{font-size:.82rem;font-weight:700;margin:.5rem 0 .8rem}
 .venue-detail-map{display:block;width:100%;height:190px;border:0;border-radius:1rem}
 .venue-map-credit,.venue-map-attribution{font-size:.65rem;opacity:.65;margin:.5rem 0 0}
@@ -315,3 +313,9 @@ html body .theme-garden-gate .bv-card :is(.bv-basmala, .bv-name), .theme-garden-
 .photo-scratch-layer{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:inherit}
 .photo-scratch-placeholder{background:linear-gradient(145deg,#f8f0e4,#e4d2b5);color:#806442!important;border:1px solid #cbb28d!important;letter-spacing:.02em}
 .photo-scratch-placeholder span{font-size:2rem!important;color:#a9824f!important}
+
+/* العنوان موجود في القسم نفسه: منكررهوش جوه الفورم */
+.invite-additions-rsvp .rsvp-form > :is(h2, h2 + p, h2 + p + p) { display: none; }
+.invite-additions-rsvp .rsvp-form > label:first-of-type { margin-top: 0; }
+.rsvp-form input[type="tel"] { direction: ltr; text-align: right; }
+.rsvp-form button.rounded-full.h-11 { min-width: 2.75rem; padding: 0; }

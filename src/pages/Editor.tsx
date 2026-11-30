@@ -118,7 +118,7 @@ export function Editor() {
   }
 
   return (
-    <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="relative isolate mx-auto max-w-6xl overflow-hidden px-4 py-8 pb-28 lg:py-12">
+    <main id="main" dir={isEnglish ? "ltr" : "rtl"} className="relative isolate mx-auto max-w-6xl overflow-clip px-4 py-8 pb-28 lg:py-12">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full bg-[#f8e3e8]/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-96 -z-10 h-72 w-72 rounded-full bg-[#f5eadb]/55 blur-3xl" />
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -205,7 +205,7 @@ export function Editor() {
             </label>
           </div>
 
-          <div className="mt-4 rounded-[22px] border border-[#f1e0e4] bg-[linear-gradient(145deg,#fff8f8_0%,#fffdfb_100%)] p-4 md:p-5">
+          {step === 2 ? null : <div className="mt-4 rounded-[22px] border border-[#f1e0e4] bg-[linear-gradient(145deg,#fff8f8_0%,#fffdfb_100%)] p-4 md:p-5">
             <h3 className="font-bold text-[#4a2d33]">{isEnglish ? "Basic details" : "البيانات الأساسية"}</h3>
             <p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? (step === 0 ? "Enter the names exactly as you want them to appear." : step === 1 ? "Choose the date and enter the venue." : "Everything here is optional — skip anything you don’t need.") : (step === 0 ? "اكتب اسم العريس والعروسة زي ما تحب يظهروا في الدعوة." : step === 1 ? "اختار التاريخ من التقويم واكتب اسم القاعة أو المكان." : "مش لازم تملأ أي خانة هنا. الإضافات دي اختيارية وتقدر تتخطاها.")}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -245,7 +245,7 @@ export function Editor() {
                 </label>
               ))}
             </div>
-          </div>
+          </div>}
 
           {step === 2 && template.id !== "garden-classic" ? (
             <section className="mt-5 rounded-[26px] border-2 border-[#d98b9b] bg-gradient-to-br from-[#fff5f6] via-white to-[#fff0f2] p-4 shadow-[0_8px_28px_rgba(166,66,87,0.12)]">
