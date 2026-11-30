@@ -55,16 +55,20 @@ export function Admin() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  async function act(id: string, action: "approve" | "verify" | "reject") {
-    const message = action === "reject"
-      ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
-      : action === "verify"
-        ? "أكدت وصول الـ 300 جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع."
-        : "هل راجعت التحويل واتأكدت إن الـ 300 جنيه وصلوا فعلًا؟"
+  async function act(id: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) {
+    const message = action === "revoke_invite"
+      ? "متأكد إنك عايز تلغي الدعوة دي تحديدًا؟ رابطها هيتوقف فورًا، والطلب نفسه هيفضل كما هو."
+      : action === "restore_invite"
+        ? "إعادة تفعيل الدعوة وإتاحة رابطها مرة تانية؟"
+        : action === "reject"
+          ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
+          : action === "verify"
+            ? "أكدت وصول الـ 300 جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع."
+            : "هل راجعت التحويل واتأكدت إن الـ 300 جنيه وصلوا فعلًا؟"
     if (!window.confirm(message)) return
-    setBusy(id)
+    setBusy(inviteId ? `invite-${inviteId}` : id)
     setError("")
-    const r = await adminAct(key, id, action)
+    const r = await adminAct(key, id, action, inviteId)
     setBusy("")
     if (!r.ok) { setError(r.status === 409 ? "الطلب اتغير بالفعل أو لم يعد قابلًا لهذا الإجراء. حدّث القائمة." : "فشلت العملية. جرّب تحديث القائمة."); return }
     await load()
@@ -168,7 +172,11 @@ export function Admin() {
                   {o.refNo === "customer-confirmed" ? <p className="mt-3 rounded-xl bg-[#fff9ed] px-3 py-2 text-xs leading-6 text-[#795a2d]">العميل أكد إنه حوّل، لكن ده مش إثبات لوصول الفلوس. راجع محفظتك قبل اعتماد الطلب.</p> : null}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" onClick={() => void copyLink(o.id, o.ownerToken)} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك لوحة العميل ✓" : "نسخ لينك لوحة العميل"}</button>
-                    {o.invites.map((invite) => <button key={invite.id} type="button" onClick={() => { void navigator.clipboard.writeText(`${window.location.origin}/i/${invite.id}`).then(() => setCopied(`invite-${o.id}`)).catch(() => window.prompt("انسخ لينك الدعوة", `${window.location.origin}/i/${invite.id}`)) }} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === `invite-${o.id}` ? "تم نسخ لينك الدعوة ✓" : "نسخ لينك الدعوة"}</button>)}
+                    {o.invites.map((invite) => <div key={invite.id} className="flex flex-wrap items-center gap-2">
+                      <span className={`rounded-full px-2 py-1 text-[11px] font-bold ${invite.revokedAt ? "bg-red-50 text-red-800" : "bg-[#edf7ef] text-[#38764a]"}`}>{invite.revokedAt ? "الدعوة ملغاة" : "الدعوة نشطة"}</span>
+                      {!invite.revokedAt ? <button type="button" onClick={() => { void navigator.clipboard.writeText(`${window.location.origin}/i/${invite.id}`).then(() => setCopied(`invite-${invite.id}`)).catch(() => window.prompt("انسخ لينك الدعوة", `${window.location.origin}/i/${invite.id}`)) }} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === `invite-${invite.id}` ? "تم نسخ لينك الدعوة ✓" : "نسخ لينك الدعوة"}</button> : null}
+                      <button type="button" disabled={busy === `invite-${invite.id}`} onClick={() => void act(o.id, invite.revokedAt ? "restore_invite" : "revoke_invite", invite.id)} className={`min-h-9 rounded-full px-4 text-xs font-bold disabled:opacity-50 ${invite.revokedAt ? "border border-[#08745d] text-[#08745d]" : "border border-red-200 text-red-800"}`}>{busy === `invite-${invite.id}` ? "..." : invite.revokedAt ? "إعادة تفعيل الدعوة" : "إلغاء هذه الدعوة"}</button>
+                    </div>)}
                     {o.status === "pending" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "approve")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد وصول التحويل وتفعيل"}</button> : null}
                     {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد استلام الـ 300 جنيه"}</button> : null}
                     {unverified ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "reject")} className="min-h-9 rounded-full border border-red-200 px-4 text-xs font-bold text-red-800 disabled:opacity-50">{busy === o.id ? "..." : "إلغاء الطلب وتعطيل الدعوة"}</button> : null}
