@@ -7,7 +7,7 @@ export default async function handler(req: Req, res: Res) {
   if (!dbReady()) return send(res, 503, { error: "db_unavailable" })
   const key = process.env.ADMIN_KEY ?? ""
   if (limited(`admin:${clientIp(req)}`, 60, 600_000)) return send(res, 429, { error: "slow_down" })
-  if (key.length < 12 || !safeEqual(header(req, "x-admin-key"), key)) return send(res, 401, { error: "unauthorized" })
+  if (key.length < 6 || !safeEqual(header(req, "x-admin-key"), key)) return send(res, 401, { error: "unauthorized" })
   try {
     if (req.method === "GET") {
       const orders = await db<OrderRow[]>("orders?select=*&order=created_at.desc&limit=100")
