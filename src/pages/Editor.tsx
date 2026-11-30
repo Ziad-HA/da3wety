@@ -176,7 +176,7 @@ export function Editor() {
             <div><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Live preview" : "معاينة حية"}</p><p className="mt-0.5 text-[11px] text-[#9a8187]">{isEnglish ? "Your changes appear here" : "كل تعديل هيظهر هنا"}</p></div>
             <span className="rounded-full bg-[#fff0f2] px-3 py-1.5 text-[11px] font-bold text-[#a64257]">{isEnglish ? "LIVE ✦" : "مباشر ✦"}</span>
           </div>
-          <div className="relative mx-auto w-[min(100%,300px)] sm:w-[min(100%,330px)]">
+          <div className="relative mx-auto w-full max-w-[390px]">
             {template.layout === "site" ? <a href={`/preview/${template.id}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
             <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={isEnglish} /> : <Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} />}</PhonePreview>
           </div>
