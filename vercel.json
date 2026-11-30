@@ -38,5 +38,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/og-image.ts": {
+      "includeFiles": "api/{_og,_fonts}/**"
+    }
+  }
 }
