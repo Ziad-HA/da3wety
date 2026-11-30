@@ -12,6 +12,8 @@ export async function metaFor(code: string): Promise<Meta | null> {
       const invites = await db<InviteRow[]>(`invites?id=${eq(code)}&select=*`)
       const invite = invites[0]
       if (!invite) return null
+      // الدعوة الملغاة من لوحة التحكم ماتظهرش أساميها في المعاينة أو الفيديو
+      if ((invite as InviteRow & { revoked_at?: string | null }).revoked_at) return null
       const orders = await db<OrderRow[]>(`orders?id=${eq(invite.order_id)}&select=status,expires_at`)
       if (orders[0]?.status !== "paid" || !orders[0].expires_at || Date.parse(orders[0].expires_at) <= Date.now()) return null
       return invite.draft as Meta

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { IconBank, IconWallet } from "../components/Icons"
@@ -31,6 +31,8 @@ export function Checkout() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [copied, setCopied] = useState(false)
+  // بعد ما الطلب يتسجل بنمسح المسودة، فلازم مانرجعش العميل للتصميمات قبل ما يوصل لصفحة المشاركة
+  const donePath = useRef("")
 
   useEffect(() => { document.title = isEnglish ? "Checkout — Da3wety" : "تأكيد الطلب — دعوتي" }, [isEnglish])
   useEffect(() => {
@@ -46,6 +48,7 @@ export function Checkout() {
     fetchDashboard(token).then((r) => { if (live && r.ok && r.data.order?.status === "paid" && r.data.remaining > 0) { setPaidToken(token); setPaidPkg(r.data.order.packageId); setPaidRemaining(r.data.remaining) } })
     return () => { live = false }
   }, [])
+  if (donePath.current) return <Navigate to={donePath.current} replace />
   if (!draft || !draftReady(draft)) return <Navigate to="/templates" replace />
   const template = getTemplate(draft.templateId)!
 
@@ -63,8 +66,9 @@ export function Checkout() {
       const r = await addInvite(paidToken, draft)
       setBusy(false)
       if (!r.ok || !r.data.inviteId) { setError(r.status === 409 ? "الباقة خلصت." : "حصلت مشكلة، جرّب تاني."); return }
+      donePath.current = `/done/${r.data.inviteId}`
       clearDraft()
-      navigate(`/done/${r.data.inviteId}`)
+      navigate(donePath.current)
       return
     }
     if (dbOn) {
@@ -76,9 +80,10 @@ export function Checkout() {
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
       clearPendingOrder()
+      donePath.current = "/done/" + r.data.inviteId
       clearDraft()
       setBusy(false)
-      navigate("/done/" + r.data.inviteId)
+      navigate(donePath.current)
       return
     }
     setError("تسجيل الطلبات غير متاح مؤقتًا. مفيش أي مبلغ هيتخصم، حاول تاني بعد شوية أو تواصل معانا.")

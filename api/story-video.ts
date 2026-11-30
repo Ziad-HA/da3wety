@@ -107,7 +107,7 @@ export async function buildStory(story: Story): Promise<Buffer> {
 /** فيديو الستوري الكامل: الانترو ثم العروسين بالأسامي ثم التفاصيل. ?code=<كود دعوة متفعلة>  أو  ?demo=<اسم القالب> بأسامي تجريبية ثابتة. */
 export default async function handler(req: Req, res: Res) {
   if (req.method !== "GET") return send(res, 405, { error: "method" })
-  if (limited(`story:${clientIp(req)}`, 10, 3600_000)) return send(res, 429, { error: "slow_down" })
+  if (limited(`story:${clientIp(req)}:${param(req, "code") || param(req, "demo")}`, 12, 3600_000) || limited(`story:${clientIp(req)}`, 60, 3600_000)) return send(res, 429, { error: "slow_down" })
   const demo = param(req, "demo")
   const meta = demo
     ? { groom: "محمد", bride: "ليلى", templateId: demo, date: "2027-01-15", time: "19:00", venue: "قاعة الماسة", city: "الإسكندرية", musicUrl: "" }

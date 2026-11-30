@@ -9,6 +9,13 @@ export function StoryVideo({ code, en = false, onFail }: { code: string; en?: bo
   const alive = useRef(true)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
+  // بنبدأ التجهيز أول ما الصفحة تفتح، إلا لو العميل مفعّل توفير البيانات
+  const started = useRef(false)
+  useEffect(() => {
+    if (started.current || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
+    started.current = true
+    void prepare()
+  }, [])
 
   async function prepare() {
     setBusy(true)
@@ -33,7 +40,7 @@ export function StoryVideo({ code, en = false, onFail }: { code: string; en?: bo
   if (url && file) {
     return (
       <div className="grid gap-3">
-        <video className="story-video" src={url} controls playsInline autoPlay muted loop />
+        <video className="story-video" src={url} controls playsInline preload="metadata" />
         {canShare ? (
           <button type="button" className="btn-gold w-full" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>
             {en ? "Share to status / story ✨" : "شارك على ستوري واتساب أو انستا ✨"}

@@ -62,7 +62,7 @@ export function Auth() {
       <section className="w-full max-w-[460px] overflow-hidden rounded-[32px] border border-white/90 bg-white/90 shadow-[0_24px_80px_rgba(91,43,57,.12)] backdrop-blur">
         <div className="px-6 pb-7 pt-9 text-center sm:px-10 sm:pt-11">
           <div className="mx-auto grid h-[76px] w-[76px] place-items-center rounded-[25px] border border-[#f3dce2] bg-[linear-gradient(145deg,#fff7f8,#fff0f2)] shadow-[0_8px_24px_rgba(184,50,80,.10)]">
-            <img src="/logo%20da3wety.jpg" alt="دعوتي" className="h-14 w-14 rounded-2xl object-contain" />
+            <img src="/logo-192.jpg" alt="دعوتي" className="h-14 w-14 rounded-2xl object-contain" />
           </div>
           <p className="mt-5 text-[10px] font-extrabold tracking-[.28em] text-[#b46b7a]">DA3WETY · YOUR SPECIAL DAY</p>
           <h1 className="mt-3 font-display text-[30px] font-bold leading-tight text-[#482a32] sm:text-[34px]">
