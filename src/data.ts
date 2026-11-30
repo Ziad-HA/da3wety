@@ -79,7 +79,7 @@ export const templates: Template[] = [
   },
   {
     id: "magnolia-ivory",
-    name: "Magnolia Ivory",
+    name: "ظرف الماجنوليا",
     blurb: "ظرف عاجي ملكي بنقوش زهور المجنوليا البارزة وختم ذهبي",
     category: "فرح",
     isNew: true,

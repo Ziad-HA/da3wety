@@ -19,6 +19,7 @@ import { draftFor, getTemplate } from "../data"
 import { isLight } from "../lib/color"
 import { clearDraft, readDraft } from "../lib/storage"
 import { useLanguage } from "../lib/language"
+import { site } from "../config"
 
 export function TemplatePreview() {
   const { isEnglish, toggleLanguage } = useLanguage()
@@ -359,14 +360,24 @@ export function TemplatePreview() {
               {introStep === 3 || introSkipped ? "ابدأ التعديل واكتب بيانات مناسبتك" : "افتح الدعوة وشوفها كاملة قبل ما تبدأ"}
             </p>
           </div>
+          <div className="flex w-full shrink-0 gap-2 sm:w-auto">
           <button
             type="button"
             onClick={handleStartEditing}
-            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#b83b50] px-5 py-2.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#a12f43] active:scale-[.98] sm:w-auto"
+            className="inline-flex min-h-11 flex-1 shrink-0 items-center justify-center gap-2 rounded-full bg-[#b83b50] px-4 py-2.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#a12f43] active:scale-[.98]"
           >
             <span>ابدأ التعديل الآن</span>
             <span aria-hidden="true">←</span>
           </button>
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`عايز أطلب دعوة بتصميم "${template.name}"`)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#117a52] px-4 py-2.5 text-sm font-extrabold text-white shadow-md active:scale-[.98]"
+          >
+            {isEnglish ? "WhatsApp" : "اطلب على واتساب"}
+          </a>
+          </div>
         </div>
       </aside>
     </div>

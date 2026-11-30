@@ -26,6 +26,7 @@ function VideoOpening({ intro, onOpen, onComplete }: OpeningProps & { intro: { v
   const video = useRef<HTMLVideoElement>(null)
   const timer = useRef(0)
   const [open, setOpen] = useState(false)
+  const [playing, setPlaying] = useState(false)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   function finish() {
@@ -43,12 +44,13 @@ function VideoOpening({ intro, onOpen, onComplete }: OpeningProps & { intro: { v
   }
 
   return (
-    <main className={`curtain-screen video-opening${open ? " is-open" : ""}`} dir="rtl" lang="ar">
-      <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
+    <main className={`curtain-screen video-opening${open && playing ? " is-open" : ""}`} dir="rtl" lang="ar">
+      <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onPlaying={() => { setPlaying(true); if (open) { window.clearTimeout(timer.current); timer.current = window.setTimeout(finish, 11000) } }} onWaiting={() => setPlaying(false)} onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
       <div className="curtain-invite">
         <span>أنتم مدعوون</span>
         <button type="button" onClick={start}>اضغط للدخول</button>
       </div>
+      {open && !playing ? <p className="curtain-loading" role="status"><i aria-hidden="true" />بنفتح الدعوة…</p> : null}
     </main>
   )
 }
@@ -124,6 +126,15 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
           ) : null}
         </footer>
       ) : null}
+      <button
+        type="button"
+        className="curtain-scroll"
+        aria-label={en ? "Scroll down" : "انزل لتحت"}
+        onClick={(event) => event.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: "smooth" })}
+      >
+        <span>{en ? "Scroll down" : "اسحب لتحت"}</span>
+        <i aria-hidden="true">⌄</i>
+      </button>
     </section>
   )
 }

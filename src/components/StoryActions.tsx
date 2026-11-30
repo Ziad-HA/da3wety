@@ -5,7 +5,7 @@ import { mapLink } from "../lib/maps"
 import type { InviteDraft } from "../types"
 import { Invitation } from "./Invitation"
 
-export function StoryActions({ draft, code, language = "ar" }: { draft: InviteDraft; code: string; language?: "ar" | "en" }) {
+export function StoryActions({ draft, code, language = "ar", storyOnly = false }: { draft: InviteDraft; code: string; language?: "ar" | "en"; storyOnly?: boolean }) {
   const en = language === "en"
   const sheet = useRef<HTMLDivElement>(null)
   const [busy, setBusy] = useState(false)
@@ -53,12 +53,15 @@ export function StoryActions({ draft, code, language = "ar" }: { draft: InviteDr
       <button type="button" className="btn-gold w-full" onClick={save} disabled={busy}>
         {busy ? (en ? "Preparing image..." : "بنجهّز الصورة...") : (en ? "Download invitation story" : "حمّل ستوري واتساب")}
       </button>
+      {/* في صفحة الضيف المشاركة والخريطة موجودين فوق، فمبنكررهمش */}
+      {storyOnly ? null : <>
       <button type="button" className="btn-dark w-full" onClick={share}>
         {copied ? (en ? "Link copied" : "اللينك اتنسخ") : (en ? "Share invitation" : "ابعت الدعوة")}
       </button>
       <a className="btn-ghost w-full" href={mapHref} target="_blank" rel="noreferrer">
         {en ? "Open venue map" : "افتح المكان على الخريطة"}
       </a>
+      </>}
       {error ? (
         <p className="text-sm text-red-800" role="alert">
           {error}

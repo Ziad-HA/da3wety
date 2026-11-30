@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
+import { MadeWith } from "../components/MadeWith"
 import { VenueMap } from "../components/VenueMap"
 import { PhotoMoments } from "../components/PhotoMoments"
 import { Invitation } from "../components/Invitation"
@@ -192,9 +193,9 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
           <CurtainInvite draft={draft} language={language} inviteId={inviteId} guestName={guestName} shareUrl={window.location.href} />
           <div className="curtain-extra">
             {rsvpWhatsapp}
-            <StoryActions draft={draft} code={code} language={language} />
-            <Link to="/">دعوة من دعوتي</Link>
+            <StoryActions draft={draft} code={code} language={language} storyOnly />
           </div>
+          <MadeWith en={language === "en"} />
           {musicUrl ? <button type="button" onClick={toggleMusic} className="invite-music-toggle" aria-pressed={musicOn} aria-label={musicOn ? "إيقاف موسيقى الدعوة" : "تشغيل موسيقى الدعوة"}>{musicOn ? "♫" : "♪"}</button> : null}
         </main>
       </>
@@ -299,12 +300,11 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
             <a href={mapLink(draft)} target="_blank" rel="noreferrer" className="btn-ghost w-full justify-center bg-white/80">📍 افتح الموقع على الخريطة</a>
           </>}
           {rsvpLink ? <a href={rsvpLink} target="_blank" rel="noreferrer" className={`${inviteId ? "btn-ghost bg-white/80" : "btn-gold"} w-full justify-center`}>{inviteId ? "أو كلّمنا على واتساب" : "أكد حضورك على واتساب ♡"}</a> : null}
-          <div className="w-full"><StoryActions draft={draft} code={code} /></div>
-
-          <Link to="/" className="text-sm font-bold underline-offset-4 hover:underline">دعوة من دعوتي</Link>
+          <div className="w-full"><StoryActions draft={draft} code={code} language={language} storyOnly /></div>
         </> : null}
       </div>
       <InviteClosingSections palette={additionsPalette} language={language} />
+      <MadeWith en={language === "en"} />
       {!isSite && musicUrl ? <button type="button" onClick={toggleMusic} className="invite-music-toggle" aria-pressed={musicOn} aria-label={musicOn ? "إيقاف موسيقى الدعوة" : "تشغيل موسيقى الدعوة"}>{musicOn ? "♫" : "♪"}</button> : null}
     </main>
     </>
