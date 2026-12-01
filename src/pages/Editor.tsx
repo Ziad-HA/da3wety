@@ -178,7 +178,7 @@ export function Editor() {
           </div>
           <div className="relative mx-auto w-full max-w-[390px]">
             {template.layout === "site" ? <a href={`/preview/${template.id}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
-            <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={isEnglish} /> : <Invitation draft={draft} en={draft.language === "en"} activeField={active} onSelect={setActive} />}</PhonePreview>
+            <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={draft.language === "en"} /> : <Invitation draft={draft} en={draft.language === "en"} activeField={active} onSelect={setActive} />}</PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
             <span className="text-sm text-[#806b70]">{isEnglish ? "Invitation price" : "سعر الدعوة"}</span>
