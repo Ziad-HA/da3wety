@@ -126,7 +126,7 @@ export const templates: Template[] = [
   {
     id: "golden-palace",
     name: "القصر الذهبي",
-    blurb: "قوس ونجفة ذهبي على خلفية بني، مع قصتكم وصور ذكرياتكم",
+    blurb: "باب قصر بيتفتح على نجفة دهبي، مع قصتكم وصور ذكرياتكم",
     category: "فرح",
     isNew: true,
     frame: "arch",

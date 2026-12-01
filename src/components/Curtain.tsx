@@ -22,7 +22,7 @@ export function CurtainOpening(props: OpeningProps) {
 }
 
 /** شاشة دخول بفيديو: واقف على أول لقطة، والضغطة تشغله، وبعد ما يخلص تظهر الدعوة. */
-function VideoOpening({ draft, intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
+export function VideoOpening({ draft, intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
   const video = useRef<HTMLVideoElement>(null)
   const timer = useRef(0)
   const [open, setOpen] = useState(false)

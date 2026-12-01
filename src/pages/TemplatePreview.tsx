@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom"
-import { CurtainOpening, curtainThemes } from "../components/Curtain"
+import { CurtainOpening, VideoOpening, curtainThemes } from "../components/Curtain"
 import { CurtainInvite } from "../components/CurtainInvite"
 import { EstateOpening } from "../components/EstateOpening"
 import { ChateauOpening } from "../components/ChateauOpening"
 import { GardenOpening } from "../components/GardenOpening"
 import { GardenInvite } from "../components/GardenInvite"
 import { Invitation } from "../components/Invitation"
-import { PalaceInvite } from "../components/PalaceInvite"
+import { PalaceInvite, palaceIntro } from "../components/PalaceInvite"
 import { OpeningEnvelope } from "../components/OpeningEnvelope"
 import { RomanticPetals } from "../components/RomanticPetals"
 import { SiteInvite } from "../components/SiteInvite"
@@ -182,7 +182,9 @@ export function TemplatePreview() {
       {musicError ? <p role="status" className="fixed right-3 top-[58px] z-[70] max-w-[calc(100%-24px)] rounded-xl bg-black/75 px-3 py-2 text-xs font-bold text-white shadow-lg sm:right-6">{musicError}</p> : null}
 
       {/* Opening Envelope Screens */}
-      {template.id === "golden-palace" ? (
+      {template.id === "golden-palace" && introStep < 3 ? (
+        <VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
+      ) : template.id === "golden-palace" ? (
         <main className="palace-main pb-32 pt-14">
           <PalaceInvite draft={draft} language={isEnglish ? "en" : "ar"} preview shareUrl={window.location.href} />
         </main>
@@ -359,10 +361,10 @@ export function TemplatePreview() {
         <div className="mx-auto flex max-w-md flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="text-center sm:text-right">
             <p className="text-xs font-bold text-[#4a2d33]">
-              {introStep === 3 || introSkipped || template.id === "golden-palace" ? "عجبك شكل الدعوة؟" : "دي معاينة بأسماء تجريبية"}
+              {introStep === 3 || introSkipped ? "عجبك شكل الدعوة؟" : "دي معاينة بأسماء تجريبية"}
             </p>
             <p className="mt-0.5 text-[10px] text-[#806b70] sm:text-[11px]">
-              {introStep === 3 || introSkipped || template.id === "golden-palace" ? "ابدأ التعديل واكتب بيانات مناسبتك" : "افتح الدعوة وشوفها كاملة قبل ما تبدأ"}
+              {introStep === 3 || introSkipped ? "ابدأ التعديل واكتب بيانات مناسبتك" : "افتح الدعوة وشوفها كاملة قبل ما تبدأ"}
             </p>
           </div>
           <div className="flex w-full shrink-0 gap-2 sm:w-auto">

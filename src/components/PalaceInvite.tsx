@@ -8,23 +8,7 @@ import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
 
-function PalaceArt() {
-  return (
-    <svg className="palace-art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <ellipse cx="200" cy="120" rx="170" ry="150" fill="#ffbe55" opacity=".07" />
-      <ellipse cx="200" cy="120" rx="100" ry="90" fill="#ffbe55" opacity=".09" />
-      <g fill="none" stroke="#e8b45a" strokeOpacity=".22" strokeWidth="2">
-        <path d="M45 800V290C45 170 120 100 200 70C280 100 355 170 355 290V800" />
-        <path d="M65 800V296C65 192 128 128 200 98C272 128 335 192 335 296V800" />
-        <path d="M18 800V240M382 800V240M4 240H32M368 240H396" />
-        <path d="M200 0V80M150 105Q200 165 250 105M168 90Q200 130 232 90" />
-      </g>
-      <g fill="#ffd58a" fillOpacity=".7">
-        <circle cx="150" cy="102" r="4" /><circle cx="174" cy="126" r="3" /><circle cx="200" cy="138" r="5" /><circle cx="226" cy="126" r="3" /><circle cx="250" cy="102" r="4" />
-      </g>
-    </svg>
-  )
-}
+export const palaceIntro = { video: "/curtain/palace-open.mp4", poster: "/curtain/palace-closed.jpg" }
 
 const Orn = () => <div className="palace-orn" aria-hidden="true">✦</div>
 
@@ -35,11 +19,11 @@ const longDate = (date: string, en: boolean) =>
 export function PalaceHero({ draft, en = false, thumb = false }: { draft: InviteDraft; en?: boolean; thumb?: boolean }) {
   return (
     <header className={`palace-hero${thumb ? " is-thumb" : ""}`} dir={en ? "ltr" : "rtl"}>
-      <PalaceArt />
-      <div className="palace-step">
+      <img className="palace-art" src={thumb ? palaceIntro.poster : "/curtain/palace-hall.jpg"} alt="" />
+      {thumb ? null : <div className="palace-step">
         <p className="palace-kicker">{en ? "Wedding invitation" : draft.occasion === "فرح" || !draft.occasion ? "دعوة زفاف" : `دعوة ${draft.occasion}`}</p>
         <Orn />
-      </div>
+      </div>}
       {thumb ? null : <>
         <div className="palace-step">
           <h1><span>{draft.groom || (en ? "Groom" : "العريس")}</span><i>{en ? "&" : "و"}</i><span>{draft.bride || (en ? "Bride" : "العروسة")}</span></h1>
