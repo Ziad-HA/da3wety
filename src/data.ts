@@ -167,6 +167,7 @@ export function draftFor(template: Template): InviteDraft {
   const isSite = template.layout === "site"
   return {
     templateId: template.id,
+    language: "ar",
     groom: template.groom,
     bride: template.bride,
     groomFather: "",
