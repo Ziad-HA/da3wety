@@ -4986,3 +4986,14 @@ body:has(.magnolia-ivory-page) { background: #f4cbcc; }
 @media (prefers-reduced-motion: reduce) {
   .da3-orbit-track, .da3-orbit-chip { animation: none !important; }
 }
+
+/* DA3WETY — progressive, scroll-aware reveal motion */
+.site-romance .da3-site-header { animation: da3-header-arrive 700ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes da3-header-arrive { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+.site-romance main[data-motion-page="true"] { animation: da3-page-arrive 650ms ease both; }
+@keyframes da3-page-arrive { from { opacity: .72; } to { opacity: 1; } }
+.site-romance main section[data-motion-section="true"] { filter: blur(5px); transition: filter 850ms cubic-bezier(.2,.7,.2,1); }
+.site-romance main section[data-motion-section="true"].motion-visible { filter: blur(0); }
+.site-romance main [data-motion-item="true"] { opacity: 0; transform: translate3d(0,22px,0); filter: blur(3px); transition: opacity 760ms cubic-bezier(.2,.7,.2,1), transform 760ms cubic-bezier(.2,.7,.2,1), filter 760ms cubic-bezier(.2,.7,.2,1); transition-delay: var(--motion-delay,0ms); will-change: opacity,transform; }
+.site-romance main [data-motion-item="true"].motion-visible { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+@media (prefers-reduced-motion: reduce) { .site-romance .da3-site-header, .site-romance main[data-motion-page="true"], .site-romance main section[data-motion-section="true"], .site-romance main [data-motion-item="true"] { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; will-change: auto !important; } }
