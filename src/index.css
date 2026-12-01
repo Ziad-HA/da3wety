@@ -598,6 +598,8 @@ body::after {
 }
 .site-romance { position: relative; isolation: isolate; }
 .site-romance > main, .site-romance > footer { position: relative; z-index: 1; }
+.site-romance { position: relative; isolation: isolate; }
+.site-romance > main, .site-romance > footer { position: relative; z-index: 1; }
 .da3-atmosphere {
   position: fixed;
   inset: 0;
@@ -608,32 +610,22 @@ body::after {
 }
 .da3-atmosphere .da3-floating-petal {
   position: absolute;
-  top: -10vh;
-  color: rgba(177, 65, 91, .62);
+  top: -8vh;
+  color: rgba(177, 65, 91, .28);
   font-family: Georgia, serif;
   line-height: 1;
-  text-shadow: 0 1px 8px rgba(196, 104, 126, .16);
-  will-change: transform, opacity;
-  animation: da3-petal-fall var(--duration, 19s) linear infinite;
+  will-change: transform;
+  animation: da3-petal-fall var(--duration, 38s) linear infinite;
   animation-delay: var(--delay, 0s);
 }
-.da3-atmosphere .da3-floating-petal:nth-child(3n) { color: rgba(198, 145, 67, .62); }
-.da3-atmosphere .da3-floating-petal:nth-child(4n) { color: rgba(216, 112, 139, .72); }
-.da3-atmosphere .da3-floating-petal:nth-child(1) { left: 5%; --drift: 48px; --duration: 17s; --delay: -8s; font-size: 21px; }
-.da3-atmosphere .da3-floating-petal:nth-child(2) { left: 13%; --drift: -34px; --duration: 23s; --delay: -17s; font-size: 15px; }
-.da3-atmosphere .da3-floating-petal:nth-child(3) { left: 22%; --drift: 42px; --duration: 19s; --delay: -4s; font-size: 18px; }
-.da3-atmosphere .da3-floating-petal:nth-child(4) { left: 32%; --drift: -40px; --duration: 22s; --delay: -13s; font-size: 17px; }
-.da3-atmosphere .da3-floating-petal:nth-child(5) { left: 41%; --drift: 36px; --duration: 18s; --delay: -10s; font-size: 22px; }
-.da3-atmosphere .da3-floating-petal:nth-child(6) { left: 50%; --drift: -28px; --duration: 25s; --delay: -19s; font-size: 15px; }
-.da3-atmosphere .da3-floating-petal:nth-child(7) { left: 59%; --drift: 44px; --duration: 20s; --delay: -6s; font-size: 19px; }
-.da3-atmosphere .da3-floating-petal:nth-child(8) { left: 68%; --drift: -38px; --duration: 24s; --delay: -15s; font-size: 16px; }
-.da3-atmosphere .da3-floating-petal:nth-child(9) { left: 77%; --drift: 32px; --duration: 18s; --delay: -3s; font-size: 21px; }
-.da3-atmosphere .da3-floating-petal:nth-child(10) { left: 85%; --drift: -42px; --duration: 22s; --delay: -12s; font-size: 16px; }
-.da3-atmosphere .da3-floating-petal:nth-child(11) { left: 92%; --drift: 30px; --duration: 19s; --delay: -18s; font-size: 20px; }
-.da3-atmosphere .da3-floating-petal:nth-child(12) { left: 98%; --drift: -26px; --duration: 26s; --delay: -7s; font-size: 14px; }
+.da3-atmosphere .da3-floating-petal:nth-child(3n) { color: rgba(198, 145, 67, .28); }
+.da3-atmosphere .da3-floating-petal:nth-child(1) { left: 12%; --drift: 22px; --duration: 39s; --delay: -8s; font-size: 14px; }
+.da3-atmosphere .da3-floating-petal:nth-child(2) { left: 38%; --drift: -18px; --duration: 44s; --delay: -17s; font-size: 11px; }
+.da3-atmosphere .da3-floating-petal:nth-child(3) { left: 68%; --drift: 20px; --duration: 41s; --delay: -4s; font-size: 13px; }
+.da3-atmosphere .da3-floating-petal:nth-child(4) { left: 91%; --drift: -16px; --duration: 46s; --delay: -13s; font-size: 11px; }
 @media (max-width: 767px) {
-  .da3-atmosphere .da3-floating-petal:nth-child(4n) { display: none; }
-  .da3-atmosphere .da3-floating-petal { opacity: .82; }
+  .da3-atmosphere .da3-floating-petal:nth-child(2n) { display: none; }
+  .da3-atmosphere .da3-floating-petal { opacity: .7; }
   .da3-hero .da3-tool-rail {
     position: absolute !important;
     top: 50% !important;
@@ -4996,16 +4988,14 @@ body:has(.magnolia-ivory-page) { background: #f4cbcc; }
   .da3-orbit-track, .da3-orbit-chip { animation: none !important; }
 }
 
-/* DA3WETY — stronger staged motion for site pages only (never invitation pages) */
-.site-romance .da3-site-header { animation: da3-header-arrive 900ms cubic-bezier(.16,.8,.25,1) both; }
-@keyframes da3-header-arrive { from { opacity: 0; transform: translate3d(0,-24px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
-.site-romance main[data-motion-page="true"] { animation: da3-page-arrive 820ms ease both; }
-@keyframes da3-page-arrive { from { opacity: .78; } to { opacity: 1; } }
-/* Let each section surface appear first; its content follows in a visible sequence. */
-.site-romance main section[data-motion-section="true"], .site-romance footer[data-motion-section="true"] { opacity: 0; filter: none; transition: opacity 900ms cubic-bezier(.16,.8,.25,1); }
+/* DA3WETY — subtle staged motion for site pages only (never invitation pages) */
+.site-romance .da3-site-header { animation: da3-header-arrive 420ms ease-out both; }
+@keyframes da3-header-arrive { from { opacity: .88; transform: translate3d(0,-7px,0); } to { opacity: 1; transform: none; } }
+.site-romance main[data-motion-page="true"] { animation: da3-page-arrive 320ms ease-out both; }
+@keyframes da3-page-arrive { from { opacity: .94; } to { opacity: 1; } }
+.site-romance main section[data-motion-section="true"], .site-romance footer[data-motion-section="true"] { opacity: 0; transition: opacity 360ms ease-out; }
 .site-romance main section[data-motion-section="true"].motion-visible, .site-romance footer[data-motion-section="true"].motion-visible { opacity: 1; }
-/* Clearer upward entrance, stronger blur-to-sharp finish, and deliberate stagger. */
-.site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { opacity: 0; transform: translate3d(0,38px,0); filter: blur(6px); transition: opacity 850ms cubic-bezier(.16,.8,.25,1), transform 850ms cubic-bezier(.16,.8,.25,1), filter 850ms cubic-bezier(.16,.8,.25,1); transition-delay: var(--motion-delay,0ms); will-change: opacity, transform, filter; }
-.site-romance main [data-motion-item="true"].motion-visible, .site-romance footer [data-motion-item="true"].motion-visible { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
-@media (max-width: 640px) { .site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { transform: translate3d(0,26px,0); filter: blur(4px); transition-duration: 720ms; } }
-@media (prefers-reduced-motion: reduce) { .site-romance .da3-site-header, .site-romance main[data-motion-page="true"], .site-romance main section[data-motion-section="true"], .site-romance footer[data-motion-section="true"], .site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; will-change: auto !important; } }
+.site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { opacity: 0; transform: translate3d(0,9px,0); filter: none; transition: opacity 360ms ease-out, transform 360ms ease-out; transition-delay: var(--motion-delay,0ms); }
+.site-romance main [data-motion-item="true"].motion-visible, .site-romance footer [data-motion-item="true"].motion-visible { opacity: 1; transform: none; }
+@media (max-width: 640px) { .site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { transform: translate3d(0,6px,0); transition-duration: 300ms; } }
+@media (prefers-reduced-motion: reduce) { .site-romance .da3-site-header, .site-romance main[data-motion-page="true"], .site-romance main section[data-motion-section="true"], .site-romance footer[data-motion-section="true"], .site-romance main [data-motion-item="true"], .site-romance footer [data-motion-item="true"] { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; } }
