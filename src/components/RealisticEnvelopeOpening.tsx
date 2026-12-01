@@ -35,6 +35,7 @@ export function RealisticEnvelopeOpening({
   onOpen,
   onComplete,
   onSkip,
+  en = false,
 }: Props) {
   const [phase, setPhase] = useState<"closed" | "opening" | "rising" | "done">("closed")
   const config = themeData[themeId]
@@ -119,7 +120,7 @@ export function RealisticEnvelopeOpening({
               {phase === "closed" && (
                 <>
                   <span className="real-env-seal-glow" />
-                  <span className="real-env-seal-label">اضغط لفتح الدعوة ✦</span>
+                  <span className="real-env-seal-label">{en ? "Tap to open your invitation ✦" : "اضغط لفتح الدعوة ✦"}</span>
                 </>
               )}
             </button>
