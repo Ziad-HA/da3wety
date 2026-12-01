@@ -52,15 +52,15 @@ export function SiteChrome() {
             child instanceof HTMLElement && child.getAttribute("aria-hidden") !== "true"
           )
           content.forEach((child, index) => {
-            observe(child, 720 + Math.min(index * 150, 300))
+            observe(child, 90 + Math.min(index * 45, 90))
             child.querySelectorAll<HTMLElement>(":scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > a, :scope > button, :scope > img, :scope > ul, :scope > div").forEach((item, itemIndex) => {
-              observe(item, 900 + Math.min(index * 150 + itemIndex * 130, 560))
+              observe(item, 140 + Math.min(index * 45 + itemIndex * 35, 120))
             })
           })
         })
         Array.from(main.children).forEach((child, index) => {
           if (!(child instanceof HTMLElement) || child.tagName === "SECTION") return
-          observe(child, 250 + index * 120)
+          observe(child, 80 + index * 45)
         })
       })
 
@@ -68,7 +68,7 @@ export function SiteChrome() {
       if (footer && !footer.dataset.motionSection) {
         footer.dataset.motionSection = "true"
         revealObserver.observe(footer)
-        Array.from(footer.querySelectorAll<HTMLElement>(":scope > div > div > div")).forEach((item, index) => observe(item, 650 + index * 130))
+        Array.from(footer.querySelectorAll<HTMLElement>(":scope > div > div > div")).forEach((item, index) => observe(item, 100 + index * 45))
       }
     }
 
@@ -101,14 +101,6 @@ function RomanticAtmosphere() {
       <span className="da3-floating-petal">✿</span>
       <span className="da3-floating-petal">✽</span>
       <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">✾</span>
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✽</span>
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✾</span>
-      <span className="da3-floating-petal">✽</span>
     </div>
   )
 }
