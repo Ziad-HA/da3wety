@@ -16,7 +16,8 @@ const links = (en: boolean) => [
 export function SiteChrome() {
   const { pathname } = useLocation()
   const { isEnglish } = useLanguage()
-  const showAtmosphere = !/^\/(editor|checkout|done)(\/|$)/.test(pathname)
+  // Falling petals on every site route, excluding public invitation and preview pages.
+  const showAtmosphere = !/^\/(i|preview)(\/|$)/.test(pathname)
 
   // Site-wide staged reveals. Public invitation pages live outside SiteChrome.
   useEffect(() => {
@@ -96,12 +97,18 @@ export function SiteChrome() {
 function RomanticAtmosphere() {
   return (
     <div className="da3-atmosphere" aria-hidden="true">
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">♡</span>
-      <span className="da3-floating-petal">✧</span>
       <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">♡</span>
       <span className="da3-floating-petal">✿</span>
+      <span className="da3-floating-petal">✽</span>
+      <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✿</span>
+      <span className="da3-floating-petal">✾</span>
+      <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✽</span>
+      <span className="da3-floating-petal">✿</span>
+      <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✾</span>
+      <span className="da3-floating-petal">✽</span>
     </div>
   )
 }
