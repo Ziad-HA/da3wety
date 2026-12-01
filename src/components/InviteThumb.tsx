@@ -4,6 +4,7 @@ import { ChateauCard } from "./ChateauCard"
 import { CurtainThumb, curtainThemes } from "./Curtain"
 import { EstateCard } from "./EstateCard"
 import { Invitation } from "./Invitation"
+import { PalaceHero } from "./PalaceInvite"
 
 const BASE_W = 360
 const BASE_H = 640
@@ -59,6 +60,16 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <Invitation draft={previewDraft} />
+        </div>
+      </div>
+    )
+  }
+
+  if (draft.templateId === "golden-palace") {
+    return (
+      <div ref={box} className="invite-thumb">
+        <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
+          <PalaceHero draft={previewDraft} thumb />
         </div>
       </div>
     )

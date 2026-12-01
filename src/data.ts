@@ -123,6 +123,21 @@ export const templates: Template[] = [
     vars: { paper: "#FBF8EF", ink: "#2F4232", gold: "#A8894A", soft: "#66735F", shell: "#E8EBDD" },
     envelope: { body: ["#E8EBDD", "#C9D0B8"], flap: ["#F3F4EA", "#DCE1CE"], liner: "#F3F4EA", linerPattern: "plain", seal: "#A8894A", sealKind: "initials", flapShape: "deep" },
   },
+  {
+    id: "golden-palace",
+    name: "القصر الذهبي",
+    blurb: "قوس ونجفة ذهبي على خلفية بني، مع قصتكم وصور ذكرياتكم",
+    category: "فرح",
+    isNew: true,
+    frame: "arch",
+    ornament: "seal",
+    groom: "محمد",
+    bride: "سلمى",
+    venue: "قاعة القصر",
+    time: "20:00",
+    vars: { paper: "#1C120D", ink: "#F3E6D2", gold: "#E8B45A", soft: "#C9B59A", shell: "#1C120D" },
+    envelope: { body: ["#2A1A10", "#1C120D"], flap: ["#3A2518", "#2A1A10"], liner: "#1C120D", linerPattern: "plain", seal: "#E8B45A", sealKind: "initials", flapShape: "deep" },
+  },
 ]
 
 // القوالب الموجودة في الموقع حاليًا فقط.
@@ -131,6 +146,7 @@ const activeTemplateIds = new Set<TemplateId>([
   "magnolia-ivory",
   "pearl-shell",
   "garden-gate",
+  "golden-palace",
 ])
 export const activeTemplates = templates.filter((template) => activeTemplateIds.has(template.id))
 
@@ -157,7 +173,7 @@ export function draftFor(template: Template): InviteDraft {
     brideFather: "",
     occasion: template.category,
     hosts: template.id === "burgundy-velvet" ? "في ليلة يتكللها الفرح والسرور نتشرف بدعوتكم لحضور حفل زفاف" : "يتشرفان بدعوتكم",
-    message: template.id === "burgundy-velvet" ? "بحضوركم تكتمل فرحتنا" : "لمشاركتنا فرحة كتب الكتاب والزفاف",
+    message: template.id === "burgundy-velvet" ? "بحضوركم تكتمل فرحتنا" : template.id === "golden-palace" ? "ندعوكم لحضور حفل زفافنا" : "لمشاركتنا فرحة كتب الكتاب والزفاف",
     date: isSite ? "2027-10-02" : "2026-12-18",
     time: template.id === "estate" || template.id === "estate-classic" ? "15:00" : template.time,
     venue: template.venue,

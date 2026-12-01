@@ -3,6 +3,7 @@ import { getTemplate } from "../data"
 import { BurgundyCard } from "./BurgundyCard"
 import { FernCard } from "./FernCard"
 import { MagnoliaCard } from "./MagnoliaCard"
+import { PalaceHero } from "./PalaceInvite"
 import { RoyalCard } from "./RoyalCard"
 import type { FieldKey, InviteDraft, Ornament } from "../types"
 
@@ -58,6 +59,10 @@ export function Invitation({ draft, en = false, activeField, onSelect }: Props) 
         <div aria-hidden="true" style={{ marginTop: 34, color: "#b99a68", fontSize: 23 }}>❦</div>
       </article>
     )
+  }
+
+  if (template.id === "golden-palace") {
+    return <article className="invite" style={vars}><PalaceHero draft={draft} en={en} /></article>
   }
 
   if (template.id === "magnolia-ivory") {

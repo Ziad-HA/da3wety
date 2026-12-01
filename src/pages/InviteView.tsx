@@ -4,6 +4,7 @@ import { StoryActions } from "../components/StoryActions"
 import { MadeWith } from "../components/MadeWith"
 import { VenueMap } from "../components/VenueMap"
 import { PhotoMoments } from "../components/PhotoMoments"
+import { PalaceInvite } from "../components/PalaceInvite"
 import { Invitation } from "../components/Invitation"
 import { getTemplate } from "../data"
 import { isLight } from "../lib/color"
@@ -133,6 +134,21 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
       : { paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }
 
   const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= MUSIC_END_SECONDS) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} /> : null
+
+  // القصر الذهبي مفيهوش ظرف: الموسيقى بتبدأ مع أول لمسة
+  if (draft.templateId === "golden-palace") {
+    return (
+      <>
+        {audio}
+        <main className="palace-main" onPointerUp={openEnvelope} style={{ "--invite-font-ar": `"${draft.arabicFont || "Amiri"}"` } as CSSProperties}>
+          <PalaceInvite draft={draft} language={language} inviteId={inviteId} guestName={guestName} shareUrl={window.location.href} />
+          {rsvpLink ? <div className="curtain-extra"><a href={rsvpLink} target="_blank" rel="noreferrer">{language === "en" ? "Confirm on WhatsApp" : "أكد حضورك على واتساب"}</a></div> : null}
+          <MadeWith en={language === "en"} />
+          {musicUrl ? <button type="button" onClick={toggleMusic} onPointerUp={(event) => event.stopPropagation()} className="invite-music-toggle" aria-pressed={musicOn} aria-label={musicOn ? "إيقاف موسيقى الدعوة" : "تشغيل موسيقى الدعوة"}>{musicOn ? "♫" : "♪"}</button> : null}
+        </main>
+      </>
+    )
+  }
 
   if (!introSkipped && introStep < 3) {
     if (curtainThemes[draft.templateId]) {

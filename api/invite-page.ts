@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { COUPLE, metaFor } from "./_lib/invite-meta.js"
 import { param, type Req, type Res } from "./_lib/http.js"
 
-const TEMPLATES = new Set(["arch", "burgundy-velvet", "calla", "da3wety", "deco", "envelope", "garden", "garden-gate", "henna", "ink", "lace", "magnolia-ivory", "marble", "moon", "night", "nikah", "pearl", "pearl-shell", "seal", "silk", "strip"])
+const TEMPLATES = new Set(["arch", "burgundy-velvet", "calla", "da3wety", "deco", "envelope", "garden", "garden-gate", "golden-palace", "henna", "ink", "lace", "magnolia-ivory", "marble", "moon", "night", "nikah", "pearl", "pearl-shell", "seal", "silk", "strip"])
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 /** بيرجّع index.html بنفس محتواه + وسوم المعاينة (og) الخاصة بالدعوة، عشان واتساب يبيّن شكل حلو. */

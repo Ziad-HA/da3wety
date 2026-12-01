@@ -247,7 +247,23 @@ export function Editor() {
             </div>
           </div>}
 
-          {step === 2 && template.id !== "garden-classic" ? (
+          {step === 2 && template.id === "golden-palace" ? (
+            <section className="mt-5 grid gap-4 rounded-[22px] border border-[#f0dce1] bg-white p-4">
+              <div>
+                <h3 className="text-base font-extrabold text-[#713443]">{isEnglish ? "Your story and photos" : "قصتكم وصوركم"}</h3>
+                <p className="mt-1 text-xs leading-5 text-[#806b70]">{isEnglish ? "All optional. Empty sections are hidden." : "كله اختياري، والقسم الفاضي مش بيظهر في الدعوة."}</p>
+              </div>
+              <label className="field"><span>{isEnglish ? "Our story" : "قصتنا"}</span><textarea rows={3} maxLength={300} value={draft.story} onChange={(event) => update({ story: event.target.value })} /></label>
+              <MediaUploadField label={isEnglish ? "Bride’s childhood photo" : "صورة العروسة وهي صغيرة"} kind="image" value={draft.photoOne} onChange={(url) => update({ photoOne: url })} />
+              <MediaUploadField label={isEnglish ? "Groom’s childhood photo" : "صورة العريس وهو صغير"} kind="image" value={draft.photoTwo} onChange={(url) => update({ photoTwo: url })} />
+              {Array.from({ length: Math.min(4, draft.gallery.split(/\s+/).filter(Boolean).length + 1) }, (_, index) => {
+                const shots = draft.gallery.split(/\s+/).filter(Boolean)
+                return <MediaUploadField key={index} label={isEnglish ? `Memory photo ${index + 1}` : `صورة ذكريات ${index + 1}`} kind="image" value={shots[index] ?? ""} onChange={(url) => { const next = [...shots]; next[index] = url; update({ gallery: next.filter(Boolean).join("\n") }) }} />
+              })}
+            </section>
+          ) : null}
+
+          {step === 2 && template.id !== "garden-classic" && template.id !== "golden-palace" ? (
             <section className="mt-5 rounded-[26px] border-2 border-[#d98b9b] bg-gradient-to-br from-[#fff5f6] via-white to-[#fff0f2] p-4 shadow-[0_8px_28px_rgba(166,66,87,0.12)]">
               <div className="mb-3 flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#a64257] text-xl text-white">📷</span>

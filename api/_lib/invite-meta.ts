@@ -3,7 +3,7 @@ import { db, dbReady, eq, type InviteRow, type OrderRow } from "./db.js"
 export type Meta = { groom: string; bride: string; templateId: string; date: string; venue: string }
 
 /** القوالب اللي ليها فيديو عرسان: صورة الواتساب بتتعمل من الفيديو وعليها الأسامي (api/og-image). */
-export const COUPLE = new Set(["burgundy-velvet", "pearl-shell", "garden-gate"])
+export const COUPLE = new Set(["burgundy-velvet", "pearl-shell", "garden-gate", "golden-palace"])
 
 /** بيانات الدعوة لو متفعلة ومنتهتش، غير كده null. */
 export async function metaFor(code: string): Promise<Meta | null> {
