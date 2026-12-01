@@ -44,7 +44,7 @@ export function MagnoliaCard({ draft, vars, activeField, onSelect, en = false }:
           {text("hosts", draft.hosts || (en ? "With love, we invite you" : "بكل الحب ندعوكم"), 6.2, 26, "mag-title")}
         </div>
         <div className="mag-slot" style={at(1070)}>
-          {text("occasion", draft.occasion || (en ? "Wedding invitation" : "حفل زفاف"), 6.4, 24, "mag-title")}
+          {text("occasion", en ? (draft.occasion === "خطوبة" ? "Engagement invitation" : "Wedding invitation") : (draft.occasion || "حفل زفاف"), 6.4, 24, "mag-title")}
         </div>
 
         <div className="mag-slot" style={at(1250, 815, 360)}>{text("groom", draft.groom || (en ? "Groom" : "محمد"), 11, 6, "mag-name")}</div>
