@@ -79,6 +79,8 @@ export type Template = {
 
 export type InviteDraft = {
   templateId: TemplateId
+  /** اللغة الأساسية للدعوة المنشورة */
+  language?: "ar" | "en"
   groom: string
   bride: string
   groomFather: string
