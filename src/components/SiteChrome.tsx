@@ -18,6 +18,54 @@ export function SiteChrome() {
   const { isEnglish } = useLanguage()
   const showAtmosphere = !/^\/(editor|checkout|done)(\/|$)/.test(pathname)
 
+  // Reveal page sections first, then stage their contents one by one.
+  useEffect(() => {
+    const root = document.querySelector(".site-romance")
+    if (!root) return
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        ;(entry.target as HTMLElement).classList.add("motion-visible")
+        revealObserver.unobserve(entry.target)
+      })
+    }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" })
+    const prepare = () => {
+      root.querySelectorAll<HTMLElement>("main").forEach((main) => {
+        main.dataset.motionPage = "true"
+        main.querySelectorAll<HTMLElement>("section").forEach((section) => {
+          if (!section.dataset.motionSection) {
+            section.dataset.motionSection = "true"
+            revealObserver.observe(section)
+          }
+          Array.from(section.children).forEach((child, index) => {
+            if (!(child instanceof HTMLElement) || child.getAttribute("aria-hidden") === "true") return
+            if (!child.dataset.motionItem) {
+              child.dataset.motionItem = "true"
+              child.style.setProperty("--motion-delay", Math.min(index * 110, 330) + "ms")
+              revealObserver.observe(child)
+            }
+            child.querySelectorAll<HTMLElement>(":scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > a, :scope > button, :scope > img").forEach((item, itemIndex) => {
+              if (item.dataset.motionItem) return
+              item.dataset.motionItem = "true"
+              item.style.setProperty("--motion-delay", Math.min(index * 110 + (itemIndex + 1) * 100, 520) + "ms")
+              revealObserver.observe(item)
+            })
+          })
+        })
+        Array.from(main.children).forEach((child, index) => {
+          if (!(child instanceof HTMLElement) || child.tagName === "SECTION" || child.dataset.motionItem) return
+          child.dataset.motionItem = "true"
+          child.style.setProperty("--motion-delay", index * 100 + "ms")
+          revealObserver.observe(child)
+        })
+      })
+    }
+    prepare()
+    const mutationObserver = new MutationObserver(prepare)
+    mutationObserver.observe(root, { childList: true, subtree: true })
+    return () => { mutationObserver.disconnect(); revealObserver.disconnect() }
+  }, [pathname])
+
   return (
     <div className="site-romance" dir={isEnglish ? "ltr" : "rtl"}>
       {showAtmosphere ? <RomanticAtmosphere /> : null}
