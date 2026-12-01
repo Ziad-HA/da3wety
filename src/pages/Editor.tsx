@@ -113,7 +113,7 @@ export function Editor() {
       "Sofitel El Gezirah Hotel": "فندق سوفيتيل الجزيرة",
     }
     const next = { ...draft, language: nextLanguage } as InviteDraft
-    ;(["occasion", "hosts", "message", "city", "venue"] as const).forEach((key) => {
+    ;(["hosts", "message", "city", "venue"] as const).forEach((key) => {
       const translated = translations[next[key]]
       if (translated) next[key] = translated
     })
