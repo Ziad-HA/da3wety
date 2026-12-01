@@ -4,7 +4,7 @@ import { ChateauCard } from "./ChateauCard"
 import { CurtainThumb, curtainThemes } from "./Curtain"
 import { EstateCard } from "./EstateCard"
 import { Invitation } from "./Invitation"
-import { PalaceHero } from "./PalaceInvite"
+import { PalaceHero, palaceIntro } from "./PalaceInvite"
 
 const BASE_W = 360
 const BASE_H = 640
@@ -55,7 +55,32 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     return () => observer.disconnect()
   }, [])
 
-  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern" || draft.templateId === "magnolia-ivory") {
+  if (draft.templateId === "magnolia-ivory") {
+    return (
+      <div ref={box} className="invite-thumb">
+        <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
+          <div className="curtain-showcase-thumb magnolia-showcase-thumb" dir="rtl">
+            <div className="magnolia-showcase-inside">
+              <Invitation draft={previewDraft} />
+            </div>
+            <div className="curtain-showcase-shade" aria-hidden="true" />
+            <span className="curtain-showcase-label">الدعوة من الداخل</span>
+            <div className="curtain-showcase-intro magnolia-showcase-intro">
+              <div className="magnolia-envelope-mini" aria-label="ظرف الماجنوليا من الخارج">
+                <img className="magnolia-envelope-liner" src="/envelopes/magnolia-ivory/liner.jpg" alt="" />
+                <img className="magnolia-envelope-pocket" src="/envelopes/magnolia-ivory/pocket.webp" alt="" />
+                <img className="magnolia-envelope-flap" src="/envelopes/magnolia-ivory/flap.webp" alt="" />
+                <img className="magnolia-envelope-seal" src="/envelopes/magnolia-ivory/seal.webp" alt="" />
+              </div>
+              <span>الانترو والظرف</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (draft.templateId === "royal-blue" || draft.templateId === "emerald-fern") {
     return (
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
@@ -69,7 +94,15 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
     return (
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
-          <PalaceHero draft={previewDraft} thumb />
+          <div className="curtain-showcase-thumb palace-showcase-thumb" dir="rtl">
+            <img className="curtain-showcase-inside" src="/curtain/palace-hall.jpg" alt="شكل القصر من الداخل" />
+            <div className="curtain-showcase-shade" aria-hidden="true" />
+            <span className="curtain-showcase-label">الدعوة من الداخل</span>
+            <div className="curtain-showcase-intro">
+              <img src={palaceIntro.poster} alt="انترو القصر الذهبي" />
+              <span>الانترو</span>
+            </div>
+          </div>
         </div>
       </div>
     )
