@@ -41,13 +41,13 @@ export function SiteChrome() {
             if (!(child instanceof HTMLElement) || child.getAttribute("aria-hidden") === "true") return
             if (!child.dataset.motionItem) {
               child.dataset.motionItem = "true"
-              child.style.setProperty("--motion-delay", Math.min(index * 110, 330) + "ms")
+              child.style.setProperty("--motion-delay", 850 + Math.min(index * 120, 360) + "ms")
               revealObserver.observe(child)
             }
             child.querySelectorAll<HTMLElement>(":scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > a, :scope > button, :scope > img").forEach((item, itemIndex) => {
               if (item.dataset.motionItem) return
               item.dataset.motionItem = "true"
-              item.style.setProperty("--motion-delay", Math.min(index * 110 + (itemIndex + 1) * 100, 520) + "ms")
+              item.style.setProperty("--motion-delay", 1000 + Math.min(index * 120 + itemIndex * 120, 480) + "ms")
               revealObserver.observe(item)
             })
           })
