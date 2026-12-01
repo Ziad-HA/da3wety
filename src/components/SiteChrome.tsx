@@ -56,14 +56,8 @@ function Header() {
   return (
     <header className="da3-site-header sticky top-0 z-40 border-b border-[#f0dce1]/80 bg-[#fffdfa]/95 shadow-[0_4px_22px_rgba(74,45,51,0.035)] backdrop-blur-xl">
       <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[76px]">
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="دعوتي، الصفحة الرئيسية">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fff0f2] text-[#b83b50] ring-1 ring-[#f3dfe3] transition duration-300 group-hover:-rotate-3 group-hover:scale-105">
-            <img src="/logo-192.jpg" alt="دعوتي" className="h-9 w-9 rounded-xl object-contain" />
-          </span>
-          <span className="grid leading-none">
-            <span className="font-display text-[1.8rem] text-[#4a2d33]">دعوتي</span>
-            <span className="mt-0.5 font-latin text-[0.48rem] tracking-[0.2em] sm:mt-1 sm:text-[0.62rem] sm:tracking-[0.3em] text-[#a45b69]">{site.nameEn}</span>
-          </span>
+        <Link to="/" className="group flex shrink-0 items-center" aria-label="دعوتي، الصفحة الرئيسية">
+          <img src="/brand-logo/da3wety-lockup-horizontal.png" alt="دعوتي DA3WETY" className="h-[48px] w-[144px] object-contain transition duration-300 group-hover:scale-[1.03] sm:h-[54px] sm:w-[162px]" />
         </Link>
         <nav className="hidden items-center gap-1 rounded-full border border-[#f0dce1] bg-white/80 p-1 md:flex" aria-label={isEnglish ? "Main navigation" : "التنقل"}>
           {links(isEnglish).map((link) =>
@@ -139,14 +133,8 @@ function Footer() {
       <div className="relative mx-auto max-w-6xl px-4 pb-5 pt-7 sm:pb-7 sm:pt-16">
         <div className="grid grid-cols-2 gap-2.5 border-b border-[#efdde1] pb-4 sm:grid-cols-2 sm:gap-9 sm:pb-10 lg:grid-cols-[1.35fr_0.8fr_1.25fr_0.8fr] lg:gap-8">
           <div>
-            <Link to="/" className="inline-flex items-center gap-2 sm:gap-3" aria-label="دعوتي، الصفحة الرئيسية">
-              <span className="grid h-9 w-9 place-items-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl bg-[#fff0f2] text-[#b83b50] ring-1 ring-[#f2dce1]">
-                <img src="/logo-192.jpg" alt="دعوتي" className="h-8 w-8 rounded-lg object-contain" />
-              </span>
-              <span className="grid leading-none">
-                <span className="font-display text-xl text-[#4a2d33] sm:text-3xl">دعوتي</span>
-                <span className="mt-1 font-latin text-[0.62rem] tracking-[0.3em] text-[#a45b69]">{site.nameEn}</span>
-              </span>
+            <Link to="/" className="inline-flex items-center" aria-label="دعوتي، الصفحة الرئيسية">
+              <img src="/brand-logo/da3wety-lockup-horizontal.png" alt="دعوتي DA3WETY" className="h-12 w-36 object-contain sm:h-16 sm:w-48" />
             </Link>
             <p className="mt-2 max-w-xs text-[11px] leading-5 text-[#806b70] sm:mt-4 sm:text-sm sm:leading-7">
               {isEnglish ? "Every celebration deserves a beautiful invitation. Create yours online and share your special moment with everyone you love." : "كل فرحة وليها دعوة حلوة. صمّم دعوتك أونلاين بسهولة وشارك لحظتك مع كل اللي بتحبهم."}

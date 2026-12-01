@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldGradF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3C37A"/>
+      <stop offset="50%" stop-color="#C6A15B"/>
+      <stop offset="100%" stop-color="#9E7936"/>
+    </linearGradient>
+    <linearGradient id="roseGradF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4455D"/>
+      <stop offset="100%" stop-color="#8B293E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symmetrical Minimalist Olive/Floral Sprigs at Base -->
+  <g fill="none" stroke="url(#goldGradF)" stroke-width="3.6" stroke-linecap="round">
+    <path d="M118 378 C158 418, 206 432, 242 432"/>
+    <path d="M394 378 C354 418, 306 432, 270 432"/>
+  </g>
+  <g fill="url(#goldGradF)" opacity="0.95">
+    <path d="M152 398 C138 380, 120 380, 114 392 C128 402, 142 405, 152 398 Z"/>
+    <path d="M194 418 C182 400, 164 400, 158 410 C172 421, 184 424, 194 418 Z"/>
+    <path d="M360 398 C374 380, 392 380, 398 392 C384 402, 370 405, 360 398 Z"/>
+    <path d="M318 418 C330 400, 348 400, 354 410 C340 421, 328 424, 318 418 Z"/>
+    <path d="M256 418 L260 429 L271 433 L260 437 L256 448 L252 437 L241 433 L252 429 Z"/>
+  </g>
+
+  <!-- Emerging Arch Invitation Card -->
+  <path d="M150 220 L150 162 C150 102, 197 64, 256 64 C315 64, 362 102, 362 162 L362 220 Z"
+        fill="#FFFFFF" stroke="url(#goldGradF)" stroke-width="5"/>
+  <path d="M256 100 C261 122, 270 131, 292 136 C270 141, 261 150, 256 172 C251 150, 242 141, 220 136 C242 131, 251 122, 256 100 Z"
+        fill="url(#goldGradF)"/>
+  <line x1="204" y1="190" x2="308" y2="190" stroke="#D8BEC4" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Luxury Envelope Pocket -->
+  <rect x="106" y="186" width="300" height="190" rx="30" fill="url(#roseGradF)"/>
+  <path d="M114 202 L256 300 L398 202" fill="none" stroke="#FFECEF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+  <path d="M122 358 L208 276 M390 358 L304 276" fill="none" stroke="#FFECEF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Gold Wax Seal -->
+  <circle cx="256" cy="296" r="40" fill="url(#goldGradF)" stroke="#FFFCFA" stroke-width="5"/>
+  <circle cx="256" cy="296" r="30" fill="none" stroke="#FFF6DF" stroke-width="1.6" opacity="0.72"/>
+  <path d="M256 312 C256 312, 236 299, 236 287 C236 280.5, 241.5 276.5, 247 276.5 C251 276.5, 254.2 279, 256 282 C257.8 279, 261 276.5, 265 276.5 C270.5 276.5, 276 280.5, 276 287 C276 299, 256 312, 256 312 Z"
+        fill="#6D1E30"/>
+</svg>
