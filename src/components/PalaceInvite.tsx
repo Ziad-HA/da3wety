@@ -77,7 +77,7 @@ type Props = {
 export function PalaceInvite({ draft, language = "ar", preview = false, inviteId, guestName = "", shareUrl }: Props) {
   const en = language === "en"
   const root = useRef<HTMLDivElement>(null)
-  const gallery = draft.gallery.split(/\\s+/).filter(Boolean)
+  const gallery = draft.gallery.split(/\s+/).filter(Boolean)
   const showStory = preview || Boolean(draft.story.trim() || draft.photoOne || draft.photoTwo)
   const shots = gallery.length ? gallery : preview ? ["", ""] : []
   const story = draft.story.trim() || (preview ? "وفي يوم كتبه القدر، التقت القلوب لتبدأ حكاية عمر." : "")
