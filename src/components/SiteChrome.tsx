@@ -18,17 +18,27 @@ export function SiteChrome() {
   const { isEnglish } = useLanguage()
   const showAtmosphere = !/^\/(editor|checkout|done)(\/|$)/.test(pathname)
 
-  // Reveal page sections first, then stage their contents one by one.
+  // Site-wide staged reveals. Public invitation pages live outside SiteChrome.
   useEffect(() => {
+    if (pathname.startsWith("/i/") || pathname.startsWith("/preview/")) return
     const root = document.querySelector(".site-romance")
-    if (!root) return
+    if (!root || !("IntersectionObserver" in window)) return
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
         ;(entry.target as HTMLElement).classList.add("motion-visible")
         revealObserver.unobserve(entry.target)
       })
-    }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" })
+    }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" })
+
+    const observe = (element: HTMLElement, delay: number) => {
+      if (element.dataset.motionItem) return
+      element.dataset.motionItem = "true"
+      element.style.setProperty("--motion-delay", delay + "ms")
+      revealObserver.observe(element)
+    }
+
     const prepare = () => {
       root.querySelectorAll<HTMLElement>("main").forEach((main) => {
         main.dataset.motionPage = "true"
@@ -37,29 +47,30 @@ export function SiteChrome() {
             section.dataset.motionSection = "true"
             revealObserver.observe(section)
           }
-          Array.from(section.children).forEach((child, index) => {
-            if (!(child instanceof HTMLElement) || child.getAttribute("aria-hidden") === "true") return
-            if (!child.dataset.motionItem) {
-              child.dataset.motionItem = "true"
-              child.style.setProperty("--motion-delay", 850 + Math.min(index * 120, 360) + "ms")
-              revealObserver.observe(child)
-            }
-            child.querySelectorAll<HTMLElement>(":scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > a, :scope > button, :scope > img").forEach((item, itemIndex) => {
-              if (item.dataset.motionItem) return
-              item.dataset.motionItem = "true"
-              item.style.setProperty("--motion-delay", 1000 + Math.min(index * 120 + itemIndex * 120, 480) + "ms")
-              revealObserver.observe(item)
+          const content = Array.from(section.children).filter((child): child is HTMLElement =>
+            child instanceof HTMLElement && child.getAttribute("aria-hidden") !== "true"
+          )
+          content.forEach((child, index) => {
+            observe(child, 720 + Math.min(index * 150, 300))
+            child.querySelectorAll<HTMLElement>(":scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > a, :scope > button, :scope > img, :scope > ul, :scope > div").forEach((item, itemIndex) => {
+              observe(item, 900 + Math.min(index * 150 + itemIndex * 130, 560))
             })
           })
         })
         Array.from(main.children).forEach((child, index) => {
-          if (!(child instanceof HTMLElement) || child.tagName === "SECTION" || child.dataset.motionItem) return
-          child.dataset.motionItem = "true"
-          child.style.setProperty("--motion-delay", index * 100 + "ms")
-          revealObserver.observe(child)
+          if (!(child instanceof HTMLElement) || child.tagName === "SECTION") return
+          observe(child, 250 + index * 120)
         })
       })
+
+      const footer = root.querySelector<HTMLElement>("footer")
+      if (footer && !footer.dataset.motionSection) {
+        footer.dataset.motionSection = "true"
+        revealObserver.observe(footer)
+        Array.from(footer.querySelectorAll<HTMLElement>(":scope > div > div > div")).forEach((item, index) => observe(item, 650 + index * 130))
+      }
     }
+
     prepare()
     const mutationObserver = new MutationObserver(prepare)
     mutationObserver.observe(root, { childList: true, subtree: true })
