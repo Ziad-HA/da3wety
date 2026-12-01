@@ -4,7 +4,7 @@ import { ChateauCard } from "./ChateauCard"
 import { CurtainThumb, curtainThemes } from "./Curtain"
 import { EstateCard } from "./EstateCard"
 import { Invitation } from "./Invitation"
-import { PalaceHero, palaceIntro } from "./PalaceInvite"
+import { palaceIntro } from "./PalaceInvite"
 
 const BASE_W = 360
 const BASE_H = 640
