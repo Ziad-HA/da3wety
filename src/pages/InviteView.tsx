@@ -208,6 +208,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
       <>
         {audio}
         <main className="curtain-main">
+          <button type="button" onClick={toggleLanguage} className="fixed right-4 top-4 z-[80] rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-extrabold text-[#a64257] shadow-lg">{language === "ar" ? "EN" : "عربي"}</button>
           <CurtainInvite draft={draft} language={language} inviteId={inviteId} guestName={guestName} shareUrl={window.location.href} />
           <div className="curtain-extra">
             {rsvpWhatsapp}
