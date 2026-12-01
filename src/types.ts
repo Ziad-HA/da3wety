@@ -119,4 +119,4 @@ export type InviteDraft = {
 export type PayMethod = "vodafone" | "instapay" | "paymob"
 
 /** مفاتيح الحقول النصية بس (من غير القالب والإحداثيات) */
-export type FieldKey = Exclude<{ [K in keyof InviteDraft]: InviteDraft[K] extends string ? K : never }[keyof InviteDraft], "templateId">
+export type FieldKey = Exclude<{ [K in keyof InviteDraft]-?: NonNullable<InviteDraft[K]> extends string ? K : never }[keyof InviteDraft], "templateId">
