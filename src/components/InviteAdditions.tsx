@@ -18,6 +18,7 @@ type Props = {
 
 export function InviteAdditions({ draft, inviteId, guestName = "", language = "ar", shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
   const [notice, setNotice] = useState("")
+  const [previewAttending, setPreviewAttending] = useState(true)
   const en = language === "en"
   const url = shareUrl || (typeof window !== "undefined" ? window.location.href : "")
   const qrUrl = (() => { try { const parsed = new URL(url, window.location.origin); parsed.searchParams.delete("to"); return parsed.toString() } catch { return url } })()
@@ -85,7 +86,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
           <form className="invite-additions-preview-form" onSubmit={(event) => event.preventDefault()}>
             <label>{en ? "Name" : "الاسم"}<input disabled placeholder={en ? "Full name" : "الاسم بالكامل"} /></label>
             <label>{en ? "Phone number" : "رقم الهاتف"}<input disabled placeholder={en ? "+201xxxxxxxxx" : "01xxxxxxxxx"} /></label>
-            <div className="invite-additions-choice"><span>{en ? "I’ll attend" : "سأحضر بإذن الله"}</span><span>{en ? "I can’t attend" : "أعتذر عن الحضور"}</span></div>
+            <div className="invite-additions-choice" role="radiogroup" aria-label={en ? "Attendance response" : "تأكيد الحضور"}>{[{ value: true, label: en ? "I’ll attend" : "سأحضر بإذن الله" }, { value: false, label: en ? "I can’t attend" : "أعتذر عن الحضور" }].map((option) => <button key={String(option.value)} type="button" role="radio" aria-checked={previewAttending === option.value} onClick={() => setPreviewAttending(option.value)} className={previewAttending === option.value ? "is-selected" : ""}>{option.label}</button>)}</div>
             <label>{en ? "Number of guests" : "عدد الحضور"}<input disabled value="1" readOnly /></label>
             <label>{en ? "A message for the couple" : "رسالة للعروسين"}<textarea disabled placeholder={en ? "Write your message..." : "اكتب رسالتك هنا..."} /></label>
             <button type="button" disabled>{en ? "Send RSVP ♡" : "إرسال تأكيد الحضور ♡"}</button>
