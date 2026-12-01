@@ -77,12 +77,10 @@ type Props = {
 export function PalaceInvite({ draft, language = "ar", preview = false, inviteId, guestName = "", shareUrl }: Props) {
   const en = language === "en"
   const root = useRef<HTMLDivElement>(null)
-  const gallery = draft.gallery.split(/\s+/).filter(Boolean)
-  // من غير صور ولا قصة القسم بيختفي، والمعاينة بتوريه بأماكن فاضية
+  const gallery = draft.gallery.split(/\\s+/).filter(Boolean)
   const showStory = preview || Boolean(draft.story.trim() || draft.photoOne || draft.photoTwo)
   const shots = gallery.length ? gallery : preview ? ["", ""] : []
   const story = draft.story.trim() || (preview ? "وفي يوم كتبه القدر، التقت القلوب لتبدأ حكاية عمر." : "")
-  // المعاينة بتعرض صور تجريبية لو مفيش صور مرفوعة. دعوة العميل بتعرض صوره هو بس
   const ovals = [
     [draft.photoOne || (preview ? "/kid-girl.jpg" : ""), draft.bride],
     [draft.photoTwo || (preview ? "/kid-boy.jpg" : ""), draft.groom],
@@ -129,8 +127,21 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
       <section className="palace-sec">
         <h2>{en ? "The celebration" : "تفاصيل الحفل"}</h2><Orn />
         <div className="palace-frame palace-details">
-          {draft.hosts ? <p className="palace-gold">{draft.hosts}</p> : null}
-          {draft.groomFather || draft.brideFather ? <p>{[draft.groomFather, draft.brideFather].filter(Boolean).join(en ? " & " : " و ")}</p> : null}
+          {(draft.groomFather?.trim() || draft.brideFather?.trim()) ? (
+            <div className="palace-parents">
+              <p className="palace-gold">{en ? "With the honour of" : "يتشرف"}</p>
+              {draft.groomFather?.trim() ? <div className="palace-parent">
+                <p>{en ? "The groom’s father" : "والد العريس"}</p>
+                <p className="palace-gold">{en ? draft.groomFather : `الأستاذ / ${draft.groomFather}`}</p>
+              </div> : null}
+              {draft.groomFather?.trim() && draft.brideFather?.trim() ? <p className="palace-gold palace-parent-and">{en ? "and" : "و"}</p> : null}
+              {draft.brideFather?.trim() ? <div className="palace-parent">
+                <p>{en ? "The bride’s father" : "والد العروسة"}</p>
+                <p className="palace-gold">{en ? draft.brideFather : `الأستاذ / ${draft.brideFather}`}</p>
+              </div> : null}
+              <p className="palace-gold">{en ? "invite you to celebrate" : "بدعوتكم لحضور حفل الزفاف"}</p>
+            </div>
+          ) : draft.hosts ? <p className="palace-gold">{draft.hosts}</p> : null}
           <p>{longDate(draft.date, en)}</p>
           {time ? <p className="palace-gold">{en ? time : `الساعة ${time}`}</p> : null}
           <hr />
