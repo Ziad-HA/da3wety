@@ -596,35 +596,44 @@ body::after {
   0%,100% { background-position: 180% 0; }
   50% { background-position: -80% 0; }
 }
+.site-romance { position: relative; isolation: isolate; }
+.site-romance > main, .site-romance > footer { position: relative; z-index: 1; }
 .da3-atmosphere {
   position: fixed;
   inset: 0;
-  z-index: 25;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   contain: strict;
 }
 .da3-atmosphere .da3-floating-petal {
   position: absolute;
-  top: -8vh;
-  color: rgba(190, 111, 129, .34);
+  top: -10vh;
+  color: rgba(177, 65, 91, .62);
   font-family: Georgia, serif;
   line-height: 1;
+  text-shadow: 0 1px 8px rgba(196, 104, 126, .16);
   will-change: transform, opacity;
   animation: da3-petal-fall var(--duration, 19s) linear infinite;
   animation-delay: var(--delay, 0s);
 }
-.da3-atmosphere .da3-floating-petal:nth-child(2n) { color: rgba(198, 161, 91, .34); }
-.da3-atmosphere .da3-floating-petal:nth-child(3n) { color: rgba(215, 151, 164, .42); }
-.da3-atmosphere .da3-floating-petal:nth-child(1) { left: 8%; --drift: 38px; --duration: 23s; --delay: -8s; font-size: 17px; }
-.da3-atmosphere .da3-floating-petal:nth-child(2) { left: 24%; --drift: -24px; --duration: 27s; --delay: -17s; font-size: 12px; }
-.da3-atmosphere .da3-floating-petal:nth-child(3) { left: 43%; --drift: 30px; --duration: 21s; --delay: -4s; font-size: 15px; }
-.da3-atmosphere .da3-floating-petal:nth-child(4) { left: 61%; --drift: -34px; --duration: 25s; --delay: -13s; font-size: 13px; }
-.da3-atmosphere .da3-floating-petal:nth-child(5) { left: 79%; --drift: 28px; --duration: 22s; --delay: -19s; font-size: 18px; }
-.da3-atmosphere .da3-floating-petal:nth-child(6) { left: 93%; --drift: -20px; --duration: 29s; --delay: -10s; font-size: 12px; }
+.da3-atmosphere .da3-floating-petal:nth-child(3n) { color: rgba(198, 145, 67, .62); }
+.da3-atmosphere .da3-floating-petal:nth-child(4n) { color: rgba(216, 112, 139, .72); }
+.da3-atmosphere .da3-floating-petal:nth-child(1) { left: 5%; --drift: 48px; --duration: 17s; --delay: -8s; font-size: 21px; }
+.da3-atmosphere .da3-floating-petal:nth-child(2) { left: 13%; --drift: -34px; --duration: 23s; --delay: -17s; font-size: 15px; }
+.da3-atmosphere .da3-floating-petal:nth-child(3) { left: 22%; --drift: 42px; --duration: 19s; --delay: -4s; font-size: 18px; }
+.da3-atmosphere .da3-floating-petal:nth-child(4) { left: 32%; --drift: -40px; --duration: 22s; --delay: -13s; font-size: 17px; }
+.da3-atmosphere .da3-floating-petal:nth-child(5) { left: 41%; --drift: 36px; --duration: 18s; --delay: -10s; font-size: 22px; }
+.da3-atmosphere .da3-floating-petal:nth-child(6) { left: 50%; --drift: -28px; --duration: 25s; --delay: -19s; font-size: 15px; }
+.da3-atmosphere .da3-floating-petal:nth-child(7) { left: 59%; --drift: 44px; --duration: 20s; --delay: -6s; font-size: 19px; }
+.da3-atmosphere .da3-floating-petal:nth-child(8) { left: 68%; --drift: -38px; --duration: 24s; --delay: -15s; font-size: 16px; }
+.da3-atmosphere .da3-floating-petal:nth-child(9) { left: 77%; --drift: 32px; --duration: 18s; --delay: -3s; font-size: 21px; }
+.da3-atmosphere .da3-floating-petal:nth-child(10) { left: 85%; --drift: -42px; --duration: 22s; --delay: -12s; font-size: 16px; }
+.da3-atmosphere .da3-floating-petal:nth-child(11) { left: 92%; --drift: 30px; --duration: 19s; --delay: -18s; font-size: 20px; }
+.da3-atmosphere .da3-floating-petal:nth-child(12) { left: 98%; --drift: -26px; --duration: 26s; --delay: -7s; font-size: 14px; }
 @media (max-width: 767px) {
-  .da3-atmosphere .da3-floating-petal:nth-child(2n) { display: none; }
-  .da3-atmosphere .da3-floating-petal { opacity: .65; }
+  .da3-atmosphere .da3-floating-petal:nth-child(4n) { display: none; }
+  .da3-atmosphere .da3-floating-petal { opacity: .82; }
   .da3-hero .da3-tool-rail {
     position: absolute !important;
     top: 50% !important;
