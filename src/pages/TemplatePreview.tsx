@@ -183,18 +183,19 @@ export function TemplatePreview() {
 
       {/* Opening Envelope Screens */}
       {template.id === "golden-palace" && introStep < 3 ? (
-        <VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
+        <VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={draft.language === "en" || isEnglish} />
       ) : template.id === "golden-palace" ? (
         <main className="palace-main pb-32 pt-14">
           <PalaceInvite draft={draft} language={isEnglish ? "en" : "ar"} preview shareUrl={window.location.href} />
         </main>
       ) : !introSkipped && introStep < 3 && curtainThemes[template.id] ? (
-        <CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} />
+        <CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={draft.language === "en" || isEnglish} />
       ) : !introSkipped && introStep < 3 && (template.id === "royal-blue" || template.id === "emerald-fern" || template.id === "magnolia-ivory") ? (
         <RealisticEnvelopeOpening
           themeId={template.id}
           draft={draft}
           template={template}
+          en={draft.language === "en" || isEnglish}
           onOpen={openEnvelope}
           onComplete={() => setIntroStep(3)}
           onSkip={() => {
