@@ -82,6 +82,46 @@ export function Editor() {
     setError("")
   }
 
+  function changeInvitationLanguage(nextLanguage: "ar" | "en") {
+    const translations: Record<string, string> = nextLanguage === "en" ? {
+      "فرح": "Wedding",
+      "خطوبة": "Engagement",
+      "يتشرفان بدعوتكم": "Together with their families, they invite you.",
+      "في ليلة يتكللها الفرح والسرور نتشرف بدعوتكم لحضور حفل زفاف": "Together with our families, we invite you to celebrate our wedding.",
+      "بحضوركم تكتمل فرحتنا": "Your presence completes our joy.",
+      "ندعوكم لحضور حفل زفافنا": "We invite you to celebrate our wedding.",
+      "لمشاركتنا فرحة كتب الكتاب والزفاف": "Join us as we celebrate our special day.",
+      "القاهرة": "Cairo",
+      "قصر محمد علي": "Mohamed Ali Palace",
+      "قاعة القصر": "The Palace Hall",
+      "قاعة على البحر": "Seaside Hall",
+      "جنينة الاحتفالات": "Celebration Garden",
+      "فندق سوفيتيل الجزيرة": "Sofitel El Gezirah Hotel",
+    } : {
+      "Wedding": "فرح",
+      "Engagement": "خطوبة",
+      "Together with their families, they invite you.": "يتشرفان بدعوتكم",
+      "Together with our families, we invite you to celebrate our wedding.": "في ليلة يتكللها الفرح والسرور نتشرف بدعوتكم لحضور حفل زفاف",
+      "Your presence completes our joy.": "بحضوركم تكتمل فرحتنا",
+      "We invite you to celebrate our wedding.": "ندعوكم لحضور حفل زفافنا",
+      "Join us as we celebrate our special day.": "لمشاركتنا فرحة كتب الكتاب والزفاف",
+      "Cairo": "القاهرة",
+      "Mohamed Ali Palace": "قصر محمد علي",
+      "The Palace Hall": "قاعة القصر",
+      "Seaside Hall": "قاعة على البحر",
+      "Celebration Garden": "جنينة الاحتفالات",
+      "Sofitel El Gezirah Hotel": "فندق سوفيتيل الجزيرة",
+    }
+    const next = { ...draft, language: nextLanguage } as InviteDraft
+    ;(["occasion", "hosts", "message", "city", "venue"] as const).forEach((key) => {
+      const translated = translations[next[key]]
+      if (translated) next[key] = translated
+    })
+    writeDraft(next)
+    setDraft(next)
+    setError("")
+  }
+
   function chooseTemplate(nextId: string) {
     const target = getTemplate(nextId)
     const next = { ...draft, templateId: nextId as InviteDraft["templateId"], program: draft.program || (target?.layout === "strip" ? defaultProgram : target?.layout === "site" ? siteDefaults.program : ""), ...(target?.layout === "site" ? { story: draft.story || siteDefaults.story, faq: draft.faq || siteDefaults.faq, dressCode: draft.dressCode || siteDefaults.dressCode } : {}) }
@@ -199,7 +239,7 @@ export function Editor() {
           <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-white p-4">
             <label className="field">
               <span>{isEnglish ? "Invitation language" : "لغة الدعوة"}</span>
-              <select value={draft.language || "ar"} onChange={(event) => update({ language: event.target.value as "ar" | "en" })}>
+              <select value={draft.language || "ar"} onChange={(event) => changeInvitationLanguage(event.target.value as "ar" | "en")}>
                 <option value="ar">العربية</option>
                 <option value="en">English</option>
               </select>
