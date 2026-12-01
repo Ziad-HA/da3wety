@@ -14,7 +14,7 @@ const OPEN_MS = 1800
 
 const initial = (name: string) => Array.from(name.trim())[0] ?? "♡"
 
-type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void }
+type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void; en?: boolean }
 
 export function CurtainOpening(props: OpeningProps) {
   const intro = curtainThemes[props.draft.templateId]?.intro
@@ -22,7 +22,7 @@ export function CurtainOpening(props: OpeningProps) {
 }
 
 /** شاشة دخول بفيديو: واقف على أول لقطة، والضغطة تشغله، وبعد ما يخلص تظهر الدعوة. */
-export function VideoOpening({ draft, intro, onOpen, onComplete }: OpeningProps & { intro: { video: string; poster: string } }) {
+export function VideoOpening({ draft, intro, onOpen, onComplete, en = false }: OpeningProps & { intro: { video: string; poster: string } }) {
   const video = useRef<HTMLVideoElement>(null)
   const timer = useRef(0)
   const [open, setOpen] = useState(false)
@@ -47,16 +47,16 @@ export function VideoOpening({ draft, intro, onOpen, onComplete }: OpeningProps 
     <main className={`curtain-screen video-opening${open && playing ? " is-open" : ""}`} dir="rtl" lang="ar">
       <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onPlaying={() => { setPlaying(true); if (open) { window.clearTimeout(timer.current); timer.current = window.setTimeout(finish, 11000) } }} onWaiting={() => setPlaying(false)} onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
       <div className="curtain-invite">
-        <span>أنتم مدعوون</span>
+        <span>{en ? "You are invited" : "أنتم مدعوون"}</span>
         {draft.groom && draft.bride ? <p>{draft.occasion || "فرح"} <b>{draft.groom}</b> و <b>{draft.bride}</b></p> : null}
-        <button type="button" onClick={start}>اضغط للدخول</button>
+        <button type="button" onClick={start}>{en ? "Tap to enter" : "اضغط للدخول"}</button>
       </div>
-      {open && !playing ? <p className="curtain-loading" role="status"><i aria-hidden="true" />بنفتح الدعوة…</p> : null}
+      {open && !playing ? <p className="curtain-loading" role="status"><i aria-hidden="true" />{en ? "Opening your invitation…" : "بنفتح الدعوة…"}</p> : null}
     </main>
   )
 }
 
-function FabricOpening({ draft, onOpen, onComplete }: OpeningProps) {
+function FabricOpening({ draft, onOpen, onComplete, en = false }: OpeningProps) {
   const templateId: TemplateId = draft.templateId
   const [open, setOpen] = useState(false)
   const timer = useRef(0)
@@ -78,12 +78,12 @@ function FabricOpening({ draft, onOpen, onComplete }: OpeningProps) {
       <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-left" />
       <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
       <div className="curtain-invite">
-        <span>ليلة مميزة في انتظاركم</span>
-        <h1>أنتم مدعوون</h1>
+        <span>{en ? "A special evening awaits" : "ليلة مميزة في انتظاركم"}</span>
+        <h1>{en ? "You are invited" : "أنتم مدعوون"}</h1>
         <button type="button" className="curtain-seal" onClick={start} aria-label="اضغط لفتح الدعوة">
           <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
         </button>
-        <em>اضغط على الختم لفتح الدعوة</em>
+        <em>{en ? "Tap the seal to open your invitation" : "اضغط على الختم لفتح الدعوة"}</em>
       </div>
     </main>
   )
