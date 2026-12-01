@@ -9,6 +9,7 @@ type Props = {
   onOpen?: () => void
   onComplete?: () => void
   onSkip?: () => void
+  en?: boolean
 }
 
 const themeData: Record<Props["themeId"], { name: string; bg: string; sealTop: string }> = {
@@ -114,7 +115,7 @@ export function RealisticEnvelopeOpening({
               type="button"
               className="real-env-seal-btn"
               onClick={handleStart}
-              aria-label="اضغط لفتح الظرف"
+              aria-label={en ? "Tap to open the envelope" : "اضغط لفتح الظرف"}
             >
               <img src={`${assetBase}/seal.webp`} alt="ختم الشمع" className="real-env-seal-img" />
               {phase === "closed" && (
@@ -137,7 +138,7 @@ export function RealisticEnvelopeOpening({
               onSkip()
             }}
           >
-            تخطي المقدمة ←
+            {en ? "Skip intro ←" : "تخطي المقدمة ←"}
           </button>
         )}
       </div>
