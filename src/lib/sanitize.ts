@@ -62,6 +62,7 @@ export function sanitizeDraft(raw: unknown): InviteDraft | null {
 
   const draft: InviteDraft = {
     templateId: d.templateId,
+    language: d.language === "en" ? "en" : "ar",
     groom: text(d.groom, 40),
     bride: text(d.bride, 40),
     groomFather: text(d.groomFather, 40),
