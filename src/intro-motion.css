@@ -81,3 +81,38 @@
   :is(.vaux-hero-card, .chx-hero-card) > * { animation: none !important; }
   .curtain-screen::after, .curtain-hero::after { animation: none; }
 }
+
+/* ===== ورد نازل في مقدمة الدعوة ===== */
+.petal-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --petal-a: #c8344f; --petal-b: #7a1226; }
+.theme-pearl-shell .petal-rain { --petal-a: #ffc9d6; --petal-b: #e58fa6; }
+.theme-garden-gate .petal-rain { --petal-a: #fffdf5; --petal-b: #cfd9bf; }
+.palace-hero .petal-rain { --petal-a: #f6dfae; --petal-b: #c9913a; z-index: 0; }
+.petal-rain i { position: absolute; top: -8%; opacity: 0; display: block; animation: im-petal linear infinite both; will-change: transform; }
+.petal-rain .is-petal { border-radius: 100% 0 100% 0; background: linear-gradient(135deg, var(--petal-a), var(--petal-b)); box-shadow: inset -2px -2px 4px rgba(0,0,0,.15); }
+.petal-rain .is-rose { border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--petal-b) 0 14%, var(--petal-a) 15% 34%, var(--petal-b) 35% 48%, var(--petal-a) 49% 66%, var(--petal-b) 67% 100%); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+@keyframes im-petal {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: .9; }
+  50% { transform: translate3d(var(--sway), 55vh, 0) rotate(200deg); }
+  92% { opacity: .85; }
+  100% { transform: translate3d(calc(var(--sway) * -1), 112vh, 0) rotate(400deg); opacity: 0; }
+}
+.curtain-hero::after { display: none; }
+.palace-hero .petal-rain ~ * { position: relative; }
+@media (max-width: 600px) { .petal-rain i:nth-child(n+15) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .petal-rain { display: none; } }
+
+/* ===== شاشة الفتح: YOU ARE INVITED ===== */
+html body .curtain-screen .curtain-invite .invite-kicker.invite-kicker {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-family: "Cormorant Garamond", "Amiri", serif !important; font-weight: 600 !important;
+  font-size: clamp(26px, 8vw, 38px); line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; color: #f6dfae;
+  text-shadow: 0 0 14px rgba(246,223,174,.55), 0 2px 12px #000;
+}
+html body .curtain-screen .curtain-invite h1.invite-kicker.invite-kicker { margin: 0; }
+.curtain-invite .invite-kicker::before, .curtain-invite .invite-kicker::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #f0d39a); }
+.curtain-invite .invite-kicker::after { background: linear-gradient(270deg, transparent, #f0d39a); }
+.video-opening .curtain-invite::before { content: ""; position: absolute; inset: 35% 0 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(20,6,10,.72) 70%); }
+.video-opening .curtain-invite > p { margin: 0 0 6px; font-family: "Aref Ruqaa", "Amiri", serif; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.6; color: #fff3dc; text-shadow: 0 2px 14px #000; }
+.video-opening .curtain-invite > p b { color: #f6dfae; font-weight: 700; }
+.video-opening .curtain-invite > button { margin-top: 6px; letter-spacing: .02em; backdrop-filter: blur(4px); }

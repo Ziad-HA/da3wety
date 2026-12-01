@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import type { InviteDraft, TemplateId } from "../types"
+import { PetalRain } from "./PetalRain"
 
 /** القوالب اللي اتحولت لشكل الستارة. لإضافة قالب: حط الفيديو والصورة في public/curtain. */
 type CurtainTheme = { video?: string; poster: string; intro?: { video: string; poster: string } }
@@ -47,7 +48,7 @@ export function VideoOpening({ draft, intro, onOpen, onComplete, en = false }: O
     <main className={`curtain-screen video-opening${open && playing ? " is-open" : ""}`} dir="rtl" lang="ar">
       <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onPlaying={() => { setPlaying(true); if (open) { window.clearTimeout(timer.current); timer.current = window.setTimeout(finish, 11000) } }} onWaiting={() => setPlaying(false)} onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
       <div className="curtain-invite">
-        <span>{en ? "You are invited" : "أنتم مدعوون"}</span>
+        <span className="invite-kicker">You are invited</span>
         {draft.groom && draft.bride ? <p>{draft.occasion || "فرح"} <b>{draft.groom}</b> و <b>{draft.bride}</b></p> : null}
         <button type="button" onClick={start}>{en ? "Tap to enter" : "اضغط للدخول"}</button>
       </div>
@@ -79,7 +80,7 @@ function FabricOpening({ draft, onOpen, onComplete, en = false }: OpeningProps) 
       <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
       <div className="curtain-invite">
         <span>{en ? "A special evening awaits" : "ليلة مميزة في انتظاركم"}</span>
-        <h1>{en ? "You are invited" : "أنتم مدعوون"}</h1>
+        <h1 className="invite-kicker">You are invited</h1>
         <button type="button" className="curtain-seal" onClick={start} aria-label="اضغط لفتح الدعوة">
           <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
         </button>
@@ -114,6 +115,7 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
       {theme.video
         ? <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
         : <img src={theme.poster} alt="" />}
+      <PetalRain />
       <header>
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>
         <h1><b>{draft.groom}</b> <i>{en ? "&" : "و"}</i> <b>{draft.bride}</b></h1>

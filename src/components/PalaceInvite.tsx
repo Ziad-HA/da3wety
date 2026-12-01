@@ -4,6 +4,7 @@ import type { InviteDraft } from "../types"
 import { InviteAdditions } from "./InviteAdditions"
 import { downloadIcs } from "./SiteInvite"
 import { VenueMap } from "./VenueMap"
+import { PetalRain } from "./PetalRain"
 import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
@@ -20,6 +21,7 @@ export function PalaceHero({ draft, en = false, thumb = false }: { draft: Invite
   return (
     <header className={`palace-hero${thumb ? " is-thumb" : ""}`} dir={en ? "ltr" : "rtl"}>
       <img className="palace-art" src={thumb ? palaceIntro.poster : "/curtain/palace-hall.jpg"} alt="" />
+      {thumb ? null : <PetalRain />}
       {thumb ? null : <div className="palace-step">
         <p className="palace-kicker">{en ? "Wedding invitation" : draft.occasion === "فرح" || !draft.occasion ? "دعوة زفاف" : `دعوة ${draft.occasion}`}</p>
         <Orn />
