@@ -13,6 +13,7 @@ export function readDraft(): InviteDraft | null {
     if (!data || !isTemplateId(data.templateId)) return null
     localStorage.setItem(DRAFT_KEY, JSON.stringify(data))
     return { ...draftFor(getTemplate(data.templateId)!), ...data,
+      language: data.language === "en" ? "en" : "ar",
       rsvpPhone: typeof data.rsvpPhone === "string" ? data.rsvpPhone : "",
       mapUrl: typeof data.mapUrl === "string" ? data.mapUrl : "",
       venueAddress: typeof data.venueAddress === "string" ? data.venueAddress : "",
