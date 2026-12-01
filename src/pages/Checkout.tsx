@@ -106,7 +106,7 @@ export function Checkout() {
       <div className="grid items-start gap-4 sm:gap-6 lg:grid-cols-[300px_1fr]">
         <aside className="order-2 rounded-[26px] border border-[#f0dce1] bg-white p-4 lg:order-1">
           <div className="overflow-hidden rounded-[18px] bg-[#fff8f8]">
-            <Invitation draft={draft} />
+            <Invitation draft={draft} en={draft.language === "en"} />
           </div>
           <div className="mt-4 flex items-start justify-between gap-3">
             <div><h2 className="font-bold text-[#4a2d33]">{template.name}</h2><p className="mt-1 text-sm text-[#806b70]">{draft.groom} و{draft.bride}</p></div>
