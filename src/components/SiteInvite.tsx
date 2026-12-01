@@ -153,7 +153,7 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
         <div className="royal-count-ornament" aria-hidden="true">✦ ❦ ✦</div>
         <span className="vaux-kicker">{en ? "SAVE THE DATE" : "فرحتنا تكمل بوجودكم"}</span>
         <h2 className="vaux-script-title">{en ? "Countdown to our day" : "باقي على فرحتنا"}</h2>
-        {validDate ? <><p className="royal-count-date">{formatArabicDate(draft.date)}</p><Countdown draft={draft} /></> : <p className="royal-count-empty">{en ? "We are looking forward to celebrating with you." : "مستنيين اليوم اللي يجمعنا بيكم"}</p>}
+        {validDate ? <><p className="royal-count-date">{en ? date.toLocaleDateString("en-US", { dateStyle: "long" }) : formatArabicDate(draft.date)}</p><Countdown draft={draft} /></> : <p className="royal-count-empty">{en ? "We are looking forward to celebrating with you." : "مستنيين اليوم اللي يجمعنا بيكم"}</p>}
         <div className="royal-count-ornament royal-count-bottom" aria-hidden="true">❦</div>
       </section>
 
