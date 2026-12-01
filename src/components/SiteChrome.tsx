@@ -101,6 +101,14 @@ function RomanticAtmosphere() {
       <span className="da3-floating-petal">✿</span>
       <span className="da3-floating-petal">✽</span>
       <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✿</span>
+      <span className="da3-floating-petal">✾</span>
+      <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✽</span>
+      <span className="da3-floating-petal">✿</span>
+      <span className="da3-floating-petal">❀</span>
+      <span className="da3-floating-petal">✾</span>
+      <span className="da3-floating-petal">✽</span>
     </div>
   )
 }
