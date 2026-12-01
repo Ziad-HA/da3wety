@@ -139,7 +139,7 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
       {!sectionsOnly ? <div className="vaux-invite-controls" dir="ltr"><button type="button" onClick={onToggleLanguage}>{en ? "عربي" : "EN"}</button><button type="button" onClick={onToggleMusic} disabled={!hasMusic} aria-pressed={musicOn}>{musicOn ? (en ? "♫ Music on" : "♫ الموسيقى تعمل") : (en ? "♪ Music off" : "♪ إيقاف الموسيقى")}</button></div> : null}
       {!sectionsOnly ? (draft.templateId === "royal-blue" || draft.templateId === "magnolia-ivory" || draft.templateId === "trial-envelope" ? (
         <section className={`vaux-hero-card ${draft.templateId === "royal-blue" ? "vaux-lavender-hero" : ""}`} aria-label={inviteTitle}>
-          <Invitation draft={draft} />
+          <Invitation draft={draft} en={en} />
         </section>
       ) : (
         <section className="vaux-hero-card">
