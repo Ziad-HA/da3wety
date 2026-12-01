@@ -19,11 +19,9 @@ import { StripInvite } from "../components/StripInvite"
 import { draftFor, getTemplate } from "../data"
 import { isLight } from "../lib/color"
 import { clearDraft, readDraft } from "../lib/storage"
-import { useLanguage } from "../lib/language"
 import { site } from "../config"
 
 export function TemplatePreview() {
-  const { isEnglish, toggleLanguage } = useLanguage()
   const { id } = useParams()
   const navigate = useNavigate()
   const template = getTemplate(id)
@@ -46,6 +44,14 @@ export function TemplatePreview() {
     previewDraft.date = "2027-01-10"
     return previewDraft
   }, [template])
+
+  const [previewLanguage, setPreviewLanguage] = useState<"ar" | "en">(() => draft?.language === "en" ? "en" : "ar")
+  const isEnglish = previewLanguage === "en"
+  const toggleLanguage = () => setPreviewLanguage((current) => current === "ar" ? "en" : "ar")
+
+  useEffect(() => {
+    setPreviewLanguage(draft?.language === "en" ? "en" : "ar")
+  }, [template?.id])
 
   useEffect(() => {
     if (template) {
