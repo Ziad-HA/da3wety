@@ -98,7 +98,11 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
   const showStory = preview || Boolean(draft.story.trim() || draft.photoOne || draft.photoTwo)
   const shots = gallery.length ? gallery : preview ? ["", ""] : []
   const story = draft.story.trim() || (preview ? "وفي يوم كتبه القدر، التقت القلوب لتبدأ حكاية عمر." : "")
-  const ovals = [[draft.photoOne, draft.bride], [draft.photoTwo, draft.groom]].filter(([src]) => preview || src)
+  // المعاينة بتعرض صور تجريبية لو مفيش صور مرفوعة. دعوة العميل بتعرض صوره هو بس
+  const ovals = [
+    [draft.photoOne || (preview ? "/kid-girl.jpg" : ""), draft.bride],
+    [draft.photoTwo || (preview ? "/kid-boy.jpg" : ""), draft.groom],
+  ].filter(([src]) => src)
   const time = draft.time ? new Date(`2000-01-01T${draft.time}:00`).toLocaleTimeString(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }) : ""
 
   useEffect(() => {
@@ -122,7 +126,7 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
           {ovals.length ? <div className="palace-ovals">
             {ovals.map(([src, name], index) => (
               <figure key={index}>
-                <div className="palace-oval">{src ? <img src={src} alt={name} loading="lazy" /> : <span>صورة</span>}</div>
+                <div className="palace-oval"><img src={src} alt={name} loading="lazy" /></div>
                 <figcaption>{name}</figcaption>
               </figure>
             ))}

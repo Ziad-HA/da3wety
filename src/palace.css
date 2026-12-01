@@ -31,7 +31,7 @@
 .palace-story { line-height: 2; }
 .palace-shot { display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: 18px; overflow: hidden; background: #3a2518; }
 .palace-shot img { width: 100%; height: 100%; object-fit: cover; }
-.palace-oval span, .palace-shot span { color: #e8b45a99; }
+.palace-shot span { color: #e8b45a99; }
 .palace-details { padding: 26px 20px; line-height: 2; }
 .palace-details hr { height: 1px; margin: 18px 0; border: 0; background: #e8b45a33; }
 .palace-gold { color: #e8b45a; }
