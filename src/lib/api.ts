@@ -78,6 +78,9 @@ export const fetchDashboard = (token: string) => call<Dashboard>(`/api/orders?to
 export const addInvite = (token: string, draft: InviteDraft) =>
   call<{ inviteId: string; remaining: number; error?: string }>("/api/invites", { method: "POST", json: { token, draft } })
 
+export const updateInvite = (token: string, inviteId: string, draft: InviteDraft) =>
+  call<{ ok?: boolean; error?: string }>("/api/invites", { method: "PATCH", json: { token, inviteId, draft } })
+
 export const fetchInvite = (id: string) =>
   call<{ status: "ready" | "pending" | "expired"; inviteId?: string; draft?: InviteDraft }>(`/api/invites?id=${encodeURIComponent(id)}`)
 

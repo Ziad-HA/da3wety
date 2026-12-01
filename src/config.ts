@@ -58,6 +58,8 @@ function addMonthsClamped(date: string, months: number): string {
   return new Date(Date.UTC(year, targetMonth, Math.min(day, lastDay))).toISOString().slice(0, 10)
 }
 
+export const maxInviteDate = (now = new Date()) => addMonthsClamped(todayInCairo(now), MAX_MONTHS_AHEAD)
+
 export function isDateInPast(date: string, now = new Date()): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && date < todayInCairo(now)
 }

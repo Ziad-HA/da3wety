@@ -1,3 +1,4 @@
+import { FunnelTracker } from "./components/FunnelTracker"
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react"
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { SiteChrome } from "./components/SiteChrome"
@@ -73,6 +74,7 @@ export function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Suspense fallback={<PageLoading />}>
+      <FunnelTracker />
       <Routes>
         <Route element={<SiteChrome />}>
           <Route path="/" element={<Home />} />

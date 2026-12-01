@@ -2,6 +2,7 @@ import { useEffect, type CSSProperties } from "react"
 import { Link } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { InviteThumb } from "../components/InviteThumb"
+import { Reviews } from "../components/Reviews"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
 import { useLanguage } from "../lib/language"
 
@@ -182,6 +183,8 @@ export function Home() {
           </article>
         </div>
       </section>
+
+      <Reviews />
 
       <section className="mx-auto max-w-4xl px-4 py-16 sm:py-24">
         <div className="text-center"><p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">محتاج تعرف أكتر؟</p><h2 className="mt-3 font-display text-3xl text-[#422b32] sm:text-5xl">أسئلة بتتكرر.</h2><p className="mt-3 text-xs leading-7 text-[#806b70] sm:text-sm">إجابات سريعة عن تصميم الدعوات والتعديل والدفع والمشاركة.</p></div>

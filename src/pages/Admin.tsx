@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { AdminExtras } from "../components/AdminExtras"
 import { adminAct, adminList, type AdminOrder } from "../lib/api"
 
 const KEY = "da3wetna-admin-key"
@@ -122,7 +123,7 @@ export function Admin() {
 
       <form className="mt-5 flex gap-2" onSubmit={(e) => { e.preventDefault(); void load() }}>
         <input className="min-h-12 min-w-0 flex-1 rounded-2xl border border-[#ecd5da] bg-white px-4" type="password" dir="ltr" autoComplete="current-password" placeholder="ADMIN_KEY" value={key} onChange={(e) => setKey(e.target.value)} />
-        <button className="btn-gold min-w-20" type="submit" disabled={loading}>{loading ? "..." : "دخول"}</button>
+        <button className="btn-gold !w-auto min-w-20 shrink-0" type="submit" disabled={loading}>{loading ? "..." : "دخول"}</button>
       </form>
       {error ? <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
 
@@ -136,6 +137,8 @@ export function Admin() {
           </section>
 
           {stats.review > 0 ? <div className="mt-5 rounded-2xl border border-[#f0d9ad] bg-[#fff9ed] p-4 text-sm leading-7 text-[#795a2d]"><strong>فيه {stats.review} طلب محتاج مراجعة.</strong> الطلب اللي اتفعّل بإقرار العميل يفضل غير مؤكد لحد ما تراجع حسابك وتتأكد إن المبلغ وصل فعلًا.</div> : null}
+
+          <AdminExtras adminKey={key.trim()} />
 
           <div className="mt-6">
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث برقم الطلب أو أسماء العروسين أو القاعة..." className="min-h-12 w-full rounded-2xl border border-[#ecd5da] bg-white px-4 text-sm outline-none focus:border-[#b83b50]" />

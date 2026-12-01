@@ -1,0 +1,16 @@
+import { useEffect } from "react"
+import { useLocation } from "react-router-dom"
+import { track } from "../lib/siteApi"
+
+/** عدّاد خطوات العميل. صفحات الضيوف والإدارة مش بتتعد. */
+export function FunnelTracker() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (/^\/(i|admin|done|dashboard|guests|account|auth|pay-result)(\/|$)/.test(pathname)) return
+    track("visit")
+    if (pathname.startsWith("/preview/")) track("preview")
+    if (pathname.startsWith("/editor/")) track("editor")
+    if (pathname === "/checkout") track("checkout")
+  }, [pathname])
+  return null
+}

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
-import { getPackage, site } from "../config"
+import { getPackage, isDateInPast, site } from "../config"
+import { EditInvite } from "../components/EditInvite"
+import { ReviewForm } from "../components/ReviewForm"
+import { reminderLink } from "../lib/reminder"
 import { fetchDashboard, type Dashboard as Data, type DashboardInvite } from "../lib/api"
 import { clearDraft, writeOwnerToken } from "../lib/storage"
 import { invitePath } from "../lib/codec"
@@ -29,6 +32,7 @@ export function Dashboard() {
   const [data, setData] = useState<Data | null>(null)
   const [state, setState] = useState<"loading" | "error" | "ready">("loading")
   const [copied, setCopied] = useState("")
+  const [editing, setEditing] = useState("")
   const [guestNames, setGuestNames] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(`da3wety-guest-names-${token}`) || "{}") as Record<string, string> } catch { return {} } })
 
   const load = useCallback(async () => {
@@ -122,20 +126,25 @@ export function Dashboard() {
                   <Link className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]" to={invitePath(inv.id)} target="_blank">فتح الدعوة</Link>
                   <button type="button" onClick={() => copy(inv.id)} className="min-h-10 rounded-full bg-[#a64257] px-4 text-xs font-bold text-white">{copied === inv.id ? "تم النسخ ✓" : "نسخ اللينك"}</button>
                   <Link className="min-h-10 rounded-full border border-[#e8c8cf] px-4 py-2 text-xs font-bold text-[#a64257]" to={`/done/${inv.id}`}>ستوري وتحميل</Link>
+                  {!isDateInPast(inv.draft.date) ? <button type="button" onClick={() => setEditing(editing === inv.id ? "" : inv.id)} aria-expanded={editing === inv.id} className="min-h-10 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">✎ {isEnglish ? "Edit details" : "تعديل البيانات"}</button> : null}
                 </div>
               ) : null}
             </div>
-            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Create a personal guest link" : "إنشاء لينك مخصص لضيف"}</p><p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Enter a guest’s name and copy their personal invitation link. It opens with a greeting and lets them RSVP or send a message." : "اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة."}</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label={isEnglish ? "Guest name" : "اسم الضيف"} value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder={isEnglish ? "e.g. Ahmed Mohamed" : "مثال: أحمد محمد"} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}\n            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+            {paid && editing === inv.id ? <EditInvite token={token} inviteId={inv.id} initial={inv.draft} onSaved={() => void load()} onClose={() => setEditing("")} /> : null}
+            {paid ? <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-[#fffafb] p-4"><p className="text-sm font-extrabold text-[#4a2d33]">{isEnglish ? "Create a personal guest link" : "إنشاء لينك مخصص لضيف"}</p><p className="mt-1 text-xs leading-6 text-[#806b70]">{isEnglish ? "Enter a guest’s name and copy their personal invitation link. It opens with a greeting and lets them RSVP or send a message." : "اكتب اسم الضيف وانسخ لينك الدعوة باسمه؛ هيفتح له ترحيب باسمه ويقدر يأكد حضوره ويبعت رسالة."}</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input aria-label={isEnglish ? "Guest name" : "اسم الضيف"} value={guestNames[inv.id] ?? ""} onChange={(e) => setGuestNames((prev) => ({ ...prev, [inv.id]: e.target.value }))} maxLength={60} placeholder={isEnglish ? "e.g. Ahmed Mohamed" : "مثال: أحمد محمد"} className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#ead9dd] bg-white px-3 text-sm" /><button type="button" onClick={() => void copyGuestLink(inv.id)} disabled={!guestNames[inv.id]?.trim()} className="min-h-11 rounded-xl bg-[#a64257] px-4 text-xs font-bold text-white disabled:opacity-40">{copied === `guest-${inv.id}` ? "تم نسخ اللينك ✓" : "نسخ لينك الضيف"}</button></div></div> : null}
+            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               {[[isEnglish ? "Replies" : "ردود", inv.summary.replies], [isEnglish ? "Attending" : "حاضرين", inv.summary.attending], [isEnglish ? "Guests" : "إجمالي الأفراد", inv.summary.guests]].map(([t, n]) => (
                 <div key={t as string} className="rounded-2xl bg-[#fbf7f3] py-3"><strong className="block text-2xl text-[#4a2d33]">{n}</strong><span className="text-xs text-[#806b70]">{t}</span></div>
               ))}
             </div>
-            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}\n            {inv.rsvps.length ? (
+            {paid ? <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fff8f8] p-3"><div><p className="text-xs font-bold text-[#4a2d33]">{isEnglish ? "Invitation QR" : "QR للدعوة"}</p><p className="mt-1 text-[11px] text-[#806b70]">{isEnglish ? "Print or share it so guests can open the invitation quickly." : "اطبعه أو شاركه عشان الضيوف يفتحوا الدعوة بسرعة."}</p></div><img className="h-24 w-24 rounded-lg border border-[#f0dce1] bg-white p-1" alt={isEnglish ? "Invitation QR code" : "QR للدعوة"} loading="lazy" src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(`${window.location.origin}${invitePath(inv.id)}`)}`} /></div> : null}
+            {inv.rsvps.length ? (
               <>
                 <ul className="mt-4 divide-y divide-[#f3e6e9]">
                   {inv.rsvps.map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                       <div className="min-w-0"><strong className="block truncate text-[#4a2d33]">{r.name}</strong><a href={`tel:${r.phone}`} className="block truncate text-xs text-[#a64257]" dir="ltr">{r.phone}</a>{r.note ? <span className="block truncate text-xs text-[#806b70]">{r.note}</span> : null}</div>
+                      {r.attending && !isDateInPast(inv.draft.date) && reminderLink(r.phone ?? "", r.name, inv.draft, "") ? <a className="ms-auto inline-flex min-h-9 shrink-0 items-center rounded-full border border-[#bfe3cf] px-3 text-xs font-bold text-[#0f7a52]" target="_blank" rel="noreferrer" href={reminderLink(r.phone ?? "", r.name, inv.draft, `${window.location.origin}${invitePath(inv.id)}`)}>{isEnglish ? "Remind" : "ذكّره"}</a> : null}
                       <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${r.attending ? "bg-[#edf7ef] text-[#38764a]" : "bg-[#fdeeee] text-[#a33]"}`}>{r.attending ? isEnglish ? `Attending · ${r.guests}` : `حاضر · ${r.guests}` : (isEnglish ? "Declined" : "معتذر")}</span>
                     </li>
                   ))}
@@ -146,6 +155,8 @@ export function Dashboard() {
           </article>
         ))}
       </div>
+
+      {paid && !isGuestPage ? <ReviewForm token={token} en={isEnglish} /> : null}
 
       {paid && remaining > 0 ? (
         <section className="mt-6 rounded-[24px] border border-[#f0dce1] bg-white p-5 text-center">

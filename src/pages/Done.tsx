@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
+import { ReviewForm } from "../components/ReviewForm"
 import { Invitation } from "../components/Invitation"
 import { useInvite } from "../lib/useInvite"
 import { clearDraft, readOwnerToken } from "../lib/storage"
@@ -73,6 +74,7 @@ export function Done() {
           </div>
         </section>
       </div>
+      {token ? <div className="mx-auto max-w-xl"><ReviewForm token={token} en={isEnglish} /></div> : null}
     </main>
   )
 }

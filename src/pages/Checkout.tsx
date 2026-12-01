@@ -1,3 +1,4 @@
+import { track } from "../lib/siteApi"
 import { useEffect, useRef, useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
@@ -67,6 +68,7 @@ export function Checkout() {
       setBusy(false)
       if (!r.ok || !r.data.inviteId) { setError(r.status === 409 ? "الباقة خلصت." : "حصلت مشكلة، جرّب تاني."); return }
       donePath.current = `/done/${r.data.inviteId}`
+      track("order")
       clearDraft()
       navigate(donePath.current)
       return
@@ -81,6 +83,7 @@ export function Checkout() {
       writeOwnerToken(r.data.ownerToken)
       clearPendingOrder()
       donePath.current = "/done/" + r.data.inviteId
+      track("order")
       clearDraft()
       setBusy(false)
       navigate(donePath.current)
