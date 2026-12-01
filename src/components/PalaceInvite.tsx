@@ -42,7 +42,7 @@ export function PalaceHero({ draft, en = false, thumb = false }: { draft: Invite
       </div>
       {thumb ? null : <>
         <div className="palace-step">
-          <h1><span>{draft.bride || (en ? "Bride" : "العروسة")}</span><i>{en ? "&" : "و"}</i><span>{draft.groom || (en ? "Groom" : "العريس")}</span></h1>
+          <h1><span>{draft.groom || (en ? "Groom" : "العريس")}</span><i>{en ? "&" : "و"}</i><span>{draft.bride || (en ? "Bride" : "العروسة")}</span></h1>
           <Orn />
         </div>
         <div className="palace-step">
@@ -168,7 +168,7 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
       <footer className="palace-footer">
         <Orn />
         <p>{en ? "With love and gratitude" : "بكل الحب والامتنان"}</p>
-        <strong>{draft.bride} {en ? "&" : "و"} {draft.groom}</strong>
+        <strong>{draft.groom} {en ? "&" : "و"} {draft.bride}</strong>
       </footer>
     </div>
   )
