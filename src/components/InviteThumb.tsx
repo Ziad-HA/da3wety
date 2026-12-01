@@ -60,17 +60,17 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <div className="curtain-showcase-thumb magnolia-showcase-thumb" dir="rtl">
-            <div className="magnolia-showcase-inside">
+            <div className="magnolia-showcase-inside" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
               <Invitation draft={previewDraft} />
             </div>
             <div className="curtain-showcase-shade" aria-hidden="true" />
             <span className="curtain-showcase-label">الدعوة من الداخل</span>
             <div className="curtain-showcase-intro magnolia-showcase-intro">
-              <div className="magnolia-envelope-mini" aria-label="ظرف الماجنوليا من الخارج">
-                <img className="magnolia-envelope-liner" src="/envelopes/magnolia-ivory/liner.jpg" alt="" />
-                <img className="magnolia-envelope-pocket" src="/envelopes/magnolia-ivory/pocket.webp" alt="" />
-                <img className="magnolia-envelope-flap" src="/envelopes/magnolia-ivory/flap.webp" alt="" />
-                <img className="magnolia-envelope-seal" src="/envelopes/magnolia-ivory/seal.webp" alt="" />
+              <div className="magnolia-envelope-mini" aria-label="ظرف الماجنوليا من الخارج" style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "linear-gradient(145deg,#faf6ee,#e3dace)" }}>
+                <img className="magnolia-envelope-liner" src="/envelopes/magnolia-ivory/liner.jpg" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                <img className="magnolia-envelope-pocket" src="/envelopes/magnolia-ivory/pocket.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                <img className="magnolia-envelope-flap" src="/envelopes/magnolia-ivory/flap.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                <img className="magnolia-envelope-seal" src="/envelopes/magnolia-ivory/seal.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }} />
               </div>
               <span>الانترو والظرف</span>
             </div>
