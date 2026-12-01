@@ -1,0 +1,83 @@
+/* حركة المقدمات وشاشات الفتح — كود بس، من غير فيديوهات جديدة. */
+
+@keyframes im-rise { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes im-pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes im-glow { 0%, 100% { text-shadow: 0 0 6px rgba(232,180,90,.25); } 50% { text-shadow: 0 0 20px rgba(246,223,174,.85), 0 0 36px rgba(232,180,90,.4); } }
+@keyframes im-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,211,154,.5); } 50% { box-shadow: 0 0 0 12px rgba(240,211,154,0); } }
+@keyframes im-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes im-fall { to { background-position: 0 390px, 30px 310px; } }
+@keyframes im-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* شاشات الفتح (ستارة / فيديو): الكلام يطلع واحدة واحدة */
+.curtain-invite > * { animation: im-rise .9s both; }
+.curtain-invite > :nth-child(1) { animation-delay: .25s; }
+.curtain-invite > :nth-child(2) { animation-delay: .6s; }
+.curtain-invite > :nth-child(3) { animation-delay: 1s; }
+.curtain-invite > :nth-child(4) { animation-delay: 1.4s; }
+.curtain-invite > button { animation: im-rise .9s 1s both, im-pulse 2.2s 2s infinite; }
+.curtain-invite b { display: inline-block; animation: im-glow 3.2s 1.2s infinite; }
+.curtain-invite { z-index: 2; }
+
+/* لمعة دهبية بتنزل على الشاشة */
+.curtain-screen::after, .curtain-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55; transition: opacity .6s;
+  background-image: radial-gradient(circle, rgba(246,223,174,.95) 0 1.4px, transparent 2.6px), radial-gradient(circle, rgba(246,223,174,.65) 0 1px, transparent 2px);
+  background-size: 90px 130px, 60px 90px; background-position: 0 0, 30px 40px;
+  animation: im-fall 16s linear infinite;
+}
+.curtain-screen::after { z-index: 1; }
+.curtain-screen.is-open::after { opacity: 0; }
+
+/* مقدمة دعوة الستارة (ستارة / صدفة / بوابة) */
+.curtain-hero header > * { animation: im-rise 1s both; }
+.curtain-hero header > span { animation-delay: .4s; }
+.curtain-hero header h1 { animation-delay: .9s; }
+.curtain-hero header h1 b { animation: im-glow 3.4s 2s infinite; }
+.curtain-hero header h1 i { display: inline-block; animation: im-pop .7s 1.3s both; }
+.curtain-hero header > p { animation-delay: 1.5s; }
+.curtain-hero footer strong { animation: im-pop .6s both; }
+.curtain-hero footer strong:nth-child(1) { animation-delay: 1.7s; }
+.curtain-hero footer strong:nth-child(2) { animation-delay: 1.85s; }
+.curtain-hero footer strong:nth-child(3) { animation-delay: 2s; }
+.curtain-hero footer strong:nth-child(4) { animation-delay: 2.15s; }
+.curtain-hero .curtain-scroll i { display: inline-block; animation: im-bob 1.6s 2.4s infinite; }
+
+/* القصر الذهبي */
+.palace-hero h1 span { animation: im-glow 3.4s 1.8s infinite; }
+.palace-hero h1 i { display: inline-block; animation: im-pop .7s 1.2s both; }
+.palace-hero .palace-orn { animation: im-pop .8s .9s both; }
+.palace-hero .palace-date { animation: im-rise 1s 1.5s both; }
+
+/* بوابة الجنينة */
+.garden-hero > :is(.garden-hero-monogram, .garden-eyebrow, h1, .garden-intro, .garden-date-line, .garden-venue, .garden-city) { animation: im-rise 1s both; }
+.garden-hero > .garden-hero-monogram { animation: im-pop .9s .2s both; }
+.garden-hero > .garden-eyebrow { animation-delay: .5s; }
+.garden-hero > h1 { animation-delay: .9s; }
+.garden-hero > .garden-intro { animation-delay: 1.3s; }
+.garden-hero > .garden-date-line { animation-delay: 1.7s; }
+.garden-hero > .garden-venue { animation-delay: 2s; }
+.garden-hero > .garden-city { animation-delay: 2.2s; }
+.garden-opening-hint { animation: im-bob 2s infinite; }
+.garden-wax-seal { animation: im-pulse 2.2s infinite; }
+
+/* باقي القوالب */
+.strip-names { animation: im-rise 1s .3s both; }
+.strip-names i { display: inline-block; animation: im-pop .7s 1s both; }
+:is(.vaux-hero-card, .chx-hero-card) > * { animation: im-rise 1s both; }
+:is(.vaux-hero-card, .chx-hero-card) > :nth-child(1) { animation-delay: .3s; }
+:is(.vaux-hero-card, .chx-hero-card) > :nth-child(2) { animation-delay: .65s; }
+:is(.vaux-hero-card, .chx-hero-card) > :nth-child(3) { animation-delay: 1s; }
+:is(.vaux-hero-card, .chx-hero-card) > :nth-child(4) { animation-delay: 1.35s; }
+:is(.vaux-hero-card, .chx-hero-card) > :nth-child(n+5) { animation-delay: 1.7s; }
+
+/* صور المعرض والمعاينات المصغرة ما تتحركش */
+.palace-hero.is-thumb *, .invite-thumb *, .curtain-showcase-thumb * { animation: none !important; }
+.curtain-showcase-thumb .curtain-hero::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-invite *, .curtain-hero header *, .curtain-hero footer *, .curtain-hero .curtain-scroll i,
+  .palace-hero h1 *, .palace-hero .palace-orn, .palace-hero .palace-date,
+  .garden-hero > *, .garden-opening-hint, .garden-wax-seal, .strip-names, .strip-names i,
+  :is(.vaux-hero-card, .chx-hero-card) > * { animation: none !important; }
+  .curtain-screen::after, .curtain-hero::after { animation: none; }
+}

@@ -5,6 +5,7 @@ import { SiteAnalytics } from "./lib/analytics"
 import "./index.css"
 import "./romance.css"
 import "./templates-clean.css"
+import "./intro-motion.css"
 
 // بعد أي نشر جديد، صفحة مفتوحة من قبله ممكن تطلب ملف قديم — نعمل تحديث مرة واحدة.
 window.addEventListener("vite:preloadError", (event) => {
