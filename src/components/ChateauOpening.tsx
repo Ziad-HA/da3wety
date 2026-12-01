@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { InvitedKicker } from "./InvitedKicker"
 import type { InviteDraft } from "../types"
 
 type Props = {
@@ -90,6 +91,7 @@ export function ChateauOpening({ draft, step, onOpen, onComplete, onSkip }: Prop
 
   return (
     <main className="chx-open-screen" aria-label="شاشة فتح الدعوة">
+    <InvitedKicker />
       <div className="chx-canvas-wrapper" onClick={handleStart}>
         <canvas
           ref={canvasRef}

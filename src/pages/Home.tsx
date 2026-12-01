@@ -1,3 +1,4 @@
+import { BeforeAfter } from "../components/BeforeAfter"
 import { useEffect, type CSSProperties } from "react"
 import { Link } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
@@ -183,6 +184,8 @@ export function Home() {
           </article>
         </div>
       </section>
+
+      <BeforeAfter />
 
       <Reviews />
 

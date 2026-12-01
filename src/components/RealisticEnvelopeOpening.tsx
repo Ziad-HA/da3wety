@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { InvitedKicker } from "./InvitedKicker"
 import type { InviteDraft, Template } from "../types"
 import { Invitation } from "./Invitation"
 
@@ -68,6 +69,7 @@ export function RealisticEnvelopeOpening({
       style={{ backgroundColor: config.bg }}
       aria-label="شاشة فتح الظرف التفاعلي"
     >
+      <InvitedKicker />
       <div className="real-env-stage">
         <div
           className={`real-env-envelope ${isFlapOpen ? "is-open" : ""} ${isCardRising ? "is-rising" : ""}`}

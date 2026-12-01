@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import type { InviteDraft, TemplateId } from "../types"
 import { PetalRain } from "./PetalRain"
+import { SealBurst, SoundToggle } from "./InvitedKicker"
+import { playOpenChime } from "../lib/chime"
 
 /** القوالب اللي اتحولت لشكل الستارة. لإضافة قالب: حط الفيديو والصورة في public/curtain. */
 type CurtainTheme = { video?: string; poster: string; intro?: { video: string; poster: string } }
@@ -15,7 +17,9 @@ const OPEN_MS = 1800
 
 const initial = (name: string) => Array.from(name.trim())[0] ?? "♡"
 
-type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void; en?: boolean }
+type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void; en?: boolean; guestName?: string }
+
+const welcome = (name: string | undefined, en: boolean) => name ? <p className="invite-welcome">{en ? `Welcome ${name}` : `أهلًا ${name}`}</p> : null
 
 export function CurtainOpening(props: OpeningProps) {
   const intro = curtainThemes[props.draft.templateId]?.intro
@@ -23,12 +27,20 @@ export function CurtainOpening(props: OpeningProps) {
 }
 
 /** شاشة دخول بفيديو: واقف على أول لقطة، والضغطة تشغله، وبعد ما يخلص تظهر الدعوة. */
-export function VideoOpening({ draft, intro, onOpen, onComplete, en = false }: OpeningProps & { intro: { video: string; poster: string } }) {
+export function VideoOpening({ draft, intro, onOpen, onComplete, en = false, guestName }: OpeningProps & { intro: { video: string; poster: string } }) {
   const video = useRef<HTMLVideoElement>(null)
   const timer = useRef(0)
   const [open, setOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const [ready, setReady] = useState(false)
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => {
+    const image = new Image()
+    image.onload = image.onerror = () => setReady(true)
+    image.src = intro.poster
+    const fallback = window.setTimeout(() => setReady(true), 2500)
+    return () => window.clearTimeout(fallback)
+  }, [intro.poster])
 
   function finish() {
     window.clearTimeout(timer.current)
@@ -38,6 +50,7 @@ export function VideoOpening({ draft, intro, onOpen, onComplete, en = false }: O
   function start() {
     if (open) return
     setOpen(true)
+    playOpenChime()
     onOpen()
     // لو الفيديو ماحملش أو اتمنع، الضيف مايفضلش محبوس
     timer.current = window.setTimeout(finish, 11000)
@@ -49,15 +62,22 @@ export function VideoOpening({ draft, intro, onOpen, onComplete, en = false }: O
       <video ref={video} src={intro.video} poster={intro.poster} muted playsInline preload="auto" onPlaying={() => { setPlaying(true); if (open) { window.clearTimeout(timer.current); timer.current = window.setTimeout(finish, 11000) } }} onWaiting={() => setPlaying(false)} onEnded={finish} onError={open ? finish : undefined} aria-hidden="true" />
       <div className="curtain-invite">
         <span className="invite-kicker">You are invited</span>
+        {welcome(guestName, en)}
         {draft.groom && draft.bride ? <p>{draft.occasion || "فرح"} <b>{draft.groom}</b> و <b>{draft.bride}</b></p> : null}
-        <button type="button" onClick={start}>{en ? "Tap to enter" : "اضغط للدخول"}</button>
+        <button type="button" className="curtain-seal" onClick={start} aria-label={en ? "Tap to enter" : "اضغط للدخول"}>
+          <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
+          {open ? <SealBurst /> : null}
+        </button>
+        <em>{en ? "Tap the seal to enter" : "اضغط على الختم للدخول"}</em>
       </div>
+      <SoundToggle />
+      {!ready ? <div className="open-loader" aria-hidden="true"><span>دعوتي</span><i /></div> : null}
       {open && !playing ? <p className="curtain-loading" role="status"><i aria-hidden="true" />{en ? "Opening your invitation…" : "بنفتح الدعوة…"}</p> : null}
     </main>
   )
 }
 
-function FabricOpening({ draft, onOpen, onComplete, en = false }: OpeningProps) {
+function FabricOpening({ draft, onOpen, onComplete, en = false, guestName }: OpeningProps) {
   const templateId: TemplateId = draft.templateId
   const [open, setOpen] = useState(false)
   const timer = useRef(0)
@@ -66,6 +86,7 @@ function FabricOpening({ draft, onOpen, onComplete, en = false }: OpeningProps) 
   function start() {
     if (open) return
     setOpen(true)
+    playOpenChime()
     onOpen()
     timer.current = window.setTimeout(onComplete, OPEN_MS)
   }
@@ -81,11 +102,14 @@ function FabricOpening({ draft, onOpen, onComplete, en = false }: OpeningProps) 
       <div className="curtain-invite">
         <span>{en ? "A special evening awaits" : "ليلة مميزة في انتظاركم"}</span>
         <h1 className="invite-kicker">You are invited</h1>
+        {welcome(guestName, en)}
         <button type="button" className="curtain-seal" onClick={start} aria-label="اضغط لفتح الدعوة">
           <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
+          {open ? <SealBurst /> : null}
         </button>
         <em>{en ? "Tap the seal to open your invitation" : "اضغط على الختم لفتح الدعوة"}</em>
       </div>
+      <SoundToggle />
     </main>
   )
 }

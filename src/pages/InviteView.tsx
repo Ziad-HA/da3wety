@@ -136,7 +136,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= MUSIC_END_SECONDS) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} /> : null
 
   if (draft.templateId === "golden-palace") {
-    if (introStep < 3) return <>{audio}<VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} /></>
+    if (introStep < 3) return <>{audio}<VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} guestName={guestName} /></>
     return (
       <>
         {audio}
@@ -153,7 +153,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
 
   if (!introSkipped && introStep < 3) {
     if (curtainThemes[draft.templateId]) {
-      return <>{audio}<CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} /></>
+      return <>{audio}<CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} guestName={guestName} /></>
     }
     if (
       draft.templateId === "royal-blue" ||

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { InvitedKicker } from "./InvitedKicker"
 import type { InviteDraft } from "../types"
 
 type Props = {
@@ -91,6 +92,7 @@ export function EstateOpening({ draft, step, onOpen, onComplete, onSkip, colorwa
 
   return (
     <main className="vaux-open-screen" aria-label="شاشة فتح الدعوة">
+    <InvitedKicker />
       <div className="vaux-canvas-wrapper" onClick={handleStart}>
         <canvas
           ref={canvasRef}

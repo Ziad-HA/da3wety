@@ -116,3 +116,45 @@ html body .curtain-screen .curtain-invite h1.invite-kicker.invite-kicker { margi
 .video-opening .curtain-invite > p { margin: 0 0 6px; font-family: "Aref Ruqaa", "Amiri", serif; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.6; color: #fff3dc; text-shadow: 0 2px 14px #000; }
 .video-opening .curtain-invite > p b { color: #f6dfae; font-weight: 700; }
 .video-opening .curtain-invite > button { margin-top: 6px; letter-spacing: .02em; backdrop-filter: blur(4px); }
+
+/* ===== ختم دهبي + انفجار ورد ===== */
+html body .video-opening .curtain-invite button.curtain-seal { min-height: 0; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 34% 28%, #fff0bd, #d9ac50 45%, #8f6420); color: #4a1a06; backdrop-filter: none; position: relative; animation: im-rise .9s 1s both, curtain-pulse 2.4s 2s infinite; }
+.video-opening .curtain-invite button.curtain-seal b { font-size: 30px; }
+.curtain-invite em { margin-top: 4px; animation-delay: 1.4s; }
+.seal-burst { position: absolute; inset: 0; pointer-events: none; }
+.seal-burst i { position: absolute; left: 50%; top: 50%; width: 14px; height: 18px; margin: -9px 0 0 -7px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #ffc9d6, #c8344f); opacity: 0; animation: im-burst .9s ease-out forwards; }
+@keyframes im-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.6); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) scale(1.1) rotate(160deg); } }
+
+/* ===== لودر اللوجو + كتم الصوت + أهلًا باسم الضيف ===== */
+.open-loader { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; gap: 14px; justify-items: center; background: #1c0509; color: #f0d39a; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 40px; }
+.open-loader i { width: 34px; height: 34px; border: 2px solid rgba(240,211,154,.25); border-top-color: #f0d39a; border-radius: 50%; animation: im-spin 1s linear infinite; }
+@keyframes im-spin { to { transform: rotate(360deg); } }
+.open-sound-toggle { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 6; width: 40px; height: 40px; border: 1px solid rgba(240,211,154,.6); border-radius: 50%; background: rgba(30,8,14,.55); color: #fff; font-size: 17px; cursor: pointer; }
+.invite-welcome { margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 24px; color: #f6dfae; text-shadow: 0 2px 12px #000; }
+.invite-kicker-lite { position: absolute; top: 9%; inset-inline: 0; z-index: 6; margin: 0; text-align: center; pointer-events: none; font-family: "Cormorant Garamond", "Amiri", serif; font-weight: 600; font-size: clamp(22px, 7vw, 34px); letter-spacing: .16em; text-transform: uppercase; color: #f6dfae; text-shadow: 0 0 14px rgba(246,223,174,.5), 0 2px 12px rgba(0,0,0,.8); animation: im-rise 1s .3s both; }
+.garden-opening .invite-kicker-lite { color: #5a6b4f; text-shadow: 0 1px 8px rgba(255,255,255,.7); }
+
+/* ===== شارة اتعملت بواسطة دعوتي ===== */
+.made-with-social { display: flex; gap: 10px; }
+.made-with .made-with-social a { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid currentColor; background: transparent; color: inherit; }
+
+/* ===== أسامي طويلة على الموبايل الصغير ===== */
+.palace-hero h1, .strip-names, .curtain-hero h1, .vaux-hero-card h1, .chx-hero-card h1, .curtain-invite > p, .garden-hero h1 { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+@media (max-width: 380px) { .palace-hero h1 { font-size: clamp(1.7rem, 9vw, 2.2rem); } .curtain-hero header h1 { font-size: clamp(24px, 8vw, 32px); } }
+
+/* ===== قبل وبعد ===== */
+.beaf { max-width: 1000px; margin: 0 auto; padding: 56px 16px; text-align: center; }
+.beaf-eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #b36a78; }
+.beaf h2 { margin: 10px 0 28px; font-size: clamp(26px, 6vw, 38px); color: #4a2d33; }
+.beaf-grid { display: grid; gap: 16px; }
+@media (min-width: 720px) { .beaf-grid { grid-template-columns: 1fr 1fr; } }
+.beaf-card { border-radius: 22px; padding: 22px; text-align: right; }
+.beaf-card h3 { margin: 0 0 12px; font-size: 22px; }
+.beaf-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; line-height: 1.8; }
+.beaf-card li::before { margin-inline-end: 8px; }
+.is-before { background: #f3ebe9; color: #6b5459; }
+.is-before li::before { content: "✕"; color: #b34a4a; }
+.is-after { background: #fff; border: 1px solid #ecd9dc; color: #4a2d33; box-shadow: 0 14px 34px rgba(166,66,87,.12); }
+.is-after li::before { content: "✓"; color: #3f8a5a; }
+.beaf-shots { display: flex; gap: 10px; margin-bottom: 14px; }
+.beaf-shots img { flex: 1; min-width: 0; height: 190px; object-fit: cover; border-radius: 14px; }
