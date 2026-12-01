@@ -60,7 +60,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
         </div>
       </section>
 
-      <InviteAdditions draft={draft} language={language} preview={preview} inviteId={inviteId} guestName={guestName} shareUrl={shareUrl} palette={palette} showParents={false} />
+      <InviteAdditions draft={draft} language={language} preview={preview} inviteId={inviteId} guestName={guestName} shareUrl={shareUrl} palette={palette} />
 
       <section className="curtain-closing">
         <h2>{en ? "We can’t wait to see you" : "في انتظاركم"}</h2>
