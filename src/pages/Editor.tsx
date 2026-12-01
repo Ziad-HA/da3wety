@@ -178,7 +178,7 @@ export function Editor() {
           </div>
           <div className="relative mx-auto w-full max-w-[390px]">
             {template.layout === "site" ? <a href={`/preview/${template.id}`} target="_blank" rel="noreferrer" className="mb-3 flex min-h-10 items-center justify-center rounded-full bg-[#a64257] px-4 text-xs font-bold text-white shadow-sm">{isEnglish ? "Open the full invitation preview ↗" : "افتح معاينة الدعوة كاملة بالظرف ↗"}</a> : null}
-            <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={isEnglish} /> : <Invitation draft={draft} en={isEnglish} activeField={active} onSelect={setActive} />}</PhonePreview>
+            <PhonePreview>{curtainThemes[template.id] ? <CurtainHero draft={draft} en={isEnglish} /> : <Invitation draft={draft} en={draft.language === "en"} activeField={active} onSelect={setActive} />}</PhonePreview>
           </div>
           <div className="mx-auto mt-4 flex max-w-[310px] items-center justify-between rounded-2xl border border-[#f0dce1] bg-white px-4 py-3">
             <span className="text-sm text-[#806b70]">{isEnglish ? "Invitation price" : "سعر الدعوة"}</span>
@@ -194,6 +194,17 @@ export function Editor() {
               <h2 className="mt-2 text-2xl font-extrabold text-[#4a2d33]">{step === 0 ? "أصحاب الفرحة" : step === 1 ? "ميعاد ومكان المناسبة" : "إضافات على ذوقك"}</h2>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1"><span className="rounded-full bg-[#fff8f8] px-3 py-1.5 text-[11px] font-semibold text-[#9a8187]">{isEnglish ? "Saved automatically on this device" : "بتتحفظ على جهازك تلقائيًا"}</span><a href="#live-preview" className="text-[11px] font-bold text-[#a64257] underline underline-offset-4 lg:hidden">{isEnglish ? "View preview ↓" : "شوف المعاينة ↓"}</a></div>
+          </div>
+
+          <div className="mt-4 rounded-2xl border border-[#f0dce1] bg-white p-4">
+            <label className="field">
+              <span>{isEnglish ? "Invitation language" : "لغة الدعوة"}</span>
+              <select value={draft.language || "ar"} onChange={(event) => update({ language: event.target.value as "ar" | "en" })}>
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+              </select>
+              <small className="mt-1 block text-xs leading-6 text-[#90777d]">{isEnglish ? "Choose the language guests will see when they open your invitation. Guests can switch languages where the toggle is available." : "اختار اللغة اللي الضيوف هيشوفوا بيها الدعوة. ويمكن للضيف التبديل للعربية أو الإنجليزية من زر اللغة في القوالب المدعومة."}</small>
+            </label>
           </div>
 
           <div className="mt-5 rounded-2xl border border-[#f3e6e9] bg-[#fffdfd] p-4">
