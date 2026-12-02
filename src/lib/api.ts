@@ -27,7 +27,8 @@ export type Dashboard = {
 export type AdminOrder = {
   id: string; ownerToken: string; packageId: string; quantity: number; amount: number; method: string
   status: "pending" | "paid" | "rejected" | "expired"
-  refNo: string | null; createdAt: string; paidAt: string | null; expiresAt: string | null\n  partnerId?: string | null; referralCode?: string | null; discountAmount?: number
+  refNo: string | null; createdAt: string; paidAt: string | null; expiresAt: string | null
+  partnerId?: string | null; referralCode?: string | null; discountAmount?: number
   invites: { id: string; draft: InviteDraft; revokedAt: string | null }[]
 }
 
