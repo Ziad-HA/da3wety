@@ -71,7 +71,10 @@ async function create(req: Req, res: Res) {
           p_owner_token: token,
           p_user_id: user?.id ?? null,
           p_invite_id: candidateInviteId,
-          p_draft: draft,\n          p_partner_id: partner?.id ?? null,\n          p_referral_code: partner?.promo_code ?? null,\n          p_discount_amount: partner ? 50 : 0,
+          p_draft: draft,
+          p_partner_id: partner?.id ?? null,
+          p_referral_code: partner?.promo_code ?? null,
+          p_discount_amount: partner ? 50 : 0,
         },
       })
       created = rows[0]
