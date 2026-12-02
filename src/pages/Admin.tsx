@@ -175,6 +175,7 @@ export function Admin() {
                   </div>
 
                   {o.refNo === "customer-confirmed" ? <p className="mt-3 rounded-xl bg-[#fff9ed] px-3 py-2 text-xs leading-6 text-[#795a2d]">العميل أكد إنه حوّل، لكن ده مش إثبات لوصول الفلوس. راجع محفظتك قبل اعتماد الطلب.</p> : null}
+                  {o.partnerId ? <p className="mt-2 rounded-xl bg-[#f6f0f8] px-3 py-2 text-xs text-[#684777]">إحالة شريك: <strong>{o.referralCode}</strong> · خصم العميل: {o.discountAmount ?? 50} جنيه · عمولة الشريك: 50 جنيه عند التحقق من الدفع.</p> : null}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" onClick={() => void copyLink(o.id, o.ownerToken)} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك لوحة العميل ✓" : "نسخ لينك لوحة العميل"}</button>
                     {o.invites.map((invite) => <div key={invite.id} className="flex flex-wrap items-center gap-2">
