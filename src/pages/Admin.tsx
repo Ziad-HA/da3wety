@@ -58,6 +58,7 @@ export function Admin() {
   }, [])
 
   async function act(id: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) {
+    const orderAmount = orders?.find((order) => order.id === id)?.amount ?? 300
     const message = action === "revoke_invite"
       ? "متأكد إنك عايز تلغي الدعوة دي تحديدًا؟ رابطها هيتوقف فورًا، والطلب نفسه هيفضل كما هو."
       : action === "restore_invite"
@@ -65,8 +66,8 @@ export function Admin() {
         : action === "reject"
           ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
           : action === "verify"
-            ? "أكدت وصول الـ 300 جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع."
-            : "هل راجعت التحويل واتأكدت إن الـ 300 جنيه وصلوا فعلًا؟"
+            ? `أكدت وصول الـ ${orderAmount} جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع.`
+            : `هل راجعت التحويل واتأكدت إن الـ ${orderAmount} جنيه وصلوا فعلًا؟`
     if (!window.confirm(message)) return
     setBusy(inviteId ? `invite-${inviteId}` : id)
     setError("")
@@ -184,7 +185,7 @@ export function Admin() {
                       <button type="button" disabled={busy === `invite-${invite.id}`} onClick={() => void act(o.id, invite.revokedAt ? "restore_invite" : "revoke_invite", invite.id)} className={`min-h-9 rounded-full px-4 text-xs font-bold disabled:opacity-50 ${invite.revokedAt ? "border border-[#08745d] text-[#08745d]" : "border border-red-200 text-red-800"}`}>{busy === `invite-${invite.id}` ? "..." : invite.revokedAt ? "إعادة تفعيل الدعوة" : "إلغاء هذه الدعوة"}</button>
                     </div>)}
                     {o.status === "pending" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "approve")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد وصول التحويل وتفعيل"}</button> : null}
-                    {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد استلام الـ 300 جنيه"}</button> : null}
+                    {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : `تأكيد استلام الـ ${o.amount} جنيه`}</button> : null}
                     {unverified ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "reject")} className="min-h-9 rounded-full border border-red-200 px-4 text-xs font-bold text-red-800 disabled:opacity-50">{busy === o.id ? "..." : "إلغاء الطلب وتعطيل الدعوة"}</button> : null}
                   </div>
                   {verified ? <p className="mt-3 text-xs text-[#38764a]">تم تسجيل مراجعة الدفع{ o.paidAt ? ` بتاريخ ${formatDate(o.paidAt)}` : ""}.</p> : null}
