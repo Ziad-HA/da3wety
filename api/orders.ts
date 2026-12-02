@@ -38,6 +38,17 @@ async function create(req: Req, res: Res) {
   const refNo = "customer-confirmed"
 
   const pkg = getPackage(String(b.packageId))
+  const referralCode = String(b.referralCode ?? "").trim().toUpperCase()
+  if (referralCode && !user) return send(res, 401, { error: "referral_login_required" })
+  let partner: { id: string; user_id: string; promo_code: string } | null = null
+  if (referralCode) {
+    if (!/^[A-Z0-9]{5,20}$/.test(referralCode)) return send(res, 400, { error: "invalid_referral" })
+    const matches = await db<Array<{ id: string; user_id: string; promo_code: string }>>(
+      `partners?promo_code=${eq(referralCode)}&status=eq.approved&select=id,user_id,promo_code`,
+    )
+    if (!matches.length || (user && matches[0].user_id === user.id)) return send(res, 400, { error: "invalid_referral" })
+    partner = matches[0]
+  }
   const token = ownerToken()
   const requestedOrderId = String(b.orderId ?? "")
   const safeRequestedOrderId = /^DA3-\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
@@ -55,13 +66,16 @@ async function create(req: Req, res: Res) {
           p_order_id: candidateOrderId,
           p_package_id: pkg.id,
           p_quantity: pkg.quantity,
-          p_amount: pkg.price,
+          p_amount: pkg.price - (partner ? 50 : 0),
           p_method: method,
           p_ref_no: refNo,
           p_owner_token: token,
           p_user_id: user?.id ?? null,
           p_invite_id: candidateInviteId,
           p_draft: draft,
+          p_partner_id: partner?.id ?? null,
+          p_referral_code: partner?.promo_code ?? null,
+          p_discount_amount: partner ? 50 : 0,
         },
       })
       created = rows[0]
@@ -79,7 +93,7 @@ async function create(req: Req, res: Res) {
   })
   if (!activated.length) return send(res, 409, { error: "activation_failed" })
 
-  await notifyOwner(`طلب اتفعّل بإقرار العميل (غير متحقق آليًا): ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method}`)
+  await notifyOwner(`طلب اتفعّل بإقرار العميل (غير متحقق آليًا): ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price - (partner ? 50 : 0)} ج\n${method}\nكود الشريك: ${partner?.promo_code ?? "بدون"}`)
   return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: "paid" })
 }
 

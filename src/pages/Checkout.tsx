@@ -21,6 +21,7 @@ export function Checkout() {
   const { isEnglish } = useLanguage()
   const navigate = useNavigate()
   const draft = readDraft()
+  const [referralCode] = useState(() => { try { const code=localStorage.getItem("da3wety-referral-code") ?? ""; const at=Number(localStorage.getItem("da3wety-referral-code-at") ?? 0); return Date.now()-at < 30*86400000 ? code : "" } catch { return "" } })
   const [paidPkg, setPaidPkg] = useState("")
   const [paidRemaining, setPaidRemaining] = useState(0)
   const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
@@ -54,6 +55,7 @@ export function Checkout() {
   const template = getTemplate(draft.templateId)!
 
   const cont = Boolean(paidToken)
+  const finalPrice = cont ? bundle.price : bundle.price - (referralCode ? 50 : 0)
   const dbOn = Boolean(health?.db)
   const tooFar = isDateTooFar(draft.date)
   const methodsShown = methods.filter((m) => isWalletMethodAvailable(m.id as "vodafone" | "instapay"))
@@ -78,9 +80,11 @@ export function Checkout() {
       if (!selfConfirmed) { setError("أكد الأول إنك أتممت التحويل بالفعل."); return }
       setBusy(true)
       const session = supabase ? (await supabase.auth.getSession()).data.session : null
-      const r = await createOrder({ draft, packageId: bundle.id, method, orderId }, session?.access_token)
+      if (referralCode && !session) { setBusy(false); setError("سجّل دخولك عشان تستخدم خصم الشريك ونمنع الإحالات الذاتية."); return }
+      const r = await createOrder({ draft, packageId: bundle.id, method, orderId, referralCode }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
+      try { localStorage.removeItem("da3wety-referral-code"); localStorage.removeItem("da3wety-referral-code-at") } catch { /* ignore */ }
       clearPendingOrder()
       donePath.current = "/done/" + r.data.inviteId
       track("order")
@@ -110,7 +114,7 @@ export function Checkout() {
           </div>
           <div className="mt-4 flex items-start justify-between gap-3">
             <div><h2 className="font-bold text-[#4a2d33]">{template.name}</h2><p className="mt-1 text-sm text-[#806b70]">{draft.groom} و{draft.bride}</p></div>
-            <p className="font-bold text-[#a64257]">{money(bundle.price)}</p>
+            <p className="font-bold text-[#a64257]">{money(finalPrice)}</p>
           </div>
           <Link to={`/editor/${draft.templateId}`} className="mt-4 inline-block text-sm font-bold text-[#a64257] hover:underline">{isEnglish ? "Edit details" : "تعديل التفاصيل"}</Link>
         </aside>
@@ -120,10 +124,10 @@ export function Checkout() {
             <p className="text-sm text-[#806b70]">{isEnglish ? "Package" : "الباقة"}</p>
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
               <strong className="text-lg text-[#4a2d33]">{bundle.name}</strong>
-              <strong className="text-xl text-[#08745d]">{money(bundle.price)}</strong>
+              <strong className="text-xl text-[#08745d]">{money(finalPrice)}</strong>
             </div>
             <p className="mt-2 text-sm text-[#806b70]">
-              {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
+              {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : referralCode ? (isEnglish ? "Partner referral discount applied: 50 EGP off." : "تم تطبيق خصم الشريك بقيمة 50 جنيه.") : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
             </p>
           </div>
 
@@ -162,7 +166,7 @@ export function Checkout() {
               </div>
 
                 {!dbOn ? <p className="mt-5 rounded-2xl bg-[#fff9ed] p-4 text-sm leading-7 text-[#795a2d]">تسجيل الطلبات غير متاح مؤقتًا. مش هيتخصم منك أي مبلغ لحد ما الخدمة ترجع.</p> : walletsArePlaceholders ? <p className="mt-5 rounded-2xl bg-[#fffafa] p-4 text-sm leading-7 text-[#806b70]">وسائل التحويل اليدوي غير مفعّلة حاليًا حتى يتم تأكيد بياناتها. جرّب لاحقًا أو تواصل معانا.</p> : <div className="mt-5 rounded-2xl bg-[#fffafa] p-4 ring-1 ring-[#f0dce1]">
-                  <p className="text-sm text-[#806b70]">{isEnglish ? `Transfer ${money(bundle.price)} to` : `حوّل ${money(bundle.price)} إلى`} {destination}</p>
+                  <p className="text-sm text-[#806b70]">{isEnglish ? `Transfer ${money(finalPrice)} to` : `حوّل ${money(bundle.price)} إلى`} {destination}</p>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2"><p className="text-xl font-bold text-[#4a2d33]" dir="ltr">{destination}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(destination); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("مش قادرين ننسخ الرقم تلقائيًا؛ اضغط مطولًا على الرقم وانسخه."); } }} className="min-h-9 rounded-full border border-[#e8c8cf] bg-white px-3 text-xs font-bold text-[#a64257]">{copied ? "تم النسخ ✓" : "نسخ الرقم"}</button></div>
                   <p className="mt-4 text-xs text-[#806b70]">{isEnglish ? "Order number — include it in the transfer note" : "رقم الطلب — اكتبه في ملاحظة التحويل"}</p>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-2"><p className="break-all font-mono text-sm text-[#a64257]">{orderId}</p><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(orderId); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { setError("انسخ رقم الطلب يدويًا بالضغط المطول عليه."); } }} className="text-[11px] font-bold text-[#a64257] underline underline-offset-4">{copied ? "تم النسخ ✓" : "نسخ"}</button></div>
@@ -176,7 +180,7 @@ export function Checkout() {
             </>
           )}
 
-          {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
+          {error ? <div className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert"><p>{error}</p>{referralCode && error.includes("سجّل دخولك") ? <Link to="/auth" className="mt-2 inline-block underline underline-offset-4">تسجيل الدخول</Link> : null}</div> : null}
           <div className="fixed inset-x-0 bottom-0 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3e6e9] bg-white/95 px-4 py-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur sm:static sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
             <div><p className="text-xs text-[#806b70]">{cont ? "المطلوب الآن" : "إجمالي الباقة"}</p><p className="text-xl font-bold text-[#4a2d33]">{cont ? "بدون دفع إضافي" : money(bundle.price)}</p></div>
             <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || tooFar || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay") || !selfConfirmed))}>
