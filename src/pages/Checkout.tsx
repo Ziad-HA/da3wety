@@ -55,6 +55,7 @@ export function Checkout() {
   const template = getTemplate(draft.templateId)!
 
   const cont = Boolean(paidToken)
+  const finalPrice = cont ? bundle.price : bundle.price - (referralCode ? 50 : 0)
   const dbOn = Boolean(health?.db)
   const tooFar = isDateTooFar(draft.date)
   const methodsShown = methods.filter((m) => isWalletMethodAvailable(m.id as "vodafone" | "instapay"))
@@ -82,6 +83,7 @@ export function Checkout() {
       const r = await createOrder({ draft, packageId: bundle.id, method, orderId, referralCode }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
+      try { localStorage.removeItem("da3wety-referral-code"); localStorage.removeItem("da3wety-referral-code-at") } catch { /* ignore */ }
       clearPendingOrder()
       donePath.current = "/done/" + r.data.inviteId
       track("order")
@@ -121,7 +123,7 @@ export function Checkout() {
             <p className="text-sm text-[#806b70]">{isEnglish ? "Package" : "الباقة"}</p>
             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
               <strong className="text-lg text-[#4a2d33]">{bundle.name}</strong>
-              <strong className="text-xl text-[#08745d]">{money(bundle.price)}</strong>
+              <strong className="text-xl text-[#08745d]">{money(finalPrice)}</strong>
             </div>
             <p className="mt-2 text-sm text-[#806b70]">
               {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : referralCode ? (isEnglish ? "Partner referral discount applied: 50 EGP off." : "تم تطبيق خصم الشريك بقيمة 50 جنيه.") : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
