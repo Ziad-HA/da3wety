@@ -21,7 +21,7 @@ export function Checkout() {
   const { isEnglish } = useLanguage()
   const navigate = useNavigate()
   const draft = readDraft()
-  const [referralCode] = useState(() => { try { return localStorage.getItem("da3wety-referral-code") ?? "" } catch { return "" } })
+  const [referralCode] = useState(() => { try { const code=localStorage.getItem("da3wety-referral-code") ?? ""; const at=Number(localStorage.getItem("da3wety-referral-code-at") ?? 0); return Date.now()-at < 30*86400000 ? code : "" } catch { return "" } })
   const [paidPkg, setPaidPkg] = useState("")
   const [paidRemaining, setPaidRemaining] = useState(0)
   const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
