@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto"
+import { createHash } from "node:crypto"
 import { authenticatedUser } from "./_lib/auth.js"
 import { body, clientIp, header, limited, send, type Req, type Res } from "./_lib/http.js"
 import { db, dbReady, eq } from "./_lib/db.js"
@@ -49,7 +49,7 @@ async function recordClick(req:Req,res:Res,code:string) {
   const rows=await db<Partner[]>(`partners?promo_code=${eq(code)}&status=eq.approved&select=id`)
   if(!rows.length) return send(res,404,{error:"code_not_found"})
   const ua=header(req,"user-agent").slice(0,300)
-  const secret=process.env.PARTNER_HASH_SECRET ?? process.env.ADMIN_KEY ?? "da3wety-partner-click"
+  const secret=process.env.PARTNER_HASH_SECRET ?? process.env.ADMIN_KEY ?? ""
   const visitorHash=createHash("sha256").update(`${clientIp(req)}|${ua}|${secret}`).digest("hex")
   const since=new Date(Date.now()-24*3600000).toISOString()
   const prior=await db<Array<{id:number}>>(`partner_clicks?partner_id=eq.${rows[0].id}&visitor_hash=eq.${visitorHash}&clicked_at=gte.${encodeURIComponent(since)}&select=id&limit=1`)
