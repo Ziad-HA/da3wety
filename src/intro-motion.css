@@ -131,8 +131,8 @@ html body .video-opening .curtain-invite button.curtain-seal { min-height: 0; wi
 @keyframes im-spin { to { transform: rotate(360deg); } }
 .open-sound-toggle { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 6; width: 40px; height: 40px; border: 1px solid rgba(240,211,154,.6); border-radius: 50%; background: rgba(30,8,14,.55); color: #fff; font-size: 17px; cursor: pointer; }
 .invite-welcome { margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 24px; color: #f6dfae; text-shadow: 0 2px 12px #000; }
-.invite-kicker-lite { position: absolute; top: 9%; inset-inline: 0; z-index: 6; margin: 0; text-align: center; pointer-events: none; font-family: "Cormorant Garamond", "Amiri", serif; font-weight: 600; font-size: clamp(22px, 7vw, 34px); letter-spacing: .16em; text-transform: uppercase; color: #f6dfae; text-shadow: 0 0 14px rgba(246,223,174,.5), 0 2px 12px rgba(0,0,0,.8); animation: im-rise 1s .3s both; }
-.garden-opening .invite-kicker-lite { color: #5a6b4f; text-shadow: 0 1px 8px rgba(255,255,255,.7); }
+.invite-kicker-lite { position: absolute; top: 11%; left: 50%; transform: translateX(-50%); z-index: 6; margin: 0; padding: 9px 22px; white-space: nowrap; text-align: center; pointer-events: none; border: 1px solid rgba(240,211,154,.8); border-radius: 999px; background: rgba(58,14,28,.62); backdrop-filter: blur(6px); font-family: "Cormorant Garamond", "Amiri", serif; font-weight: 700; font-size: clamp(18px, 5.6vw, 28px); letter-spacing: .16em; text-transform: uppercase; color: #f6dfae; text-shadow: 0 0 12px rgba(246,223,174,.5); box-shadow: 0 6px 22px rgba(0,0,0,.25); animation: im-kicker 1s .3s both; }
+@keyframes im-kicker { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ===== شارة اتعملت بواسطة دعوتي ===== */
 .made-with-social { display: flex; gap: 10px; }
@@ -158,3 +158,14 @@ html body .video-opening .curtain-invite button.curtain-seal { min-height: 0; wi
 .is-after li::before { content: "✓"; color: #3f8a5a; }
 .beaf-shots { display: flex; gap: 10px; margin-bottom: 14px; }
 .beaf-shots img { flex: 1; min-width: 0; height: 190px; object-fit: cover; border-radius: 14px; }
+
+/* ===== طبقة رومانسية فوق الدعوات العادية ===== */
+.ambient-romance { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.ambient-romance .petal-rain { position: absolute; --petal-a: #ffc2d1; --petal-b: #e0607e; }
+.amb-heart { position: absolute; bottom: -8%; color: #e0607e; opacity: 0; text-shadow: 0 0 10px rgba(255,170,190,.9); animation: im-heart linear infinite both; }
+@keyframes im-heart { 0% { transform: translateY(0) scale(.6); opacity: 0; } 12% { opacity: .75; } 50% { transform: translate(14px, -52vh) scale(1); } 90% { opacity: .6; } 100% { transform: translate(-10px, -108vh) scale(1.15); opacity: 0; } }
+.amb-spark { position: absolute; color: #f6dfae; font-style: normal; font-size: 13px; opacity: 0; text-shadow: 0 0 8px rgba(246,223,174,.95); animation: im-twinkle 3.6s ease-in-out infinite; }
+@keyframes im-twinkle { 0%, 100% { opacity: 0; transform: scale(.5) rotate(0); } 50% { opacity: .95; transform: scale(1.25) rotate(45deg); } }
+@media (max-width: 600px) { .amb-heart:nth-of-type(n+6), .amb-spark:nth-of-type(n+8) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ambient-romance, .invite-kicker-lite { animation: none; } .ambient-romance { display: none; } }
+button:has(> .env-back) > .invite-kicker-lite { top: 12px; padding: 6px 16px; font-size: clamp(13px, 4vw, 17px); }

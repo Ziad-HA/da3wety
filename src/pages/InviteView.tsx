@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
+import { AmbientRomance } from "../components/AmbientRomance"
 import { MadeWith } from "../components/MadeWith"
 import { VenueMap } from "../components/VenueMap"
 import { PhotoMoments } from "../components/PhotoMoments"
@@ -64,7 +65,12 @@ export function InviteView() {
   return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} guestName={guestName} />
 }
 
-function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
+function InviteBody(props: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
+  const plain = !curtainThemes[props.draft.templateId] && props.draft.templateId !== "golden-palace"
+  return <><InviteBodyInner {...props} />{plain ? <AmbientRomance /> : null}</>
+}
+
+function InviteBodyInner({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
   const template = getTemplate(draft.templateId)
   const [now, setNow] = useState(() => Date.now())
   const [introStep, setIntroStep] = useState(0)
