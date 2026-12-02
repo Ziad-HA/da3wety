@@ -71,22 +71,18 @@ export default async function handler(req: Req, res: Res) {
         if (order.status !== "pending") return send(res, 409, { error: "not_pending" })
         const drafts = await db<InviteRow[]>(`invites?order_id=${eq(id)}&select=draft`)
         const paidAt = new Date()
-        const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.pending`, {
-          method: "PATCH",
-          body: { status: "paid", paid_at: paidAt.toISOString(), expires_at: expiresAt(paidAt, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)), ref_no: "admin-verified" },
+        const rows = await db<Array<{verified:boolean}>>("rpc/verify_da3wety_order_payment", {
+          method:"POST",
+          body:{p_order_id:id,p_expires_at:expiresAt(paidAt,drafts.map((i)=>(i.draft as {date?:unknown}|null)?.date))}
         })
-        if (!rows.length) return send(res,409,{error:"order_changed"})
-        await db("rpc/award_partner_commission",{method:"POST",body:{p_order_id:id}})
-        return send(res,200,{ok:true,status:"paid",verified:true})
+        return rows[0]?.verified ? send(res,200,{ok:true,status:"paid",verified:true}) : send(res,409,{error:"order_changed"})
       }
       if (action === "verify") {
         if (order.status !== "paid" || order.ref_no !== "customer-confirmed") return send(res, 409, { error: "not_unverified" })
-        const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.paid&ref_no=eq.customer-confirmed`, {
-          method: "PATCH", body: { ref_no: "admin-verified" },
+        const rows = await db<Array<{verified:boolean}>>("rpc/verify_da3wety_order_payment", {
+          method:"POST",body:{p_order_id:id,p_expires_at:null}
         })
-        if (!rows.length) return send(res,409,{error:"order_changed"})
-        await db("rpc/award_partner_commission",{method:"POST",body:{p_order_id:id}})
-        return send(res,200,{ok:true,status:"paid",verified:true})
+        return rows[0]?.verified ? send(res,200,{ok:true,status:"paid",verified:true}) : send(res,409,{error:"order_changed"})
       }
       // Pending orders can be rejected; self-attested orders can also be revoked if no transfer arrived.
       if (order.status !== "pending" && !(order.status === "paid" && order.ref_no === "customer-confirmed")) {
