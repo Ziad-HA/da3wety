@@ -311,7 +311,7 @@ function InviteBodyInner({ draft, inviteId, code, guestName }: { draft: InviteDr
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
           <Invitation draft={draft} en={language === "en"} />
         </div>
-        <InviteParents draft={draft} language={language} guestName={guestName} palette={additionsPalette} />
+        <InviteParents draft={draft} language={language} palette={additionsPalette} />
         {isCardPage ? <SiteInvite draft={draft} template={template} language={language} sectionsOnly /> : null}
         <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
         {isCardPage ? null : <>
