@@ -14,7 +14,13 @@ export default async function handler(req: Req, res: Res) {
       const orders = await db<OrderRow[]>("orders?select=*&order=created_at.desc&limit=200")
       const ids = orders.map((o) => o.id)
       const invites = ids.length ? await db<InviteRow[]>(`invites?order_id=in.(${ids.join(",")})&select=id,order_id,draft,revoked_at`) : []
+      const [partners, commissions, payouts] = await Promise.all([
+        db<Array<Record<string, unknown>>>("partners?select=*&order=created_at.desc&limit=500"),
+        db<Array<Record<string, unknown>>>("partner_commissions?select=*&order=earned_at.desc&limit=1000"),
+        db<Array<Record<string, unknown>>>("partner_payouts?select=*&order=created_at.desc&limit=500"),
+      ])
       return send(res, 200, {
+        partners, commissions, payouts,
         orders: orders.map((o) => ({
           id: o.id, ownerToken: o.owner_token, packageId: o.package_id, quantity: o.quantity,
           amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,
@@ -68,14 +74,18 @@ export default async function handler(req: Req, res: Res) {
           method: "PATCH",
           body: { status: "paid", paid_at: paidAt.toISOString(), expires_at: expiresAt(paidAt, drafts.map((i) => (i.draft as { date?: unknown } | null)?.date)), ref_no: "admin-verified" },
         })
-        return rows.length ? send(res, 200, { ok: true, status: "paid", verified: true }) : send(res, 409, { error: "order_changed" })
+        if (!rows.length) return send(res,409,{error:"order_changed"})
+        await db("rpc/award_partner_commission",{method:"POST",body:{p_order_id:id}})
+        return send(res,200,{ok:true,status:"paid",verified:true})
       }
       if (action === "verify") {
         if (order.status !== "paid" || order.ref_no !== "customer-confirmed") return send(res, 409, { error: "not_unverified" })
         const rows = await db<OrderRow[]>(`orders?id=${eq(id)}&status=eq.paid&ref_no=eq.customer-confirmed`, {
           method: "PATCH", body: { ref_no: "admin-verified" },
         })
-        return rows.length ? send(res, 200, { ok: true, status: "paid", verified: true }) : send(res, 409, { error: "order_changed" })
+        if (!rows.length) return send(res,409,{error:"order_changed"})
+        await db("rpc/award_partner_commission",{method:"POST",body:{p_order_id:id}})
+        return send(res,200,{ok:true,status:"paid",verified:true})
       }
       // Pending orders can be rejected; self-attested orders can also be revoked if no transfer arrived.
       if (order.status !== "pending" && !(order.status === "paid" && order.ref_no === "customer-confirmed")) {
