@@ -6,7 +6,7 @@ export function ReferralTracker() {
   useEffect(() => {
     const code = new URLSearchParams(location.search).get("ref")?.trim().toUpperCase()
     if (!code || !/^[A-Z0-9]{5,20}$/.test(code)) return
-    try { localStorage.setItem("da3wety-referral-code", code) } catch { /* storage may be unavailable */ }
+    try { localStorage.setItem("da3wety-referral-code", code); localStorage.setItem("da3wety-referral-code-at", String(Date.now())) } catch { /* storage may be unavailable */ }
     void fetch("/api/partners", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
