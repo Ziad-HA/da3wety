@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { AdminExtras } from "../components/AdminExtras"
+import { AdminExtras } from "../components/AdminExtras"\nimport { AdminPartners } from "../components/AdminPartners"
 import { adminAct, adminList, type AdminOrder } from "../lib/api"
 
 const KEY = "da3wetna-admin-key"
@@ -138,7 +138,7 @@ export function Admin() {
 
           {stats.review > 0 ? <div className="mt-5 rounded-2xl border border-[#f0d9ad] bg-[#fff9ed] p-4 text-sm leading-7 text-[#795a2d]"><strong>فيه {stats.review} طلب محتاج مراجعة.</strong> الطلب اللي اتفعّل بإقرار العميل يفضل غير مؤكد لحد ما تراجع حسابك وتتأكد إن المبلغ وصل فعلًا.</div> : null}
 
-          <AdminExtras adminKey={key.trim()} />
+          <AdminExtras adminKey={key.trim()} />\n          <AdminPartners adminKey={key.trim()} />
 
           <div className="mt-6">
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث برقم الطلب أو أسماء العروسين أو القاعة..." className="min-h-12 w-full rounded-2xl border border-[#ecd5da] bg-white px-4 text-sm outline-none focus:border-[#b83b50]" />
