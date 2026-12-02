@@ -54,7 +54,7 @@ export function getHealth(): Promise<Health> {
   return healthPromise
 }
 
-export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo?: string; orderId: string }, accessToken?: string) =>
+export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo?: string; orderId: string; referralCode?: string }, accessToken?: string) =>
   call<{ orderId: string; ownerToken: string; inviteId: string; status: string; error?: string }>("/api/orders", {
     method: "POST",
     json: payload,
