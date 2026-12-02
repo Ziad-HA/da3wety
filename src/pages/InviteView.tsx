@@ -123,6 +123,14 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     document.title = `دعوة ${draft.groom} و${draft.bride}`
   }, [draft])
 
+  // عدّاد فتح الدعوة: مرة لكل فتحة، و"جهاز جديد" لو أول مرة من المتصفح ده
+  useEffect(() => {
+    if (!inviteId) return
+    let fresh = true
+    try { fresh = !localStorage.getItem(`da3-seen-${inviteId}`); localStorage.setItem(`da3-seen-${inviteId}`, "1") } catch { /* مش مهم */ }
+    fetch("/api/rsvp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ view: true, inviteId, fresh }), keepalive: true }).catch(() => undefined)
+  }, [inviteId])
+
   if (!template) return null
   const isStrip = template.layout === "strip"
   const isSite = template.layout === "site"

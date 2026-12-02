@@ -7,7 +7,7 @@ export type DashboardInvite = {
   id: string
   draft: InviteDraft
   createdAt: string
-  summary: { replies: number; attending: number; declined: number; guests: number }
+  summary: { replies: number; attending: number; declined: number; guests: number; views?: number; visitors?: number }
   rsvps: Rsvp[]
 }
 export type AccountInvite = Omit<DashboardInvite, "rsvps">

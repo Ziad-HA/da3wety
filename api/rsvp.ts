@@ -13,6 +13,12 @@ export default async function handler(req: Req, res: Res) {
     if (limited(`rsvp:${clientIp(req)}`, 15, 3600_000)) return send(res, 429, { error: "slow_down" })
     const b = body(req)
     const id = String(b.inviteId ?? "")
+    if (b.view === true) {
+      // عدّاد فتح الدعوة: مابيتحسبش أكتر من 40 مرة في الساعة من نفس الجهاز/الشبكة
+      if (!/^[a-z0-9]{6,12}$/.test(id) || limited(`view:${clientIp(req)}`, 40, 3600_000)) return send(res, 204, {})
+      try { await db("rpc/bump_invite_view", { method: "POST", body: { p_id: id, p_fresh: b.fresh === true }, prefer: "return=minimal" }) } catch { /* العدّاد مش أساسي */ }
+      return send(res, 204, {})
+    }
     const name = clean(b.name, 60)
     const phone = clean(b.phone, 24)
     const rawPhoneDigits = phone.replace(/\D/g, "")

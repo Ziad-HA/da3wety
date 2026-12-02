@@ -51,3 +51,15 @@ export type OrderRow = {
 }
 export type InviteRow = { id: string; order_id: string; draft: unknown; created_at: string }
 export type RsvpRow = { id: number; invite_id: string; name: string; phone: string; attending: boolean; guests: number; note: string | null; created_at: string }
+
+/** عدّاد فتح الدعوات. لو الجدول لسه مش موجود نرجّع صفر بدل ما نكسر الصفحة. */
+export async function viewCounts(ids: string[]): Promise<Map<string, { views: number; visitors: number }>> {
+  const map = new Map<string, { views: number; visitors: number }>()
+  const safe = ids.filter((id) => /^[a-z0-9]{6,12}$/.test(id))
+  if (!safe.length) return map
+  try {
+    const rows = await db<{ invite_id: string; views: number; visitors: number }[]>(`invite_views?invite_id=in.(${safe.join(",")})&select=invite_id,views,visitors`)
+    for (const row of rows) map.set(row.invite_id, { views: row.views, visitors: row.visitors })
+  } catch { /* الجدول مش متعمل لسه */ }
+  return map
+}

@@ -1,5 +1,5 @@
 import { authenticatedUser } from "./_lib/auth.js"
-import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
+import { viewCounts, db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { body, clientIp, limited, send, type Req, type Res } from "./_lib/http.js"
 
 type OwnedOrder = OrderRow & { user_id: string | null }
@@ -30,6 +30,7 @@ async function listOrders(req: Req, res: Res, userId: string) {
   const rsvps = inviteIds.length
     ? await db<RsvpRow[]>(`rsvps?invite_id=in.(${inviteIds.join(",")})&select=*&order=created_at.desc&limit=2000`)
     : []
+  const views = await viewCounts(inviteIds)
 
   return send(res, 200, {
     orders: orders.map((order) => {
@@ -59,6 +60,8 @@ async function listOrders(req: Req, res: Res, userId: string) {
               attending: attending.length,
               declined: mine.length - attending.length,
               guests: attending.reduce((total, rsvp) => total + rsvp.guests, 0),
+              views: views.get(invite.id)?.views ?? 0,
+              visitors: views.get(invite.id)?.visitors ?? 0,
             },
           }
         }),
