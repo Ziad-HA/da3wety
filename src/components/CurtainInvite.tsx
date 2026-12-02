@@ -2,7 +2,7 @@ import { useState } from "react"
 import { mapLink } from "../lib/maps"
 import type { InviteDraft } from "../types"
 import { CurtainHero } from "./Curtain"
-import { InviteAdditions } from "./InviteAdditions"
+import { InviteAdditions, InviteParents } from "./InviteAdditions"
 import { Invitation } from "./Invitation"
 import { PhotoMoments } from "./PhotoMoments"
 import { downloadIcs } from "./SiteInvite"
@@ -40,6 +40,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
       <CurtainHero draft={draft} en={en} />
       {guestName ? <p className="curtain-guest">{en ? `Welcome ${guestName}` : `أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا`}</p> : null}
       <Invitation draft={draft} en={en} />
+      <InviteParents draft={draft} language={language} palette={palette} />
 
       {story.length ? (
         <section className="curtain-panel">
@@ -60,7 +61,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
         </div>
       </section>
 
-      <InviteAdditions draft={draft} language={language} preview={preview} inviteId={inviteId} guestName={guestName} shareUrl={shareUrl} palette={palette} />
+      <InviteAdditions draft={draft} language={language} preview={preview} inviteId={inviteId} guestName={guestName} shareUrl={shareUrl} palette={palette} showParents={false} />
 
       <section className="curtain-closing">
         <h2>{en ? "We can’t wait to see you" : "في انتظاركم"}</h2>

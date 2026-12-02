@@ -6,7 +6,7 @@ import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { VenueMap } from "./VenueMap"
 import { Invitation } from "./Invitation"
-import { InviteAdditions } from "./InviteAdditions"
+import { InviteParents } from "./InviteAdditions"
 import type { InviteDraft, Template } from "../types"
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -147,7 +147,8 @@ export function SiteInvite({ draft, template, rsvp, shareUrl = "", musicOn = fal
         </section>
       )) : null}
 
-      {!sectionsOnly && (draft.templateId === "estate" || draft.templateId === "estate-classic") ? <InviteAdditions draft={draft} preview={preview} palette={{ paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }} showRsvp={false} showShare={false} /> : null}
+      {!sectionsOnly ? <InviteParents draft={draft} language={language} preview={preview} palette={{ paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }} /> : null}
+
 
       <section className="vaux-sec site-reveal royal-countdown-section">
         <div className="royal-count-ornament" aria-hidden="true">✦ ❦ ✦</div>

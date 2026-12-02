@@ -3,6 +3,7 @@ import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { VenueMap } from "./VenueMap"
 import { PhotoMoments } from "./PhotoMoments"
+import { InviteParents } from "./InviteAdditions"
 import type { InviteDraft } from "../types"
 
 type Props = { draft: InviteDraft; rsvp?: ReactNode; shareUrl?: string }
@@ -33,6 +34,8 @@ export function GardenInvite({ draft, rsvp }: Props) {
       <VenueMap draft={draft} />
       <GardenBotanical className="garden-botanical garden-botanical-bottom" />
     </section>
+
+    <InviteParents draft={draft} />
 
     <PhotoMoments draft={draft} />
 
