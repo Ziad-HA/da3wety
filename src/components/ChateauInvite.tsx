@@ -4,6 +4,7 @@ import { ChateauCard } from "./ChateauCard"
 import { formatArabicDate } from "../lib/format"
 import { mapLink } from "../lib/maps"
 import { VenueMap } from "./VenueMap"
+import { InviteParents } from "./InviteAdditions"
 import type { InviteDraft } from "../types"
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -131,6 +132,8 @@ export function ChateauInvite({ draft, rsvp, preview = false, language = "ar" }:
       <section className="chx-hero-card">
         <ChateauCard draft={draft} en={en} />
       </section>
+
+      <InviteParents draft={draft} language={language} palette={{ paper: "#F5F2EA", ink: "#1E4030", gold: "#8A7542", soft: "#5A7A60" }} />
 
       <section className="chx-sec chx-reveal chx-countdown-sec">
         <div className="chx-countdown-bg">
