@@ -80,6 +80,7 @@ export function Checkout() {
       if (!selfConfirmed) { setError("أكد الأول إنك أتممت التحويل بالفعل."); return }
       setBusy(true)
       const session = supabase ? (await supabase.auth.getSession()).data.session : null
+      if (referralCode && !session) { setBusy(false); setError("سجّل دخولك عشان تستخدم خصم الشريك ونمنع الإحالات الذاتية."); return }
       const r = await createOrder({ draft, packageId: bundle.id, method, orderId, referralCode }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
@@ -179,7 +180,7 @@ export function Checkout() {
             </>
           )}
 
-          {error ? <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert">{error}</p> : null}
+          {error ? <div className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-800" role="alert"><p>{error}</p>{referralCode && error.includes("سجّل دخولك") ? <Link to="/auth" className="mt-2 inline-block underline underline-offset-4">تسجيل الدخول</Link> : null}</div> : null}
           <div className="fixed inset-x-0 bottom-0 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#f3e6e9] bg-white/95 px-4 py-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3 backdrop-blur sm:static sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-5">
             <div><p className="text-xs text-[#806b70]">{cont ? "المطلوب الآن" : "إجمالي الباقة"}</p><p className="text-xl font-bold text-[#4a2d33]">{cont ? "بدون دفع إضافي" : money(bundle.price)}</p></div>
             <button type="button" className="btn-gold min-w-44" onClick={pay} disabled={busy || tooFar || (!cont && (!dbOn || !isWalletMethodAvailable(method as "vodafone" | "instapay") || !selfConfirmed))}>
