@@ -23,7 +23,7 @@ export default async function handler(req: Req, res: Res) {
         partners, commissions, payouts,
         orders: orders.map((o) => ({
           id: o.id, ownerToken: o.owner_token, packageId: o.package_id, quantity: o.quantity,
-          amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,
+          amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,\n          partnerId: o.partner_id ?? null, referralCode: o.referral_code ?? null, discountAmount: o.discount_amount ?? 0,
           createdAt: o.created_at, paidAt: o.paid_at, expiresAt: o.expires_at,
           invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft, revokedAt: (i as InviteRow & { revoked_at?: string | null }).revoked_at ?? null })),
         })),
