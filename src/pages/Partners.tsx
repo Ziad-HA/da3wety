@@ -30,7 +30,7 @@ export function Partners() {
   const message=isEnglish?"Hello, I’m interested in partnering with Da3wety. My business is: ":"السلام عليكم، أنا مهتم أكون شريك مع دعوتي. مجال شغلي: "
 
   async function refresh(accessToken:string) {
-    const response=await fetch("/api/partners",{headers:{Authorization:"Bearer "+accessToken}})
+    const response=await fetch("/api/site?partner=1",{headers:{Authorization:"Bearer "+accessToken}})
     const data=await response.json().catch(()=>({}))
     if(response.ok) setPartner(data.partner?{...data.partner,stats:data.stats}:null)
   }
@@ -51,7 +51,7 @@ export function Partners() {
     if(!token){setNotice(isEnglish?"Please sign in first.":"سجّل دخولك الأول عشان تقدم.");return}
     setSaving(true);setNotice("")
     try {
-      const response=await fetch("/api/partners",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({action:"apply",...form})})
+      const response=await fetch("/api/site",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({type:"partner_apply",...form})})
       const data=await response.json().catch(()=>({}))
       if(!response.ok) setNotice(data.error==="application_exists"?(isEnglish?"You already have an application.":"عندك طلب شراكة موجود بالفعل."):(isEnglish?"Could not submit your application.":"حصلت مشكلة، حاول تاني."))
       else {setNotice(isEnglish?"Application submitted for review.":"تم إرسال طلبك للمراجعة.");await refresh(token)}
