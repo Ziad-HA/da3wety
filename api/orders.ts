@@ -39,6 +39,7 @@ async function create(req: Req, res: Res) {
 
   const pkg = getPackage(String(b.packageId))
   const referralCode = String(b.referralCode ?? "").trim().toUpperCase()
+  if (referralCode && !user) return send(res, 401, { error: "referral_login_required" })
   let partner: { id: string; user_id: string; promo_code: string } | null = null
   if (referralCode) {
     if (!/^[A-Z0-9]{5,20}$/.test(referralCode)) return send(res, 400, { error: "invalid_referral" })
