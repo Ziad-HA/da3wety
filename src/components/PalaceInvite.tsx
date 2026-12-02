@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { mapLink } from "../lib/maps"
 import type { InviteDraft } from "../types"
-import { InviteAdditions } from "./InviteAdditions"
+import { InviteAdditions, InviteParents } from "./InviteAdditions"
 import { downloadIcs } from "./SiteInvite"
 import { VenueMap } from "./VenueMap"
+import { PetalRain } from "./PetalRain"
+import { Rings } from "./InviteMotion"
 import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
@@ -20,6 +22,7 @@ export function PalaceHero({ draft, en = false, thumb = false }: { draft: Invite
   return (
     <header className={`palace-hero${thumb ? " is-thumb" : ""}`} dir={en ? "ltr" : "rtl"}>
       <img className="palace-art" src={thumb ? palaceIntro.poster : "/curtain/palace-hall.jpg"} alt="" />
+      {thumb ? null : <PetalRain />}
       {thumb ? null : <div className="palace-step">
         <p className="palace-kicker">{en ? "Wedding invitation" : draft.occasion === "فرح" || !draft.occasion ? "دعوة زفاف" : `دعوة ${draft.occasion}`}</p>
         <Orn />
@@ -31,7 +34,7 @@ export function PalaceHero({ draft, en = false, thumb = false }: { draft: Invite
         </div>
         <div className="palace-step">
           <p className="palace-message">{draft.message || (en ? "Join us in celebrating" : "ندعوكم لحضور حفل زفافنا")}</p>
-          <p className="palace-date">{longDate(draft.date, en)}</p>
+          <p className="palace-date">{longDate(draft.date, en)}</p><Rings />
         </div>
         <span className="palace-arrow" aria-hidden="true">↓</span>
       </>}
@@ -58,7 +61,7 @@ function Countdown({ draft, en }: { draft: InviteDraft; en: boolean }) {
     <section className="palace-sec">
       <h2>{en ? "Counting down" : "العد التنازلي لليلة العمر"}</h2><Orn />
       <div className="palace-count">
-        {units.map(([value, label]) => <div className="palace-frame" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>)}
+        {units.map(([value, label]) => <div className="palace-frame" key={label}><b key={value} className="tick">{String(value).padStart(2, "0")}</b><span>{label}</span></div>)}
       </div>
     </section>
   )
@@ -101,6 +104,7 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
     <div ref={root} className="palace-page" dir={en ? "ltr" : "rtl"} lang={language}>
       <PalaceHero draft={draft} en={en} />
       {guestName ? <p className="palace-guest">{en ? `Welcome ${guestName}` : `أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا`}</p> : null}
+      <InviteParents draft={draft} language={language} preview={preview} palette={palette} />
 
       {showStory ? (
         <section className="palace-sec">
@@ -127,21 +131,7 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
       <section className="palace-sec">
         <h2>{en ? "The celebration" : "تفاصيل الحفل"}</h2><Orn />
         <div className="palace-frame palace-details">
-          {(draft.groomFather?.trim() || draft.brideFather?.trim()) ? (
-            <div className="palace-parents">
-              <p className="palace-gold">{en ? "With the honour of" : "يتشرف"}</p>
-              {draft.groomFather?.trim() ? <div className="palace-parent">
-                <p>{en ? "The groom’s father" : "والد العريس"}</p>
-                <p className="palace-gold">{en ? draft.groomFather : `الأستاذ / ${draft.groomFather}`}</p>
-              </div> : null}
-              {draft.groomFather?.trim() && draft.brideFather?.trim() ? <p className="palace-gold palace-parent-and">{en ? "and" : "و"}</p> : null}
-              {draft.brideFather?.trim() ? <div className="palace-parent">
-                <p>{en ? "The bride’s father" : "والد العروسة"}</p>
-                <p className="palace-gold">{en ? draft.brideFather : `الأستاذ / ${draft.brideFather}`}</p>
-              </div> : null}
-              <p className="palace-gold">{en ? "invite you to celebrate" : "بدعوتكم لحضور حفل الزفاف"}</p>
-            </div>
-          ) : draft.hosts ? <p className="palace-gold">{draft.hosts}</p> : null}
+          {draft.hosts ? <p className="palace-gold">{draft.hosts}</p> : null}
           <p>{longDate(draft.date, en)}</p>
           {time ? <p className="palace-gold">{en ? time : `الساعة ${time}`}</p> : null}
           <hr />

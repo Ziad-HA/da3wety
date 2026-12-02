@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
+import { AmbientRomance } from "../components/AmbientRomance"
+import { AfterWeddingRibbon, FloralFrame, InviteMotion } from "../components/InviteMotion"
 import { MadeWith } from "../components/MadeWith"
 import { VenueMap } from "../components/VenueMap"
 import { PhotoMoments } from "../components/PhotoMoments"
@@ -20,7 +22,7 @@ import { ChateauInvite } from "../components/ChateauInvite"
 import { RoyalBlueInvite } from "../components/RoyalBlueInvite"
 import { StripInvite } from "../components/StripInvite"
 import { RsvpForm } from "../components/RsvpForm"
-import { InviteAdditions, InviteClosingSections } from "../components/InviteAdditions"
+import { InviteAdditions, InviteClosingSections, InviteParents } from "../components/InviteAdditions"
 import { useInvite } from "../lib/useInvite"
 import type { InviteDraft } from "../types"
 
@@ -64,7 +66,12 @@ export function InviteView() {
   return <InviteBody draft={state.draft} inviteId={state.inviteId} code={code} guestName={guestName} />
 }
 
-function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
+function InviteBody(props: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
+  const plain = !curtainThemes[props.draft.templateId] && props.draft.templateId !== "golden-palace"
+  return <><InviteBodyInner {...props} /><InviteMotion /><FloralFrame /><AfterWeddingRibbon date={props.draft.date} />{plain ? <AmbientRomance /> : null}</>
+}
+
+function InviteBodyInner({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
   const template = getTemplate(draft.templateId)
   const [now, setNow] = useState(() => Date.now())
   const [introStep, setIntroStep] = useState(0)
@@ -123,6 +130,14 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
     document.title = `دعوة ${draft.groom} و${draft.bride}`
   }, [draft])
 
+  // عدّاد فتح الدعوة: مرة لكل فتحة، و"جهاز جديد" لو أول مرة من المتصفح ده
+  useEffect(() => {
+    if (!inviteId) return
+    let fresh = true
+    try { fresh = !localStorage.getItem(`da3-seen-${inviteId}`); localStorage.setItem(`da3-seen-${inviteId}`, "1") } catch { /* مش مهم */ }
+    fetch("/api/rsvp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ view: true, inviteId, fresh }), keepalive: true }).catch(() => undefined)
+  }, [inviteId])
+
   if (!template) return null
   const isStrip = template.layout === "strip"
   const isSite = template.layout === "site"
@@ -136,7 +151,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
   const audio = musicUrl ? <audio ref={audioRef} src={musicUrl} preload="metadata" onTimeUpdate={(event) => { const audio = event.currentTarget; if (audio.currentTime >= MUSIC_END_SECONDS) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} onEnded={() => { const audio = audioRef.current; if (audio) { audio.currentTime = MUSIC_START_SECONDS; audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false)) } }} /> : null
 
   if (draft.templateId === "golden-palace") {
-    if (introStep < 3) return <>{audio}<VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} /></>
+    if (introStep < 3) return <>{audio}<VideoOpening draft={draft} intro={palaceIntro} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} guestName={guestName} /></>
     return (
       <>
         {audio}
@@ -153,7 +168,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
 
   if (!introSkipped && introStep < 3) {
     if (curtainThemes[draft.templateId]) {
-      return <>{audio}<CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} /></>
+      return <>{audio}<CurtainOpening draft={draft} onOpen={openEnvelope} onComplete={() => setIntroStep(3)} en={language === "en"} guestName={guestName} /></>
     }
     if (
       draft.templateId === "royal-blue" ||
@@ -238,7 +253,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
             rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : undefined}
             shareUrl={window.location.href}
           />
-          <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
+          <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} showParents={false} />
           </>
         ) : isSite ? (
           <>
@@ -250,7 +265,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 rsvp={inviteId ? <RsvpForm inviteId={inviteId} language={language} initialName={guestName} /> : null}
                 shareUrl={window.location.href}
               />
-              <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} />
+              <InviteAdditions draft={draft} language={language} shareUrl={window.location.href} palette={additionsPalette} showRsvp={false} showParents={false} />
                 <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
               </>
             ) : draft.templateId === "royal-blue" ? (
@@ -280,7 +295,7 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
                 onToggleLanguage={toggleLanguage}
                 endingAdditions={<>
                   {["estate", "estate-classic", "emerald-fern", "magnolia-ivory"].includes(draft.templateId) ? (
-                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={draft.templateId !== "estate" && draft.templateId !== "estate-classic"} />
+                    <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
                   ) : null}
                   <div className="w-full"><StoryActions draft={draft} code={code} language={language} /></div>
                 </>}
@@ -290,15 +305,16 @@ function InviteBody({ draft, inviteId, code, guestName }: { draft: InviteDraft; 
         ) : isStrip ? (
           <>
             <StripInvite draft={draft} template={template} autoScroll />
-            <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+            <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
           </>
         ) : (
           <>
         <div className={draft.templateId === "emerald-fern" ? "fern-full" : draft.templateId === "magnolia-ivory" ? "magnolia-full" : "invite-public-card w-full overflow-hidden rounded-[28px] shadow-2xl"}>
           <Invitation draft={draft} en={language === "en"} />
         </div>
+        <InviteParents draft={draft} language={language} palette={additionsPalette} />
         {isCardPage ? <SiteInvite draft={draft} template={template} language={language} sectionsOnly /> : null}
-        <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} />
+        <InviteAdditions draft={draft} language={language} guestName={guestName} inviteId={inviteId} shareUrl={window.location.href} palette={additionsPalette} showParents={false} />
         {isCardPage ? null : <>
         <section className="invite-welcome-message w-full rounded-[26px] border border-white/70 bg-white/80 p-5 text-center shadow-lg">
           <span className="text-2xl text-[#b83b50]">❦</span>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { AdminExtras } from "../components/AdminExtras"
+import { AdminPartners } from "../components/AdminPartners"
 import { adminAct, adminList, type AdminOrder } from "../lib/api"
 
 const KEY = "da3wetna-admin-key"
@@ -57,6 +58,7 @@ export function Admin() {
   }, [])
 
   async function act(id: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) {
+    const orderAmount = orders?.find((order) => order.id === id)?.amount ?? 300
     const message = action === "revoke_invite"
       ? "متأكد إنك عايز تلغي الدعوة دي تحديدًا؟ رابطها هيتوقف فورًا، والطلب نفسه هيفضل كما هو."
       : action === "restore_invite"
@@ -64,8 +66,8 @@ export function Admin() {
         : action === "reject"
           ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
           : action === "verify"
-            ? "أكدت وصول الـ 300 جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع."
-            : "هل راجعت التحويل واتأكدت إن الـ 300 جنيه وصلوا فعلًا؟"
+            ? `أكدت وصول الـ ${orderAmount} جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع.`
+            : `هل راجعت التحويل واتأكدت إن الـ ${orderAmount} جنيه وصلوا فعلًا؟`
     if (!window.confirm(message)) return
     setBusy(inviteId ? `invite-${inviteId}` : id)
     setError("")
@@ -139,6 +141,7 @@ export function Admin() {
           {stats.review > 0 ? <div className="mt-5 rounded-2xl border border-[#f0d9ad] bg-[#fff9ed] p-4 text-sm leading-7 text-[#795a2d]"><strong>فيه {stats.review} طلب محتاج مراجعة.</strong> الطلب اللي اتفعّل بإقرار العميل يفضل غير مؤكد لحد ما تراجع حسابك وتتأكد إن المبلغ وصل فعلًا.</div> : null}
 
           <AdminExtras adminKey={key.trim()} />
+          <AdminPartners adminKey={key.trim()} />
 
           <div className="mt-6">
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث برقم الطلب أو أسماء العروسين أو القاعة..." className="min-h-12 w-full rounded-2xl border border-[#ecd5da] bg-white px-4 text-sm outline-none focus:border-[#b83b50]" />
@@ -173,6 +176,7 @@ export function Admin() {
                   </div>
 
                   {o.refNo === "customer-confirmed" ? <p className="mt-3 rounded-xl bg-[#fff9ed] px-3 py-2 text-xs leading-6 text-[#795a2d]">العميل أكد إنه حوّل، لكن ده مش إثبات لوصول الفلوس. راجع محفظتك قبل اعتماد الطلب.</p> : null}
+                  {o.partnerId ? <p className="mt-2 rounded-xl bg-[#f6f0f8] px-3 py-2 text-xs text-[#684777]">إحالة شريك: <strong>{o.referralCode}</strong> · خصم العميل: {o.discountAmount ?? 50} جنيه · عمولة الشريك: 50 جنيه عند التحقق من الدفع.</p> : null}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" onClick={() => void copyLink(o.id, o.ownerToken)} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === o.id ? "تم نسخ لينك لوحة العميل ✓" : "نسخ لينك لوحة العميل"}</button>
                     {o.invites.map((invite) => <div key={invite.id} className="flex flex-wrap items-center gap-2">
@@ -181,7 +185,7 @@ export function Admin() {
                       <button type="button" disabled={busy === `invite-${invite.id}`} onClick={() => void act(o.id, invite.revokedAt ? "restore_invite" : "revoke_invite", invite.id)} className={`min-h-9 rounded-full px-4 text-xs font-bold disabled:opacity-50 ${invite.revokedAt ? "border border-[#08745d] text-[#08745d]" : "border border-red-200 text-red-800"}`}>{busy === `invite-${invite.id}` ? "..." : invite.revokedAt ? "إعادة تفعيل الدعوة" : "إلغاء هذه الدعوة"}</button>
                     </div>)}
                     {o.status === "pending" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "approve")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد وصول التحويل وتفعيل"}</button> : null}
-                    {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد استلام الـ 300 جنيه"}</button> : null}
+                    {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : `تأكيد استلام الـ ${o.amount} جنيه`}</button> : null}
                     {unverified ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "reject")} className="min-h-9 rounded-full border border-red-200 px-4 text-xs font-bold text-red-800 disabled:opacity-50">{busy === o.id ? "..." : "إلغاء الطلب وتعطيل الدعوة"}</button> : null}
                   </div>
                   {verified ? <p className="mt-3 text-xs text-[#38764a]">تم تسجيل مراجعة الدفع{ o.paidAt ? ` بتاريخ ${formatDate(o.paidAt)}` : ""}.</p> : null}

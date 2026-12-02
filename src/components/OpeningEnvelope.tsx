@@ -57,6 +57,7 @@ export function OpeningEnvelope({ template, draft, photo, step, onOpen }: Props)
       disabled={step > 0}
       aria-label="اضغط لفتح ظرف الدعوة"
     >
+      <span className="invite-kicker-lite" aria-hidden="true">You are invited</span>
       <span className="env-back" aria-hidden="true" />
       <span className="opening-letter" aria-hidden="true">
         {photo ? <img className="opening-letter-photo" src={photo} alt="" /> : <span className="opening-letter-spark">✦</span>}

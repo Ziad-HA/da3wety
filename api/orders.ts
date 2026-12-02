@@ -1,6 +1,6 @@
 import { getPackage, isDateInPast, isDateTooFar, isWalletMethodAvailable } from "../src/config.js"
 import { sanitizeDraft } from "../src/lib/sanitize.js"
-import { db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
+import { viewCounts, db, dbReady, eq, type InviteRow, type OrderRow, type RsvpRow } from "./_lib/db.js"
 import { authenticatedUser } from "./_lib/auth.js"
 import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, param, send, type Req, type Res } from "./_lib/http.js"
@@ -38,6 +38,17 @@ async function create(req: Req, res: Res) {
   const refNo = "customer-confirmed"
 
   const pkg = getPackage(String(b.packageId))
+  const referralCode = String(b.referralCode ?? "").trim().toUpperCase()
+  if (referralCode && !user) return send(res, 401, { error: "referral_login_required" })
+  let partner: { id: string; user_id: string; promo_code: string } | null = null
+  if (referralCode) {
+    if (!/^[A-Z0-9]{5,20}$/.test(referralCode)) return send(res, 400, { error: "invalid_referral" })
+    const matches = await db<Array<{ id: string; user_id: string; promo_code: string }>>(
+      `partners?promo_code=${eq(referralCode)}&status=eq.approved&select=id,user_id,promo_code`,
+    )
+    if (!matches.length || (user && matches[0].user_id === user.id)) return send(res, 400, { error: "invalid_referral" })
+    partner = matches[0]
+  }
   const token = ownerToken()
   const requestedOrderId = String(b.orderId ?? "")
   const safeRequestedOrderId = /^DA3-\d{4,12}$/.test(requestedOrderId) ? requestedOrderId : ""
@@ -55,13 +66,16 @@ async function create(req: Req, res: Res) {
           p_order_id: candidateOrderId,
           p_package_id: pkg.id,
           p_quantity: pkg.quantity,
-          p_amount: pkg.price,
+          p_amount: pkg.price - (partner ? 50 : 0),
           p_method: method,
           p_ref_no: refNo,
           p_owner_token: token,
           p_user_id: user?.id ?? null,
           p_invite_id: candidateInviteId,
           p_draft: draft,
+          p_partner_id: partner?.id ?? null,
+          p_referral_code: partner?.promo_code ?? null,
+          p_discount_amount: partner ? 50 : 0,
         },
       })
       created = rows[0]
@@ -79,7 +93,7 @@ async function create(req: Req, res: Res) {
   })
   if (!activated.length) return send(res, 409, { error: "activation_failed" })
 
-  await notifyOwner(`طلب اتفعّل بإقرار العميل (غير متحقق آليًا): ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price} ج\n${method}`)
+  await notifyOwner(`طلب اتفعّل بإقرار العميل (غير متحقق آليًا): ${created.order_id}\n${draft.groom} و${draft.bride}\n${pkg.name} — ${pkg.price - (partner ? 50 : 0)} ج\n${method}\nكود الشريك: ${partner?.promo_code ?? "بدون"}`)
   return send(res, 201, { orderId: created.order_id, ownerToken: created.owner_token, inviteId: created.invite_id, status: "paid" })
 }
 
@@ -96,6 +110,7 @@ async function dashboard(req: Req, res: Res) {
   if (invites.length) {
     rsvps = await db<RsvpRow[]>(`rsvps?invite_id=in.(${invites.map((i) => i.id).join(",")})&select=*&order=created_at.desc&limit=1000`)
   }
+  const views = await viewCounts(invites.map((i) => i.id))
   return send(res, 200, {
     order: { id: order.id, packageId: order.package_id, quantity: order.quantity, amount: order.amount, status: order.status === "paid" && (!order.expires_at || Date.parse(order.expires_at) <= Date.now()) ? "expired" : order.status, method: order.method, createdAt: order.created_at, expiresAt: order.expires_at },
     remaining: Math.max(0, order.quantity - invites.length),
@@ -106,7 +121,7 @@ async function dashboard(req: Req, res: Res) {
         id: invite.id,
         draft: invite.draft,
         createdAt: invite.created_at,
-        summary: { replies: mine.length, attending: yes.length, declined: mine.length - yes.length, guests: yes.reduce((n, r) => n + r.guests, 0) },
+        summary: { replies: mine.length, attending: yes.length, declined: mine.length - yes.length, guests: yes.reduce((n, r) => n + r.guests, 0), views: views.get(invite.id)?.views ?? 0, visitors: views.get(invite.id)?.visitors ?? 0 },
         rsvps: mine.map((r) => ({ id: r.id, name: r.name, phone: r.phone ?? "", attending: r.attending, guests: r.guests, note: r.note, createdAt: r.created_at })),
       }
     }),

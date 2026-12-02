@@ -1,4 +1,5 @@
 import { FunnelTracker } from "./components/FunnelTracker"
+import { ReferralTracker } from "./components/ReferralTracker"
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react"
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { SiteChrome } from "./components/SiteChrome"
@@ -73,6 +74,7 @@ export function App() {
     <LanguageProvider>
     <BrowserRouter>
       <ScrollToTop />
+      <ReferralTracker />
       <Suspense fallback={<PageLoading />}>
       <FunnelTracker />
       <Routes>

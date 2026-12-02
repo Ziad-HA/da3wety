@@ -16,6 +16,34 @@ type Props = {
   showParents?: boolean
 }
 
+export function InviteParents({ draft, language = "ar", preview = false, palette }: { draft: InviteDraft; language?: "ar" | "en"; preview?: boolean; palette?: { paper?: string; ink?: string; gold?: string; soft?: string } }) {
+  const en = language === "en"
+  const style = {
+    "--add-paper": palette?.paper || "#fffaf5",
+    "--add-ink": palette?.ink || "#633c47",
+    "--add-gold": palette?.gold || "#b88b58",
+    "--add-soft": palette?.soft || "#927b7f",
+  } as CSSProperties
+  return (
+    <div className={`invite-additions invite-additions-${draft.templateId}`} style={style} dir={en ? "ltr" : "rtl"} lang={language}>
+            {(draft.groomFather?.trim() || draft.brideFather?.trim() || preview) && (preview || draft.groomFather?.trim() || draft.brideFather?.trim()) ? <section className="invite-additions-parents" aria-label={en ? "Couple’s parents" : "والدا العروسين"}>
+              <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
+              <p className="invite-additions-parents-intro">{en ? "Together with their families" : "بكل الحب يتشرفان بدعوتكم"}</p>
+              <div className="invite-additions-parent">
+                <span>{en ? "Groom’s father" : "والد العريس الأستاذ"}</span>
+                <strong>{draft.groomFather || "—"}</strong>
+              </div>
+              <span className="invite-additions-parents-heart" aria-hidden="true">♡</span>
+              <div className="invite-additions-parent">
+                <span>{en ? "Bride’s father" : "والد العروسة الأستاذ"}</span>
+                <strong>{draft.brideFather || "—"}</strong>
+              </div>
+              <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
+            </section> : null}
+    </div>
+  )
+}
+
 export function InviteAdditions({ draft, inviteId, guestName = "", language = "ar", shareUrl = "", preview = false, palette, showRsvp = true, showShare = true, showParents = true }: Props) {
   const [notice, setNotice] = useState("")
   const [previewAttending, setPreviewAttending] = useState(true)
@@ -61,20 +89,7 @@ export function InviteAdditions({ draft, inviteId, guestName = "", language = "a
 
   return (
     <div className={`invite-additions invite-additions-${draft.templateId}`} style={style} dir={en ? "ltr" : "rtl"} lang={language}>
-      {showParents && (preview || draft.groomFather?.trim() || draft.brideFather?.trim()) ? <section className="invite-additions-parents" aria-label={en ? "Couple’s parents" : "والدا العروسين"}>
-        <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
-        <p className="invite-additions-parents-intro">{en ? "Together with their families" : "بكل الحب يتشرفان بدعوتكم"}</p>
-        <div className="invite-additions-parent">
-          <span>{en ? "Groom’s father" : "والد العريس الأستاذ"}</span>
-          <strong>{draft.groomFather || "—"}</strong>
-        </div>
-        <span className="invite-additions-parents-heart" aria-hidden="true">♡</span>
-        <div className="invite-additions-parent">
-          <span>{en ? "Bride’s father" : "والد العروسة الأستاذ"}</span>
-          <strong>{draft.brideFather || "—"}</strong>
-        </div>
-        <img src={draft.templateId === "estate" || draft.templateId === "estate-classic" ? "/vaux/flower_divider.jpg" : "/chateau/royal-blue-floral.webp"} alt="" aria-hidden="true" />
-      </section> : null}
+      {showParents ? <InviteParents draft={draft} language={language} preview={preview} palette={palette} /> : null}
       {showRsvp ? <section className="invite-additions-rsvp">
         <span className="invite-additions-ornament" aria-hidden="true">✦ ❦ ✦</span>
         <p className="invite-additions-kicker">{en ? "RSVP" : "تأكيد الحضور"}</p>

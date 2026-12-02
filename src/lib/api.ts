@@ -7,7 +7,7 @@ export type DashboardInvite = {
   id: string
   draft: InviteDraft
   createdAt: string
-  summary: { replies: number; attending: number; declined: number; guests: number }
+  summary: { replies: number; attending: number; declined: number; guests: number; views?: number; visitors?: number }
   rsvps: Rsvp[]
 }
 export type AccountInvite = Omit<DashboardInvite, "rsvps">
@@ -28,6 +28,7 @@ export type AdminOrder = {
   id: string; ownerToken: string; packageId: string; quantity: number; amount: number; method: string
   status: "pending" | "paid" | "rejected" | "expired"
   refNo: string | null; createdAt: string; paidAt: string | null; expiresAt: string | null
+  partnerId?: string | null; referralCode?: string | null; discountAmount?: number
   invites: { id: string; draft: InviteDraft; revokedAt: string | null }[]
 }
 
@@ -54,7 +55,7 @@ export function getHealth(): Promise<Health> {
   return healthPromise
 }
 
-export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo?: string; orderId: string }, accessToken?: string) =>
+export const createOrder = (payload: { draft: InviteDraft; packageId: string; method: string; refNo?: string; orderId: string; referralCode?: string }, accessToken?: string) =>
   call<{ orderId: string; ownerToken: string; inviteId: string; status: string; error?: string }>("/api/orders", {
     method: "POST",
     json: payload,
