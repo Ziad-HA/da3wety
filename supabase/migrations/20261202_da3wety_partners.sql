@@ -106,7 +106,7 @@ grant execute on function public.award_partner_commission(text) to service_role;
 -- Payouts are created atomically against currently-earned commissions.
 create or replace function public.create_partner_payout(
   p_partner_id uuid, p_commission_ids uuid[], p_reference text, p_notes text, p_admin text
-) returns uuid
+) returns table(payout_id uuid)
 language plpgsql
 security definer
 set search_path = public, pg_temp
@@ -138,7 +138,7 @@ begin
 
   get diagnostics v_count = row_count;
   if v_count <> array_length(p_commission_ids,1) then raise exception 'payout_race'; end if;
-  return v_payout_id;
+  return query select v_payout_id;
 end;
 $$;
 revoke all on function public.create_partner_payout(uuid,uuid[],text,text,text) from public, anon, authenticated;
