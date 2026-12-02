@@ -7,10 +7,10 @@ export function ReferralTracker() {
     const code = new URLSearchParams(location.search).get("ref")?.trim().toUpperCase()
     if (!code || !/^[A-Z0-9]{5,20}$/.test(code)) return
     try { localStorage.setItem("da3wety-referral-code", code); localStorage.setItem("da3wety-referral-code-at", String(Date.now())) } catch { /* storage may be unavailable */ }
-    void fetch("/api/partners", {
+    void fetch("/api/site", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({action:"click",code}),
+      body:JSON.stringify({type:"partner_click",code}),
       keepalive:true,
     }).catch(()=>{})
   },[location.search])
