@@ -21,7 +21,7 @@ export function Checkout() {
   const { isEnglish } = useLanguage()
   const navigate = useNavigate()
   const draft = readDraft()
-  const [paidPkg, setPaidPkg] = useState("")
+  const [referralCode] = useState(() => { try { return localStorage.getItem("da3wety-referral-code") ?? "" } catch { return "" } })\n  const [paidPkg, setPaidPkg] = useState("")
   const [paidRemaining, setPaidRemaining] = useState(0)
   const bundle = paidPkg ? getPackage(paidPkg) : getPackage(readSelectedPackage())
   const [health, setHealth] = useState<Health | null>(null)
@@ -78,7 +78,7 @@ export function Checkout() {
       if (!selfConfirmed) { setError("أكد الأول إنك أتممت التحويل بالفعل."); return }
       setBusy(true)
       const session = supabase ? (await supabase.auth.getSession()).data.session : null
-      const r = await createOrder({ draft, packageId: bundle.id, method, orderId }, session?.access_token)
+      const r = await createOrder({ draft, packageId: bundle.id, method, orderId, referralCode }, session?.access_token)
       if (!r.ok || !r.data.ownerToken) { setBusy(false); setError(r.status === 429 ? "محاولات كتير، جرّب بعد شوية." : "مقدرناش نسجل الطلب، جرّب تاني."); return }
       writeOwnerToken(r.data.ownerToken)
       clearPendingOrder()
@@ -110,7 +110,7 @@ export function Checkout() {
           </div>
           <div className="mt-4 flex items-start justify-between gap-3">
             <div><h2 className="font-bold text-[#4a2d33]">{template.name}</h2><p className="mt-1 text-sm text-[#806b70]">{draft.groom} و{draft.bride}</p></div>
-            <p className="font-bold text-[#a64257]">{money(bundle.price)}</p>
+            <p className="font-bold text-[#a64257]">{money(finalPrice)}</p>
           </div>
           <Link to={`/editor/${draft.templateId}`} className="mt-4 inline-block text-sm font-bold text-[#a64257] hover:underline">{isEnglish ? "Edit details" : "تعديل التفاصيل"}</Link>
         </aside>
@@ -123,7 +123,7 @@ export function Checkout() {
               <strong className="text-xl text-[#08745d]">{money(bundle.price)}</strong>
             </div>
             <p className="mt-2 text-sm text-[#806b70]">
-              {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
+              {cont ? (isEnglish ? `You have ${paidRemaining} invitation(s) remaining in your paid package.` : `متاح لك ${paidRemaining} دعوة من الباقة المدفوعة.`) : referralCode ? (isEnglish ? "Partner referral discount applied: 50 EGP off." : "تم تطبيق خصم الشريك بقيمة 50 جنيه.") : (isEnglish ? `This package includes ${bundle.quantity} different invitations.` : `الباقة بتسمح بإنشاء ${bundle.quantity} دعوة مختلفة.`)}
             </p>
           </div>
 
