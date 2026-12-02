@@ -4,6 +4,7 @@ import { mapLink } from "../lib/maps"
 import type { InviteDraft, Template } from "../types"
 import { VenueMap } from "./VenueMap"
 import { PhotoMoments } from "./PhotoMoments"
+import { InviteParents } from "./InviteAdditions"
 
 const weekdays = ["س", "ح", "ن", "ث", "ر", "خ", "ج"] // السبت أول الأسبوع
 const num = (n: number | string) => Number(n).toLocaleString("ar-EG", { useGrouping: false })
@@ -70,6 +71,7 @@ export function StripInvite({ draft, template, autoScroll }: Props) {
         <PhotoMoments draft={draft} preview />
         <p className="strip-msg">{draft.message || "ونكون سعداء بوجودكم في يومنا"}</p>
       </section>
+      <InviteParents draft={draft} palette={{ paper: template.vars.paper, ink: template.vars.ink, gold: template.vars.gold, soft: template.vars.soft }} />
 
       <section className="strip-sec">
         <h2 className="strip-title">احجز الموعد</h2>
