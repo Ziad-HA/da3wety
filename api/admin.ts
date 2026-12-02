@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto"
 import { db, dbReady, eq, type InviteRow, type OrderRow } from "./_lib/db.js"
 import { expiresAt } from "./_lib/expiry.js"
 import { body, clientIp, header, limited, safeEqual, send, type Req, type Res } from "./_lib/http.js"
@@ -26,6 +27,24 @@ export default async function handler(req: Req, res: Res) {
       const b = body(req)
       const id = String(b.orderId ?? "")
       const action = String(b.action ?? "")
+      if (action === "approve_partner" || action === "reject_partner") {
+        const partnerId = String(b.partnerId ?? "")
+        if (!/^[0-9a-f-]{36}$/i.test(partnerId)) return send(res,400,{error:"bad_partner_id"})
+        const current = await db<Array<{id:string;status:string}>>(`partners?id=eq.${partnerId}&select=id,status`)
+        if (!current.length || current[0].status !== "pending") return send(res,409,{error:"partner_not_pending"})
+        const promoCode = action === "approve_partner" ? `DA3${randomBytes(4).toString("hex").toUpperCase()}` : null
+        const updated = await db<Array<{id:string;status:string;promo_code:string|null}>>(`partners?id=eq.${partnerId}&status=eq.pending`,{
+          method:"PATCH",body:action==="approve_partner"?{status:"approved",promo_code:promoCode,approved_at:new Date().toISOString(),updated_at:new Date().toISOString()}:{status:"rejected",updated_at:new Date().toISOString()}
+        })
+        return updated.length ? send(res,200,{ok:true,partner:updated[0]}) : send(res,409,{error:"partner_changed"})
+      }
+      if (action === "payout_partner") {
+        const partnerId=String(b.partnerId??""), reference=String(b.reference??"").trim(), notes=String(b.notes??"").trim()
+        const commissionIds=Array.isArray(b.commissionIds)?b.commissionIds.filter((v):v is string=>typeof v==="string"&&/^[0-9a-f-]{36}$/i.test(v)):[]
+        if(!/^[0-9a-f-]{36}$/i.test(partnerId)||reference.length<2||reference.length>120||commissionIds.length===0||commissionIds.length>200) return send(res,400,{error:"bad_payout"})
+        const rows=await db<Array<{payout_id:string}>>("rpc/create_partner_payout",{method:"POST",body:{p_partner_id:partnerId,p_commission_ids:commissionIds,p_reference:reference,p_notes:notes||null,p_admin:"admin"}})
+        return send(res,200,{ok:true,payoutId:rows[0]?.payout_id})
+      }
       if (!["approve", "verify", "reject", "revoke_invite", "restore_invite"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
       if (action === "revoke_invite" || action === "restore_invite") {
         const inviteId = String(b.inviteId ?? "")
