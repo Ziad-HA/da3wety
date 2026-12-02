@@ -32,7 +32,7 @@ export function Partners() {
   async function refresh(accessToken:string) {
     const response=await fetch("/api/partners",{headers:{Authorization:"Bearer "+accessToken}})
     const data=await response.json().catch(()=>({}))
-    if(response.ok) setPartner(data.partner??null)
+    if(response.ok) setPartner(data.partner?{...data.partner,stats:data.stats}:null)
   }
   useEffect(()=>{
     let live=true
