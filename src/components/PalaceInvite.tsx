@@ -5,6 +5,7 @@ import { InviteAdditions } from "./InviteAdditions"
 import { downloadIcs } from "./SiteInvite"
 import { VenueMap } from "./VenueMap"
 import { PetalRain } from "./PetalRain"
+import { Rings } from "./InviteMotion"
 import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
@@ -33,7 +34,7 @@ export function PalaceHero({ draft, en = false, thumb = false }: { draft: Invite
         </div>
         <div className="palace-step">
           <p className="palace-message">{draft.message || (en ? "Join us in celebrating" : "ندعوكم لحضور حفل زفافنا")}</p>
-          <p className="palace-date">{longDate(draft.date, en)}</p>
+          <p className="palace-date">{longDate(draft.date, en)}</p><Rings />
         </div>
         <span className="palace-arrow" aria-hidden="true">↓</span>
       </>}
@@ -60,7 +61,7 @@ function Countdown({ draft, en }: { draft: InviteDraft; en: boolean }) {
     <section className="palace-sec">
       <h2>{en ? "Counting down" : "العد التنازلي لليلة العمر"}</h2><Orn />
       <div className="palace-count">
-        {units.map(([value, label]) => <div className="palace-frame" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>)}
+        {units.map(([value, label]) => <div className="palace-frame" key={label}><b key={value} className="tick">{String(value).padStart(2, "0")}</b><span>{label}</span></div>)}
       </div>
     </section>
   )

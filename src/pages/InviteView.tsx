@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link, useParams } from "react-router-dom"
 import { StoryActions } from "../components/StoryActions"
 import { AmbientRomance } from "../components/AmbientRomance"
+import { AfterWeddingRibbon, FloralFrame, InviteMotion } from "../components/InviteMotion"
 import { MadeWith } from "../components/MadeWith"
 import { VenueMap } from "../components/VenueMap"
 import { PhotoMoments } from "../components/PhotoMoments"
@@ -67,7 +68,7 @@ export function InviteView() {
 
 function InviteBody(props: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {
   const plain = !curtainThemes[props.draft.templateId] && props.draft.templateId !== "golden-palace"
-  return <><InviteBodyInner {...props} />{plain ? <AmbientRomance /> : null}</>
+  return <><InviteBodyInner {...props} /><InviteMotion /><FloralFrame /><AfterWeddingRibbon date={props.draft.date} />{plain ? <AmbientRomance /> : null}</>
 }
 
 function InviteBodyInner({ draft, inviteId, code, guestName }: { draft: InviteDraft; inviteId: string | null; code: string; guestName: string }) {

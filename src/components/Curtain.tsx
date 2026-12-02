@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import type { InviteDraft, TemplateId } from "../types"
 import { PetalRain } from "./PetalRain"
+import { Rings } from "./InviteMotion"
 import { SealBurst, SoundToggle } from "./InvitedKicker"
 import { playOpenChime } from "../lib/chime"
 
@@ -144,12 +145,13 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>
         <h1><b>{draft.groom}</b> <i>{en ? "&" : "و"}</i> <b>{draft.bride}</b></h1>
         <p>{[date, draft.venue].filter(Boolean).join(" — ")}</p>
+        <Rings />
       </header>
       {valid ? (
         <footer>
           <span>{left ? (en ? "The big day is coming" : "باقي على فرحتنا") : (en ? "The celebration has begun" : "فرحتنا بدأت ♡")}</span>
           {left ? (
-            <div>{units.map(([value, label]) => <strong key={label}>{String(value).padStart(2, "0")}<small>{label}</small></strong>)}</div>
+            <div>{units.map(([value, label]) => <strong key={`${label}${value}`} className="tick">{String(value).padStart(2, "0")}<small>{label}</small></strong>)}</div>
           ) : null}
         </footer>
       ) : null}
