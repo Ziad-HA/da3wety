@@ -79,8 +79,11 @@ export function Admin() {
     await load()
   }
 
+  // Dashboard metrics reflect orders that still have at least one invitation.
+  // Deleting an invitation keeps the financial order history, but removes it from
+  // the live invitation/order counters.
   const stats = useMemo(() => {
-    const list = orders ?? []
+    const list = (orders ?? []).filter((order) => order.invites.length > 0)
     return {
       total: list.length,
       review: list.filter(isUnverified).length,
