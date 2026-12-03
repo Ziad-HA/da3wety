@@ -93,7 +93,7 @@ export function Admin() {
   const visible = useMemo(() => {
     const list = orders ?? []
     const term = query.trim().toLocaleLowerCase("ar")
-    return list.filter((o) => {
+    return list.filter((o) => o.invites.length > 0).filter((o) => {
       const matchesFilter = filter === "all" ||
         (filter === "review" && isUnverified(o)) ||
         (filter === "verified" && isVerified(o)) ||
