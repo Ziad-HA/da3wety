@@ -57,17 +57,19 @@ export function Admin() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  async function act(id: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) {
+  async function act(id: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite" | "delete_invite", inviteId?: string) {
     const orderAmount = orders?.find((order) => order.id === id)?.amount ?? 300
-    const message = action === "revoke_invite"
-      ? "متأكد إنك عايز تلغي الدعوة دي تحديدًا؟ رابطها هيتوقف فورًا، والطلب نفسه هيفضل كما هو."
-      : action === "restore_invite"
-        ? "إعادة تفعيل الدعوة وإتاحة رابطها مرة تانية؟"
-        : action === "reject"
-          ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
-          : action === "verify"
-            ? `أكدت وصول الـ ${orderAmount} جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع.`
-            : `هل راجعت التحويل واتأكدت إن الـ ${orderAmount} جنيه وصلوا فعلًا؟`
+    const message = action === "delete_invite"
+      ? "مسح نهائي للدعوة؟ هيتحذف رابطها وكل ردود الحضور المرتبطة بيها، ومش هتظهر تاني في لوحة الإدارة."
+      : action === "revoke_invite"
+        ? "متأكد إنك عايز تلغي الدعوة دي تحديدًا؟ رابطها هيتوقف فورًا، والطلب نفسه هيفضل كما هو."
+        : action === "restore_invite"
+          ? "إعادة تفعيل الدعوة وإتاحة رابطها مرة تانية؟"
+          : action === "reject"
+            ? "متأكد إن التحويل موصلش وعايز تلغي الطلب وتعطّل الدعوة فورًا؟"
+            : action === "verify"
+              ? `أكدت وصول الـ ${orderAmount} جنيه فعلًا؟ بعد التأكيد هيتسجل الطلب كمدفوع ومراجع.`
+              : `هل راجعت التحويل واتأكدت إن الـ ${orderAmount} جنيه وصلوا فعلًا؟`
     if (!window.confirm(message)) return
     setBusy(inviteId ? `invite-${inviteId}` : id)
     setError("")
@@ -183,6 +185,7 @@ export function Admin() {
                       <span className={`rounded-full px-2 py-1 text-[11px] font-bold ${invite.revokedAt ? "bg-red-50 text-red-800" : "bg-[#edf7ef] text-[#38764a]"}`}>{invite.revokedAt ? "الدعوة ملغاة" : "الدعوة نشطة"}</span>
                       {!invite.revokedAt ? <button type="button" onClick={() => { void navigator.clipboard.writeText(`${window.location.origin}/i/${invite.id}`).then(() => setCopied(`invite-${invite.id}`)).catch(() => window.prompt("انسخ لينك الدعوة", `${window.location.origin}/i/${invite.id}`)) }} className="min-h-9 rounded-full border border-[#e8c8cf] px-4 text-xs font-bold text-[#a64257]">{copied === `invite-${invite.id}` ? "تم نسخ لينك الدعوة ✓" : "نسخ لينك الدعوة"}</button> : null}
                       <button type="button" disabled={busy === `invite-${invite.id}`} onClick={() => void act(o.id, invite.revokedAt ? "restore_invite" : "revoke_invite", invite.id)} className={`min-h-9 rounded-full px-4 text-xs font-bold disabled:opacity-50 ${invite.revokedAt ? "border border-[#08745d] text-[#08745d]" : "border border-red-200 text-red-800"}`}>{busy === `invite-${invite.id}` ? "..." : invite.revokedAt ? "إعادة تفعيل الدعوة" : "إلغاء هذه الدعوة"}</button>
+                      <button type="button" disabled={busy === `invite-${invite.id}`} onClick={() => void act(o.id, "delete_invite", invite.id)} className="min-h-9 rounded-full border border-red-300 bg-red-50 px-4 text-xs font-bold text-red-800 disabled:opacity-50">{busy === `invite-${invite.id}` ? "..." : "مسح الدعوة نهائيًا"}</button>
                     </div>)}
                     {o.status === "pending" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "approve")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : "تأكيد وصول التحويل وتفعيل"}</button> : null}
                     {o.status === "paid" && o.refNo === "customer-confirmed" ? <button type="button" disabled={busy === o.id} onClick={() => void act(o.id, "verify")} className="min-h-9 rounded-full bg-[#08745d] px-4 text-xs font-bold text-white disabled:opacity-50">{busy === o.id ? "..." : `تأكيد استلام الـ ${o.amount} جنيه`}</button> : null}
