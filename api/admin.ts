@@ -21,13 +21,14 @@ export default async function handler(req: Req, res: Res) {
       ])
       return send(res, 200, {
         partners, commissions, payouts,
+        // Hide orders with no remaining invitations from the admin invitation list.
         orders: orders.map((o) => ({
           id: o.id, ownerToken: o.owner_token, packageId: o.package_id, quantity: o.quantity,
           amount: o.amount, method: o.method, status: o.status, refNo: o.ref_no,
           partnerId: o.partner_id ?? null, referralCode: o.referral_code ?? null, discountAmount: o.discount_amount ?? 0,
           createdAt: o.created_at, paidAt: o.paid_at, expiresAt: o.expires_at,
           invites: invites.filter((i) => i.order_id === o.id).map((i) => ({ id: i.id, draft: i.draft, revokedAt: (i as InviteRow & { revoked_at?: string | null }).revoked_at ?? null })),
-        })),
+        })).filter((o) => o.invites.length > 0),
       })
     }
     if (req.method === "POST") {
@@ -52,7 +53,15 @@ export default async function handler(req: Req, res: Res) {
         const rows=await db<Array<{payout_id:string}>>("rpc/create_partner_payout",{method:"POST",body:{p_partner_id:partnerId,p_commission_ids:commissionIds,p_reference:reference,p_notes:notes||null,p_admin:"admin"}})
         return send(res,200,{ok:true,payoutId:rows[0]?.payout_id})
       }
-      if (!["approve", "verify", "reject", "revoke_invite", "restore_invite"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      if (!["approve", "verify", "reject", "revoke_invite", "restore_invite", "delete_invite"].includes(action) || !id) return send(res, 400, { error: "bad_request" })
+      if (action === "delete_invite") {
+        const inviteId = String(b.inviteId ?? "")
+        if (!/^[a-z0-9]{6,12}$/.test(inviteId)) return send(res, 400, { error: "bad_invite_id" })
+        const owned = await db<Array<{ id: string }>>(`invites?id=${eq(inviteId)}&order_id=${eq(id)}&select=id`)
+        if (!owned.length) return send(res, 404, { error: "invite_not_found" })
+        await db(`invites?id=${eq(inviteId)}&order_id=${eq(id)}`, { method: "DELETE", prefer: "return=minimal" })
+        return send(res, 200, { ok: true, deleted: true })
+      }
       if (action === "revoke_invite" || action === "restore_invite") {
         const inviteId = String(b.inviteId ?? "")
         if (!/^[a-z0-9]{6,12}$/.test(inviteId)) return send(res, 400, { error: "bad_invite_id" })
