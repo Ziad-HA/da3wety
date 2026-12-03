@@ -92,5 +92,5 @@ export const startPayment = (token: string) =>
   call<{ url?: string; error?: string }>("/api/pay?action=create", { method: "POST", json: { token } })
 
 export const adminList = (key: string) => call<{ orders: AdminOrder[] }>("/api/admin", { headers: { "x-admin-key": key } })
-export const adminAct = (key: string, orderId: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite", inviteId?: string) =>
+export const adminAct = (key: string, orderId: string, action: "approve" | "verify" | "reject" | "revoke_invite" | "restore_invite" | "delete_invite", inviteId?: string) =>
   call<{ ok?: boolean; status?: string; verified?: boolean; revoked?: boolean }>("/api/admin", { method: "POST", json: { orderId, action, inviteId }, headers: { "x-admin-key": key } })
