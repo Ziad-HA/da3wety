@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 import { Invitation } from "../components/Invitation"
 import { InviteThumb } from "../components/InviteThumb"
 import { Reviews } from "../components/Reviews"
+import { packages } from "../config"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
 import { useLanguage } from "../lib/language"
 
@@ -37,6 +38,7 @@ export function Home() {
               <Link to="/templates" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#a94e62] px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(169,78,98,.22)] transition hover:-translate-y-0.5 hover:bg-[#913e52]">{isEnglish ? "Browse all invitations" : "شوف الدعوات كلها"} <span className="mr-3">←</span></Link>
               <Link to="/preview/burgundy-velvet" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#dfc6c9] bg-white/75 px-8 text-sm font-bold text-[#65434b] transition hover:border-[#b87986] hover:bg-white">{isEnglish ? "View an invitation" : "شوف نموذج الدعوة"}</Link>
             </div>
+            <p className="mt-4 text-sm font-bold text-[#a94e62]">{isEnglish ? `${packages[0].price} EGP per invitation · one-time payment` : `سعر الدعوة ${packages[0].price} جنيه · بتدفع مرة واحدة`}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[11px] font-semibold text-[#806b70] sm:mt-10 sm:text-xs md:justify-start">
               <span>✓ {isEnglish ? "No app needed" : "من غير أبليكيشن"}</span><span>✓ {isEnglish ? "No guest account needed" : "ضيوفك مش محتاجين حساب"}</span><span>✓ {isEnglish ? "WhatsApp ready" : "متظبطة على الواتساب"}</span><span>✓ {isEnglish ? "Pay in EGP" : "الدفع بالجنيه المصري"}</span>
             </div>
