@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { site } from "../config"
-import { WhatsAppIcon } from "./Icons"
+import { IconHeart, WhatsAppIcon } from "./Icons"
 import { faqs } from "../data"
 import { useLanguage } from "../lib/language"
 
@@ -16,8 +16,8 @@ const links = (en: boolean) => [
 export function SiteChrome() {
   const { pathname } = useLocation()
   const { isEnglish } = useLanguage()
-  // Falling petals on every site route, excluding public invitation and preview pages.
-  const showAtmosphere = !/^\/(i|preview)(\/|$)/.test(pathname)
+  // الخط الموحد لصفحات الموقع بس، من غير المحرر ولوحة التحكم عشان معاينة الدعوة ما تتغيرش.
+  const siteFont = !/^\/(editor|checkout|done|dashboard|guests|admin)(\/|$)/.test(pathname)
 
   // Site-wide staged reveals. Public invitation pages live outside SiteChrome.
   useEffect(() => {
@@ -79,8 +79,7 @@ export function SiteChrome() {
   }, [pathname])
 
   return (
-    <div className="site-romance" dir={isEnglish ? "ltr" : "rtl"}>
-      {showAtmosphere ? <RomanticAtmosphere /> : null}
+    <div className={siteFont ? "site-romance da3-sans" : "site-romance"} dir={isEnglish ? "ltr" : "rtl"}>
       <a className="skip" href="#main">{isEnglish ? "Skip to content" : "تخطي إلى المحتوى"}</a>
       <Header />
       <Suspense fallback={<main className="min-h-[70dvh]" aria-busy="true" />}>
@@ -93,25 +92,6 @@ export function SiteChrome() {
   )
 }
 
-
-function RomanticAtmosphere() {
-  return (
-    <div className="da3-atmosphere" aria-hidden="true">
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">✽</span>
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">✾</span>
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✽</span>
-      <span className="da3-floating-petal">✿</span>
-      <span className="da3-floating-petal">❀</span>
-      <span className="da3-floating-petal">✾</span>
-      <span className="da3-floating-petal">✽</span>
-    </div>
-  )
-}
 
 function Header() {
   const [open, setOpen] = useState(false)
@@ -197,17 +177,17 @@ function Footer() {
       <div className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-[#f4e8d5]/45 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-4 pb-5 pt-7 sm:pb-7 sm:pt-16">
-        <div className="grid grid-cols-2 gap-2.5 border-b border-[#efdde1] pb-4 sm:grid-cols-2 sm:gap-9 sm:pb-10 lg:grid-cols-[1.35fr_0.8fr_1.25fr_0.8fr] lg:gap-8">
-          <div>
+        <div className="footer-cols grid grid-cols-2 gap-2.5 border-b border-[#efdde1] pb-4 sm:grid-cols-2 sm:gap-9 sm:pb-10 lg:grid-cols-[1.35fr_0.8fr_1.25fr_0.8fr] lg:gap-8">
+          <div className="col-span-2 flex justify-center sm:col-span-1 sm:block">
             <Link to="/" className="inline-flex items-center" aria-label="دعوتي، الصفحة الرئيسية">
               <img src="/brand-logo/da3wety-lockup-horizontal-dark.png" alt="دعوتي DA3WETY" className="h-12 w-36 object-contain sm:h-16 sm:w-48" />
             </Link>
-            <p className="mt-2 max-w-xs text-[11px] leading-5 text-[#806b70] sm:mt-4 sm:text-sm sm:leading-7">
+            <p className="mt-2 hidden max-w-xs text-[11px] leading-5 text-[#806b70] sm:block sm:mt-4 sm:text-sm sm:leading-7">
               {isEnglish ? "Every celebration deserves a beautiful invitation. Create yours online and share your special moment with everyone you love." : "كل فرحة وليها دعوة حلوة. صمّم دعوتك أونلاين بسهولة وشارك لحظتك مع كل اللي بتحبهم."}
             </p>
           </div>
 
-          <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-[11px] sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
+          <div className="footer-links col-span-2 grid content-start sm:col-span-1 gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-[11px] sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
             <p className="mb-1 flex items-center gap-1.5 font-bold text-[11px] text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Quick links" : "روابط سريعة"}</p>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/templates">كل الدعوات</Link>
             <Link className="text-[11px] leading-4 text-[#806b70] transition hover:translate-x-[-2px] hover:text-[#a64257] sm:text-sm sm:leading-normal" to="/how">طريقة الاستخدام</Link>
@@ -229,11 +209,11 @@ function Footer() {
             </div>
           </div>
 
-          <div className="grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-sm sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+          <div className="col-span-2 grid content-start gap-1.5 rounded-2xl border border-[#f2e2e5] bg-white/65 p-3 text-sm sm:col-span-1 sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
             <p className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-[#4a2d33] sm:mb-1 sm:text-sm"><span className="h-1.5 w-1.5 rounded-full bg-[#c66d7d]" />{isEnglish ? "Payment methods" : "طرق الدفع"}</p>
             <p className="text-[11px] leading-4 text-[#806b70] sm:text-sm">{isEnglish ? "Vodafone Cash" : "فودافون كاش"}</p>
             <p className="text-[11px] leading-4 text-[#a18a8f] sm:text-sm">{isEnglish ? "Card payments coming soon" : "الدفع بالبطاقة قريبًا"}</p>
-            <p className="mt-0 text-[11px] leading-3.5 text-[#a18a8f] sm:mt-2 sm:text-xs sm:leading-6">تواصل معانا لو محتاج مساعدة في اختيار دعوتك.</p>
+            <p className="mt-0 hidden text-[11px] leading-3.5 text-[#a18a8f] sm:block sm:mt-2 sm:text-xs sm:leading-6">تواصل معانا لو محتاج مساعدة في اختيار دعوتك.</p>
             <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("السلام عليكم، عندي استفسار عن دعوتي")}`} target="_blank" rel="noreferrer" dir="ltr" className="mt-0.5 inline-flex min-h-7 w-fit items-center gap-1 rounded-full border border-[#d8eadf] bg-[#f2faf5] px-2 py-1 text-[11px] font-semibold text-[#247747] transition hover:bg-[#e9f7ee] sm:gap-2 sm:px-3 sm:py-2 sm:text-sm">
               <WhatsAppIcon className="h-4 w-4" /> 01276390301
             </a>
@@ -245,7 +225,7 @@ function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-1.5 pt-3 text-center text-[11px] text-[#9a8187] sm:flex-row sm:gap-3 sm:pt-5 sm:text-xs sm:text-right">
           <p>© {new Date().getFullYear()} DA3WETY — {isEnglish ? "All rights reserved" : "كل الحقوق محفوظة"}</p>
-          <p>{isEnglish ? "Made with love for your special moments" : "اتعمل بكل حب عشان لحظاتكم الحلوة"} <span className="text-[#b83b50]">♥</span></p>
+          <p>{isEnglish ? "Made with love for your special moments" : "اتعمل بكل حب عشان لحظاتكم الحلوة"} <IconHeart className="inline h-3.5 w-3.5 align-[-2px] text-[#b83b50]" filled /></p>
         </div>
       </div>
     </footer>

@@ -9,11 +9,11 @@ export function BeforeAfter() {
       <h2 id="beaf-title">قبل دعوتي وبعدها</h2>
       <div className="beaf-grid">
         <article className="beaf-card is-before">
-          <h3>قبل 😩</h3>
+          <h3>قبل</h3>
           <ul>{before.map((item) => <li key={item}>{item}</li>)}</ul>
         </article>
         <article className="beaf-card is-after">
-          <h3>بعد 😌</h3>
+          <h3>بعد</h3>
           <div className="beaf-shots">
             <img src="/curtain/pearl-closed.jpg" alt="الدعوة من برّه" loading="lazy" decoding="async" />
             <img src="/curtain/pearl-couple.jpg" alt="الدعوة من جوه" loading="lazy" decoding="async" />

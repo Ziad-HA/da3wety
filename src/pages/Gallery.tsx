@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { InviteThumb } from "../components/InviteThumb"
+import { IconHeart } from "../components/Icons"
 import { activeTemplates, draftFor } from "../data"
 import { clearDraft } from "../lib/storage"
 import type { Occasion } from "../types"
@@ -54,7 +55,7 @@ export function Gallery() {
             <div className="gallery-hero-frame relative rotate-[1deg] overflow-hidden rounded-[10px] border-[3px] sm:rotate-[2deg] sm:rounded-[18px] sm:border-[7px] border-white bg-white shadow-[0_22px_55px_rgba(94,49,61,.18)]">
               <div className="invite-frame">{activeTemplates[0] ? <InviteThumb draft={draftFor(activeTemplates[0])} /> : null}</div>
             </div>
-            <span className="absolute -bottom-2 -left-2 grid h-7 w-7 sm:-bottom-4 sm:-left-5 sm:h-12 sm:w-12 place-items-center rounded-full border-4 border-[#f8e9ec] bg-white text-2xl text-[#b83b50] shadow-md">♡</span>
+            <span className="absolute -bottom-2 -left-2 grid h-7 w-7 sm:-bottom-4 sm:-left-5 sm:h-12 sm:w-12 place-items-center rounded-full border-4 border-[#f8e9ec] bg-white text-[#b83b50] shadow-md"><IconHeart className="h-4 w-4 sm:h-6 sm:w-6" /></span>
             <span className="absolute -right-2 top-2 hidden rounded-full border border-white bg-white/90 sm:block sm:-right-5 sm:top-5 px-3 py-2 text-[11px] font-bold text-[#a64257] shadow-sm">{isEnglish ? "Your invitation starts here" : "دعوتك تبدأ من هنا"}</span>
           </div>
         </div>
@@ -72,7 +73,7 @@ export function Gallery() {
 
         <div className="mt-5 grid gap-2 sm:grid-cols-[1fr_auto]">
           <label className="relative block min-w-0"><span className="sr-only">{isEnglish ? "Search designs" : "ابحث عن تصميم"}</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isEnglish ? "Search designs..." : "ابحث عن تصميم..."} className="min-h-12 w-full rounded-2xl border border-[#f0dce1] bg-white px-4 pl-11 text-sm text-[#4a2d33] outline-none transition focus:border-[#c98c9a] focus:ring-4 focus:ring-[#f8e8ec]" />{query ? <button type="button" onClick={() => setQuery("")} aria-label="مسح البحث" className="absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-[#fff0f2] text-lg text-[#a64257]">×</button> : null}</label>
-          <button type="button" onClick={() => setFavoritesOnly((value) => !value)} aria-pressed={favoritesOnly} className={`min-h-12 rounded-2xl border px-4 text-xs font-bold transition ${favoritesOnly ? "border-[#a64257] bg-[#a64257] text-white" : "border-[#f0dce1] bg-white text-[#a64257]"}`}>{isEnglish ? `♡ Favorites (${favorites.length})` : `♡ المفضلة (${favorites.length})`}</button>
+          <button type="button" onClick={() => setFavoritesOnly((value) => !value)} aria-pressed={favoritesOnly} className={`min-h-12 rounded-2xl border px-4 text-xs font-bold transition ${favoritesOnly ? "border-[#a64257] bg-[#a64257] text-white" : "border-[#f0dce1] bg-white text-[#a64257]"}`}><span className="inline-flex items-center gap-1.5"><IconHeart className="h-4 w-4" />{isEnglish ? `Favorites (${favorites.length})` : `المفضلة (${favorites.length})`}</span></button>
         </div>
 
         <div className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2 sm:mt-5 sm:flex-wrap sm:overflow-visible" role="tablist" aria-label={isEnglish ? "Filter invitations" : "تصفية الدعوات"}>
@@ -85,7 +86,7 @@ export function Gallery() {
         </div>
 
         <div className="mb-3 mt-3 flex items-center justify-between px-1">
-          <p className="text-xs font-bold text-[#806b70]">{isEnglish ? "Available designs" : "التصميمات المتاحة"}</p>
+          <p className="text-xs font-bold text-[#806b70]">{isEnglish ? "Tap a design to preview it" : "دوس على التصميم عشان تتفرج عليه"}</p>
           <span className="text-[11px] text-[#a18a8f]">{visible.length} {isEnglish ? "results" : "نتيجة"}</span>
         </div>
 
@@ -98,12 +99,11 @@ export function Gallery() {
                 
                 {template.isNew ? <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-[#a64257] shadow-sm sm:right-3 sm:top-3 sm:text-[11px]">{isEnglish ? "New" : "جديد"}</span> : null}
                 </Link>
-                <button type="button" onClick={() => toggleFavorite(template.id)} aria-label={favorites.includes(template.id) ? (isEnglish ? "Remove from favorites" : "إزالة من المفضلة") : (isEnglish ? "Add to favorites" : "إضافة للمفضلة")} aria-pressed={favorites.includes(template.id)} className={`absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full border border-white/80 text-xl shadow-md backdrop-blur transition active:scale-90 sm:left-3 sm:top-3 ${favorites.includes(template.id) ? "bg-[#a64257] text-white" : "bg-white/90 text-[#a64257]"}`}>{favorites.includes(template.id) ? "♥" : "♡"}</button>
+                <button type="button" onClick={() => toggleFavorite(template.id)} aria-label={favorites.includes(template.id) ? (isEnglish ? "Remove from favorites" : "إزالة من المفضلة") : (isEnglish ? "Add to favorites" : "إضافة للمفضلة")} aria-pressed={favorites.includes(template.id)} className={`absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full border border-white/80 text-xl shadow-md backdrop-blur transition active:scale-90 sm:left-3 sm:top-3 ${favorites.includes(template.id) ? "bg-[#a64257] text-white" : "bg-white/90 text-[#a64257]"}`}><IconHeart className="h-5 w-5" filled={favorites.includes(template.id)} /></button>
               </div>
               <div className="px-0.5 pb-1 pt-2 sm:px-2 sm:pt-4">
                 <h3 className="truncate text-[11px] font-extrabold text-[#4a2d33] sm:text-base">{template.name}</h3>
                 <p className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-[1.45] text-[#90777d] sm:min-h-10 sm:text-xs sm:leading-5">{template.blurb}</p>
-                <Link to={`/preview/${template.id}`} className="mt-2 flex min-h-10 items-center justify-center rounded-xl border border-[#f0dce1] bg-white px-1.5 text-[11px] font-extrabold text-[#806b70] transition hover:border-[#d9aab5] hover:text-[#a64257] active:scale-[.98] sm:mt-4 sm:min-h-11 sm:rounded-full sm:text-sm">{isEnglish ? "Preview invitation" : "اتفرج على الدعوة"} <span className="mr-1">↗</span></Link>
                 <Link to={`/editor/${template.id}`} onClick={clearDraft} className="mt-2 flex min-h-10 items-center justify-center rounded-xl bg-[#fff0f2] px-1.5 text-[11px] font-extrabold text-[#a64257] transition hover:bg-[#a64257] hover:text-white active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Start editing" : "ابدأ التعديل"} <span className="mr-1">←</span></Link>
               </div>
             </article>
@@ -112,7 +112,7 @@ export function Gallery() {
 
         {visible.length === 0 ? (
           <div className="mt-6 rounded-3xl border border-dashed border-[#e8c8cf] bg-white/70 px-5 py-12 text-center">
-            <span className="text-3xl text-[#c68b98]">♡</span>
+            <IconHeart className="mx-auto h-8 w-8 text-[#c68b98]" />
             <p className="mt-3 font-bold text-[#4a2d33]">{isEnglish ? "No designs match your search or filters." : "مفيش تصميمات مطابقة للبحث أو الفلتر ده"}</p>
             <button type="button" onClick={() => { setFilter("الكل"); setQuery(""); setFavoritesOnly(false) }} className="mt-4 rounded-full bg-[#a64257] px-5 py-3 text-sm font-bold text-white shadow-sm">{isEnglish ? "Show all designs" : "عرض كل التصميمات"}</button>
           </div>

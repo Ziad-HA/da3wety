@@ -133,7 +133,7 @@ body:has(.site-romance) { background: #fbe9e7; }
 
 /* شارة السعر */
 .hero-price { display: flex; width: fit-content; margin: 1rem auto 0; align-items: baseline; gap: .4rem; direction: rtl; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid rgba(238,201,140,.6); background: rgba(255,240,235,.1); }
-.hero-price strong { font: 800 1.7rem/1 "Cairo", sans-serif; color: #f3d9a6; }
+.hero-price strong { font: 800 1.7rem/1 "Noto Sans Arabic", "Cairo", sans-serif; color: #f3d9a6; }
 .hero-price b { font-size: .9rem; color: #f3d9a6; }
 .hero-price small { font-size: .72rem; color: #f3d9d6; border-inline-start: 1px solid rgba(238,201,140,.45); padding-inline-start: .6rem; margin-inline-start: .25rem; }
 html[dir="ltr"] .hero-price, [dir="ltr"] .hero-price { direction: ltr; }
@@ -164,3 +164,44 @@ html body .hero-top .curtain-hero footer small { font-size: 3cqw; }
 /* قواعد الهيرو والفوتر العامة ما تطبقش على الدعوة اللي جوه الكارت */
 .hero-romance .hero-top .curtain-hero h1 { font-size: 9cqw !important; margin: 1cqw 0 !important; }
 .site-romance .hero-top .curtain-hero footer { background: linear-gradient(0deg, rgba(20,2,6,.7), transparent) !important; border: 0 !important; }
+
+/* خط موحد: Noto Sans Arabic للكلام، و Aref Ruqaa للعناوين الكبيرة */
+.site-romance.da3-sans { --font-sans: "Noto Sans Arabic", "Cairo", sans-serif; --font-display: "Aref Ruqaa", "Amiri", serif; font-family: var(--font-sans); }
+.site-romance.da3-sans .invite, .site-romance.da3-sans .curtain-hero { --font-sans: "Cairo", sans-serif; --font-display: "Amiri", serif; font-family: var(--font-sans); }
+.site-romance.da3-sans main h3 { font-family: var(--font-sans); }
+
+/* زرار الهيرو الأساسي واللينك اللي تحته */
+.hero-romance > div:last-child > div:first-child .hero-actions a.hero-link { border: 0 !important; background: none !important; color: #f6d9a0 !important; }
+
+/* الزرار الثابت */
+.site-romance .sticky-cta { position: fixed; z-index: 45; left: .75rem; right: 4rem; bottom: calc(72px + env(safe-area-inset-bottom)); display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 999px; background: linear-gradient(135deg, #f3d9a6, #c99a55); color: #4a0d20; font-size: .85rem; font-weight: 800; box-shadow: 0 10px 28px rgba(40,5,15,.35); }
+@media (min-width: 768px) { .site-romance .sticky-cta { display: none; } }
+
+/* الخطوات: خط زمني في الموبايل وتلات أعمدة في الديسكتوب */
+.steps-line { list-style: none; padding: 0; }
+.step-item { position: relative; display: flex; gap: 1rem; padding-bottom: 1.5rem; text-align: start; }
+.step-item:last-child { padding-bottom: 0; }
+.step-item:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 19px; top: 40px; bottom: 0; width: 1px; background: #d9b8b0; }
+.step-num { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border-radius: 999px; background: #6e1c34; color: #f3d9a6; font-weight: 800; }
+@media (min-width: 640px) {
+  .step-item { flex-direction: column; align-items: center; text-align: center; padding-bottom: 0; }
+  .step-item:not(:last-child)::before { display: none; }
+}
+.feature-icon { display: grid; flex: none; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: #6e1c34; color: #f3d9a6; }
+
+/* عنوان المميزات من غير الإطار */
+.site-romance main#main #features > div:first-child { border: 0 !important; background: none !important; box-shadow: none !important; }
+/* فوتر مضغوط في الموبايل */
+@media (max-width: 639px) {
+  .site-romance > footer .footer-links { grid-template-columns: 1fr 1fr; }
+  .site-romance > footer .footer-links > p { grid-column: 1 / -1; }
+  .site-romance > footer .footer-cols > div:nth-child(3) { display: none; }
+  .site-romance > footer .footer-cols > div:last-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .75rem; }
+  .site-romance > footer .footer-cols > div:last-child > p:first-child { width: 100%; justify-content: center; }
+  .site-romance > footer .footer-cols a { min-height: 0; }
+}
+.site-romance main#main .steps-line > .step-item { padding-inline: 0; margin-inline: 0; }
+.steps-line { padding-inline: 0; }
+.site-romance main#main .steps-line > .step-item { padding-top: 0; border-top: 0; }
+/* من غير رموز ورد طايرة على جنب الصفحة */
+body:has(.site-romance)::before, body:has(.site-romance)::after { content: none; }

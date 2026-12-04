@@ -90,3 +90,24 @@ export function WhatsAppIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
+
+export function IconHeart({ className, filled }: IconProps & { filled?: boolean }) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} fill={filled ? "currentColor" : "none"} d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z" /></svg>
+}
+export function IconCheck({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+}
+export function IconUserCard({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><rect {...line} x="3" y="5" width="18" height="14" rx="2.5" /><circle {...line} cx="9" cy="11" r="2" /><path {...line} d="M6 16c.5-1.6 1.6-2.3 3-2.3s2.5.7 3 2.3M14.5 10H18M14.5 14H18" /></svg>
+}
+export function IconReplies({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="M4 20V10M10 20V4M16 20v-7M21 20H3" /></svg>
+}
+export function IconPin({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z" /><circle {...line} cx="12" cy="10" r="2.3" /></svg>
+}
+export function IconMusic({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="M9 18V5l10-2v13" /><circle {...line} cx="6.5" cy="18" r="2.5" /><circle {...line} cx="16.5" cy="16" r="2.5" /></svg>
+}
