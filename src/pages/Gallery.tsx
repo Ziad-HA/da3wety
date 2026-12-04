@@ -95,7 +95,7 @@ export function Gallery() {
               <div className="relative overflow-hidden rounded-[11px] bg-[#fff5f6] sm:rounded-[19px]">
                 <Link to={`/preview/${template.id}`} className="block" aria-label={isEnglish ? `Preview ${template.name}` : `اتفرج على دعوة ${template.name}`}>
                 <div className="gallery-design-frame"><div className="invite-frame"><InviteThumb draft={draftFor(template)} /></div></div>
-                <span className="absolute inset-x-2 bottom-2 rounded-full bg-white/90 px-2 py-2 text-center text-[11px] font-bold text-[#8b5260] shadow-sm backdrop-blur sm:inset-x-4 sm:bottom-4 sm:py-2.5 sm:text-xs sm:opacity-0 sm:transition group-hover:opacity-100">{isEnglish ? "Preview invitation" : "اتفرج على الدعوة"}</span>
+                
                 {template.isNew ? <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-[#a64257] shadow-sm sm:right-3 sm:top-3 sm:text-[11px]">{isEnglish ? "New" : "جديد"}</span> : null}
                 </Link>
                 <button type="button" onClick={() => toggleFavorite(template.id)} aria-label={favorites.includes(template.id) ? (isEnglish ? "Remove from favorites" : "إزالة من المفضلة") : (isEnglish ? "Add to favorites" : "إضافة للمفضلة")} aria-pressed={favorites.includes(template.id)} className={`absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full border border-white/80 text-xl shadow-md backdrop-blur transition active:scale-90 sm:left-3 sm:top-3 ${favorites.includes(template.id) ? "bg-[#a64257] text-white" : "bg-white/90 text-[#a64257]"}`}>{favorites.includes(template.id) ? "♥" : "♡"}</button>

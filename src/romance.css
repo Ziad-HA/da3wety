@@ -116,3 +116,51 @@ body:has(.site-romance) { background: #fbe9e7; }
 .estate-date strong { font-size: 12.5cqw; font-weight: 700; line-height: 1.15; }
 .estate-card .estate-weekday { font-size: 4.2cqw; line-height: 1.4; }
 .estate-card .estate-venue { font-size: 3.4cqw; line-height: 1.55; color: #8c4b5e; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* الصفحات اللي أولها قسم بعرض الشاشة: من غير شريط فاضي تحت الهيدر */
+.site-romance main#main.da3-home,
+.site-romance main#main:not(.gallery-page):has(> section:first-child:not(.mx-auto)) { padding-top: 0; }
+
+/* مصغّر الماجنوليا يملا الإطار كله في أي صفحة */
+.magnolia-showcase-thumb .magnolia-showcase-inside > .invite.magnolia-card-art { max-height: none !important; height: 100% !important; aspect-ratio: auto !important; }
+.magnolia-showcase-thumb .magnolia-artboard { height: 100% !important; aspect-ratio: auto !important; }
+
+/* الموبايل: الدعوة تبان من أول شاشة */
+@media (max-width: 639px) {
+  .hero-romance h1 { font-size: 2rem !important; margin-top: .5rem !important; }
+  .hero-romance a { min-height: 2.75rem; }
+}
+
+/* شارة السعر */
+.hero-price { display: flex; width: fit-content; margin: 1rem auto 0; align-items: baseline; gap: .4rem; direction: rtl; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid rgba(238,201,140,.6); background: rgba(255,240,235,.1); }
+.hero-price strong { font: 800 1.7rem/1 "Cairo", sans-serif; color: #f3d9a6; }
+.hero-price b { font-size: .9rem; color: #f3d9a6; }
+.hero-price small { font-size: .72rem; color: #f3d9d6; border-inline-start: 1px solid rgba(238,201,140,.45); padding-inline-start: .6rem; margin-inline-start: .25rem; }
+html[dir="ltr"] .hero-price, [dir="ltr"] .hero-price { direction: ltr; }
+@media (min-width: 768px) { .hero-price { margin-inline: 0; } }
+/* كارت الهيرو: الجزء العلوي من دعوة الستارة العنابية، صورة ثابتة من غير فيديو */
+.hero-card-screen.hero-top { container-type: inline-size; }
+.hero-top > .curtain-hero { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+html body .hero-top .curtain-hero header { padding: 6cqw 3cqw 18cqw; }
+html body .hero-top .curtain-hero header span { font-size: 5.4cqw; }
+html body .hero-top .curtain-hero header h1 { font-size: 11.5cqw; margin: 1cqw 0; }
+html body .hero-top .curtain-hero header p { font-size: 4.6cqw; }
+html body .hero-top .curtain-hero header svg { width: 14cqw; height: auto; margin-inline: auto; }
+html body .hero-top .curtain-hero footer { padding: 14cqw 3cqw 5cqw; }
+html body .hero-top .curtain-hero footer > span { font-size: 5.2cqw; }
+html body .hero-top .curtain-hero footer > div { gap: 2cqw; margin-top: 2cqw; }
+html body .hero-top .curtain-hero footer strong { min-width: 18cqw; font-size: 7cqw; padding: 1.5cqw 1cqw; }
+html body .hero-top .curtain-hero footer small { font-size: 3.6cqw; }
+html body .hero-top .curtain-hero header { background: linear-gradient(180deg, rgba(20,2,6,.85) 40%, transparent); padding: 5cqw 3cqw 10cqw; }
+html body .hero-top .curtain-hero header h1 { font-size: 9cqw; white-space: nowrap; }
+html body .hero-top .curtain-hero footer { background: linear-gradient(0deg, rgba(20,2,6,.75), transparent); padding: 6cqw 3cqw 3cqw; }
+html body .hero-top .curtain-hero footer > span { font-size: 4.4cqw; }
+html body .hero-top .curtain-hero footer strong { min-width: 14cqw; font-size: 5cqw; padding: .8cqw; }
+html body .hero-top .curtain-hero footer small { font-size: 3cqw; }
+
+/* السعر تحت الهيرو */
+.hero-price-strip { padding: 1.25rem 1rem; text-align: center; }
+.hero-price-strip .hero-price { margin: 0 auto; border: 1px solid #c99a55; background: linear-gradient(135deg, #6e1c34, #4a0d20); box-shadow: 0 10px 24px rgba(74,13,32,.22); padding: .7rem 1.5rem; }
+/* قواعد الهيرو والفوتر العامة ما تطبقش على الدعوة اللي جوه الكارت */
+.hero-romance .hero-top .curtain-hero h1 { font-size: 9cqw !important; margin: 1cqw 0 !important; }
+.site-romance .hero-top .curtain-hero footer { background: linear-gradient(0deg, rgba(20,2,6,.7), transparent) !important; border: 0 !important; }

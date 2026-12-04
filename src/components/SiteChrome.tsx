@@ -123,7 +123,7 @@ function Header() {
     <header className="da3-site-header sticky top-0 z-40 border-b border-[#f0dce1]/80 bg-[#fffdfa]/95 shadow-[0_4px_22px_rgba(74,45,51,0.035)] backdrop-blur-xl">
       <div className="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[76px]">
         <Link to="/" className="group flex shrink-0 items-center" aria-label="دعوتي، الصفحة الرئيسية">
-          <img src="/brand-logo/da3wety-lockup-horizontal.png" alt="دعوتي DA3WETY" className="h-[48px] w-[144px] object-contain transition duration-300 group-hover:scale-[1.03] sm:h-[54px] sm:w-[162px]" />
+          <img src="/brand-logo/da3wety-lockup-horizontal-dark.png" alt="دعوتي DA3WETY" className="h-[48px] w-[144px] object-contain transition duration-300 group-hover:scale-[1.03] sm:h-[54px] sm:w-[162px]" />
         </Link>
         <nav className="hidden items-center gap-1 rounded-full border border-[#f0dce1] bg-white/80 p-1 md:flex" aria-label={isEnglish ? "Main navigation" : "التنقل"}>
           {links(isEnglish).map((link) =>
@@ -200,7 +200,7 @@ function Footer() {
         <div className="grid grid-cols-2 gap-2.5 border-b border-[#efdde1] pb-4 sm:grid-cols-2 sm:gap-9 sm:pb-10 lg:grid-cols-[1.35fr_0.8fr_1.25fr_0.8fr] lg:gap-8">
           <div>
             <Link to="/" className="inline-flex items-center" aria-label="دعوتي، الصفحة الرئيسية">
-              <img src="/brand-logo/da3wety-lockup-horizontal.png" alt="دعوتي DA3WETY" className="h-12 w-36 object-contain sm:h-16 sm:w-48" />
+              <img src="/brand-logo/da3wety-lockup-horizontal-dark.png" alt="دعوتي DA3WETY" className="h-12 w-36 object-contain sm:h-16 sm:w-48" />
             </Link>
             <p className="mt-2 max-w-xs text-[11px] leading-5 text-[#806b70] sm:mt-4 sm:text-sm sm:leading-7">
               {isEnglish ? "Every celebration deserves a beautiful invitation. Create yours online and share your special moment with everyone you love." : "كل فرحة وليها دعوة حلوة. صمّم دعوتك أونلاين بسهولة وشارك لحظتك مع كل اللي بتحبهم."}
@@ -263,9 +263,9 @@ function HelpButton() {
       rel="noreferrer"
       aria-label="تواصل معنا عبر واتساب"
       title="تواصل معنا عبر واتساب"
-      className="fixed bottom-24 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-[#20b85a] text-white shadow-[0_6px_24px_rgba(22,163,74,0.35)] transition hover:-translate-y-1 hover:scale-105 active:scale-95 md:bottom-6 md:left-6 md:right-auto md:h-14 md:w-auto md:gap-2 md:rounded-full md:px-4"
+      className="fixed bottom-[78px] right-3 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-white bg-[#20b85a] text-white shadow-[0_6px_24px_rgba(22,163,74,0.35)] transition hover:-translate-y-1 hover:scale-105 active:scale-95 md:bottom-6 md:left-6 md:right-auto md:h-14 md:w-auto md:gap-2 md:rounded-full md:px-4"
     >
-      <WhatsAppIcon className="h-6 w-6 md:h-5 md:w-5" />
+      <WhatsAppIcon className="h-5 w-5" />
       <span className="hidden text-sm font-bold md:inline">كلمنا واتساب</span>
     </a>
   )

@@ -115,7 +115,7 @@ function FabricOpening({ draft, onOpen, onComplete, en = false, guestName }: Ope
   )
 }
 
-export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: boolean }) {
+export function CurtainHero({ draft, en = false, still = false }: { draft: InviteDraft; en?: boolean; still?: boolean }) {
   const theme = curtainThemes[draft.templateId]
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -137,10 +137,10 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
 
   return (
     <section className="curtain-hero" dir={en ? "ltr" : "rtl"} style={{ fontFamily: `"${en ? draft.englishFont || "Cormorant Garamond" : draft.arabicFont || "Amiri"}", serif` }}>
-      {theme.video
+      {theme.video && !still
         ? <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
         : <img src={theme.poster} alt="" />}
-      <PetalRain />
+      {still ? null : <PetalRain />}
       <header>
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>
         <h1><b>{draft.groom}</b> <i>{en ? "&" : "و"}</i> <b>{draft.bride}</b></h1>
@@ -155,15 +155,17 @@ export function CurtainHero({ draft, en = false }: { draft: InviteDraft; en?: bo
           ) : null}
         </footer>
       ) : null}
-      <button
-        type="button"
-        className="curtain-scroll"
-        aria-label={en ? "Scroll down" : "انزل لتحت"}
-        onClick={(event) => event.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: "smooth" })}
-      >
-        <span>{en ? "Scroll down" : "اسحب لتحت"}</span>
-        <i aria-hidden="true">⌄</i>
-      </button>
+      {still ? null : (
+        <button
+          type="button"
+          className="curtain-scroll"
+          aria-label={en ? "Scroll down" : "انزل لتحت"}
+          onClick={(event) => event.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: "smooth" })}
+        >
+          <span>{en ? "Scroll down" : "اسحب لتحت"}</span>
+          <i aria-hidden="true">⌄</i>
+        </button>
+      )}
     </section>
   )
 }
