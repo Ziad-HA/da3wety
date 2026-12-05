@@ -49,9 +49,8 @@ export function initDraft(id: string | undefined): InviteDraft {
   const saved = readDraft()
   if (saved && saved.templateId === template.id) return saved
   const fresh = draftFor(template)
-  // قالب الزمردي بيفتح فاضي عشان العميل يكتب بياناته (الأسماء التجريبية في المعاينة بس).
-  if (template.id === "emerald-fern") return { ...fresh, groom: "", bride: "", date: "", time: "", venue: "", city: "" }
-  return fresh
+  // الفورم بيفتح فاضي، والأسماء التجريبية بتظهر في المعاينة بس.
+  return { ...fresh, groom: "", bride: "", date: "", time: template.id === "emerald-fern" ? "" : fresh.time, venue: "", mapUrl: "" }
 }
 
 export function readSelectedPackage(): PackageId {

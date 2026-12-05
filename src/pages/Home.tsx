@@ -22,8 +22,8 @@ export function Home() {
     <main id="main" className="da3-home overflow-hidden bg-[#fffdfa] text-[#38252b]">
       <section className="hero-romance relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_8%_12%,#f7e6e9_0%,transparent_36%),radial-gradient(ellipse_at_92%_75%,#f5eee5_0%,transparent_34%),linear-gradient(135deg,#fffaf8_0%,#fff7f6_52%,#fffdfa_100%)]">
         <div aria-hidden="true" className="hero-romance-decor">
-          <img src="/cards/magnolia-rose.png" alt="" className="hero-rose hero-rose-top" />
-          <img src="/cards/magnolia-rose.png" alt="" className="hero-rose hero-rose-bottom" />
+          <img src="/cards/magnolia-rose.webp" alt="" className="hero-rose hero-rose-top" />
+          <img src="/cards/magnolia-rose.webp" alt="" className="hero-rose hero-rose-bottom" />
           {Array.from({ length: 3 }, (_, i) => <span key={i} className="hero-petal" style={{ left: `${(i * 97 + 7) % 100}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${11 + (i % 4) * 2}s` }} />)}
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-5 sm:gap-12 sm:pb-20 sm:pt-16 md:grid-cols-[1.02fr_.98fr] md:gap-14 md:py-24">

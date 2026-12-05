@@ -4797,7 +4797,7 @@ input, select, textarea { font-size: max(16px, 1em); } /* يمنع زوم iOS ع
 .magnolia-ivory-page .invite-additions label,
 .magnolia-ivory-page .invite-additions span,
 .magnolia-ivory-page .invite-additions strong { color: #6e2b3c !important; }
-.magnolia-ivory-page .invite-additions-parents img { content: url("/cards/magnolia-rose.png"); width: 96px !important; max-width: 96px !important; height: auto !important; margin-inline: auto; filter: none !important; opacity: 1 !important; }
+.magnolia-ivory-page .invite-additions-parents img { content: url("/cards/magnolia-rose.webp"); width: 96px !important; max-width: 96px !important; height: auto !important; margin-inline: auto; filter: none !important; opacity: 1 !important; }
 .magnolia-ivory-page .invite-additions-socials button,
 .magnolia-ivory-page .invite-additions-preview-form input,
 .magnolia-ivory-page .invite-additions-preview-form textarea,

@@ -15,8 +15,8 @@ export function BeforeAfter() {
         <article className="beaf-card is-after">
           <h3>بعد</h3>
           <div className="beaf-shots">
-            <img src="/curtain/pearl-closed.jpg" alt="الدعوة من برّه" loading="lazy" decoding="async" />
-            <img src="/curtain/pearl-couple.jpg" alt="الدعوة من جوه" loading="lazy" decoding="async" />
+            <img src="/curtain/pearl-closed.webp" alt="الدعوة من برّه" loading="lazy" decoding="async" />
+            <img src="/curtain/pearl-couple.webp" alt="الدعوة من جوه" loading="lazy" decoding="async" />
           </div>
           <ul>{after.map((item) => <li key={item}>{item}</li>)}</ul>
         </article>

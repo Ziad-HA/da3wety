@@ -111,3 +111,6 @@ export function IconPin({ className }: IconProps) {
 export function IconMusic({ className }: IconProps) {
   return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="M9 18V5l10-2v13" /><circle {...line} cx="6.5" cy="18" r="2.5" /><circle {...line} cx="16.5" cy="16" r="2.5" /></svg>
 }
+export function IconCamera({ className }: IconProps) {
+  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path {...line} d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z" /><circle {...line} cx="12" cy="13" r="3.2" /></svg>
+}

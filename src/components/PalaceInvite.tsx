@@ -10,7 +10,7 @@ import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
 
-export const palaceIntro = { video: "/curtain/palace-open.mp4", poster: "/curtain/palace-closed.jpg" }
+export const palaceIntro = { video: "/curtain/palace-open.mp4", poster: "/curtain/palace-closed.webp" }
 
 const Orn = () => <div className="palace-orn" aria-hidden="true">✦</div>
 
@@ -21,7 +21,7 @@ const longDate = (date: string, en: boolean) =>
 export function PalaceHero({ draft, en = false, thumb = false }: { draft: InviteDraft; en?: boolean; thumb?: boolean }) {
   return (
     <header className={`palace-hero${thumb ? " is-thumb" : ""}`} dir={en ? "ltr" : "rtl"}>
-      <img className="palace-art" src={thumb ? palaceIntro.poster : "/curtain/palace-hall.jpg"} alt="" />
+      <img className="palace-art" src={thumb ? palaceIntro.poster : "/curtain/palace-hall.webp"} alt="" />
       {thumb ? null : <PetalRain />}
       {thumb ? null : <div className="palace-step">
         <p className="palace-kicker">{en ? "Wedding invitation" : draft.occasion === "فرح" || !draft.occasion ? "دعوة زفاف" : `دعوة ${draft.occasion}`}</p>

@@ -205,3 +205,18 @@ html body .hero-top .curtain-hero footer small { font-size: 3cqw; }
 .site-romance main#main .steps-line > .step-item { padding-top: 0; border-top: 0; }
 /* من غير رموز ورد طايرة على جنب الصفحة */
 body:has(.site-romance)::before, body:has(.site-romance)::after { content: none; }
+
+/* هيدر المحرر الصغير */
+.site-romance main#main:has(> .editor-head) { padding-top: .75rem; }
+.site-romance main#main > div.editor-head.mb-7.items-end { margin-bottom: .75rem; padding: .75rem 1rem; border-radius: 1.1rem; }
+.site-romance main#main > div.editor-head.mb-7.items-end > p { color: #eec98c !important; }
+.editor-preview-btn { position: fixed; z-index: 40; left: .75rem; bottom: calc(84px + env(safe-area-inset-bottom)); min-height: 44px; padding: 0 1.4rem; border-radius: 999px; border: 1px solid #eec98c; background: #4a0d20; color: #f6d9a0; font-weight: 800; font-size: .85rem; box-shadow: 0 10px 24px rgba(40,5,15,.35); }
+@media (min-width: 1024px) { .editor-preview-layer { display: none; } }
+
+/* لون هادي مكان الصور لحد ما تحمّل */
+.invite-thumb, .gallery-design-frame, .beaf-shots img { background-color: #ecd9da; }
+
+/* المحرر من غير أنيميشن ظهور: الخانات لازم تبان على طول */
+.site-romance main#main:has(> .editor-head) [data-motion-item] { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+/* الفوتر ما يغطيش زرار "التالي" في المحرر */
+.site-romance main#main:has(> .editor-head) { position: relative; z-index: 20; }

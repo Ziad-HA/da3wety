@@ -9,9 +9,9 @@ import { playOpenChime } from "../lib/chime"
 type CurtainTheme = { video?: string; poster: string; intro?: { video: string; poster: string } }
 
 export const curtainThemes: Partial<Record<TemplateId, CurtainTheme>> = {
-  "burgundy-velvet": { video: "/curtain/burgundy.mp4", poster: "/curtain/burgundy.jpg" },
-  "pearl-shell": { video: "/curtain/pearl-couple.mp4", poster: "/curtain/pearl-couple.jpg", intro: { video: "/curtain/pearl-open-short.mp4", poster: "/curtain/pearl-closed.jpg" } },
-  "garden-gate": { video: "/curtain/garden-couple.mp4", poster: "/curtain/garden-couple.jpg", intro: { video: "/curtain/garden-open.mp4", poster: "/curtain/garden-closed.jpg" } },
+  "burgundy-velvet": { video: "/curtain/burgundy.mp4", poster: "/curtain/burgundy.webp" },
+  "pearl-shell": { video: "/curtain/pearl-couple.mp4", poster: "/curtain/pearl-couple.webp", intro: { video: "/curtain/pearl-open-short.mp4", poster: "/curtain/pearl-closed.webp" } },
+  "garden-gate": { video: "/curtain/garden-couple.mp4", poster: "/curtain/garden-couple.webp", intro: { video: "/curtain/garden-open.mp4", poster: "/curtain/garden-closed.jpg" } },
 }
 
 const OPEN_MS = 1800
@@ -98,8 +98,8 @@ function FabricOpening({ draft, onOpen, onComplete, en = false, guestName }: Ope
       <div className="curtain-half curtain-right" aria-hidden="true" />
       <div className="curtain-half curtain-left" aria-hidden="true" />
       <div className="curtain-valance" aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <i key={i} />)}</div>
-      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-left" />
-      <img src="/curtain/burgundy-roses-left.jpg" alt="" className="curtain-roses is-right" />
+      <img src="/curtain/burgundy-roses-left.webp" alt="" className="curtain-roses is-left" />
+      <img src="/curtain/burgundy-roses-left.webp" alt="" className="curtain-roses is-right" />
       <div className="curtain-invite">
         <span>{en ? "A special evening awaits" : "ليلة مميزة في انتظاركم"}</span>
         <h1 className="invite-kicker">You are invited</h1>
@@ -189,7 +189,7 @@ export function CurtainThumb({ draft }: { draft: InviteDraft }) {
             <div className="curtain-half curtain-right" />
             <div className="curtain-half curtain-left" />
             <div className="curtain-valance"><i /><i /><i /></div>
-            <img src="/curtain/burgundy-roses-left.jpg" alt="" />
+            <img src="/curtain/burgundy-roses-left.webp" alt="" />
           </div>
         )}
         <span>الانترو</span>

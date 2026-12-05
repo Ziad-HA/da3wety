@@ -95,7 +95,7 @@ export function InviteThumb({ draft }: { draft: InviteDraft }) {
       <div ref={box} className="invite-thumb">
         <div className="invite-thumb-inner" style={{ width: BASE_W, height: BASE_H, transform: `scale(${scale})` }}>
           <div className="curtain-showcase-thumb palace-showcase-thumb" dir="rtl">
-            <img loading="lazy" decoding="async" className="curtain-showcase-inside" src="/curtain/palace-hall.jpg" alt="شكل القصر من الداخل" />
+            <img loading="lazy" decoding="async" className="curtain-showcase-inside" src="/curtain/palace-hall.webp" alt="شكل القصر من الداخل" />
             <div className="curtain-showcase-shade" aria-hidden="true" />
             <span className="curtain-showcase-label">الدعوة من الداخل</span>
             <div className="curtain-showcase-intro">

@@ -38,7 +38,7 @@ export function MagnoliaCard({ draft, vars, activeField, onSelect, en = false }:
   return (
     <article className="invite magnolia-card-art" style={vars} dir={en ? "ltr" : "rtl"}>
       <div className="magnolia-artboard">
-        <img src="/cards/magnolia-ivory-tall.jpg" alt="" />
+        <img src="/cards/magnolia-ivory-tall.webp" alt="" />
 
         <div className="mag-slot" style={at(260, 567.5, 640)}>
           {text("hosts", draft.hosts || (en ? "With love, we invite you" : "بكل الحب ندعوكم"), 6.2, 26, "mag-title")}
