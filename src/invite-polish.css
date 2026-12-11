@@ -69,6 +69,7 @@ html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--
 /* Countdown alignment and responsive floral frame */
 .palace-page .palace-sec { width: 100%; box-sizing: border-box; }
 .palace-page .palace-count {
+  transform: translateX(-8px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
