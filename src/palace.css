@@ -19,7 +19,7 @@
 .palace-hero.is-thumb * { animation: none; }
 .palace-hero.is-thumb .palace-kicker { font-size: 2.4rem; font-family: "Aref Ruqaa", serif; }
 
-.palace-sec, .palace-gallery { padding: 56px 22px; }
+.palace-sec, .palace-gallery { box-sizing: border-box; width: 100%; padding: 56px 22px; }
 .palace-page h2 { margin: 0; color: #e8b45a; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 2rem; text-shadow: 0 0 18px #e8b45a55; }
 .palace-reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s; }
 .palace-reveal.is-on { opacity: 1; transform: none; }
