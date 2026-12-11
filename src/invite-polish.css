@@ -64,3 +64,90 @@ html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--
 @keyframes fx-shimmer { to { background-position: 0 0; } }
 @keyframes venue-pulse { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(2.1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fx-progress, .fx-dust { display: none; } }
+
+
+/* Countdown alignment and responsive floral frame */
+.palace-page .palace-sec { width: 100%; }
+.palace-page .palace-count {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: center;
+  width: min(100%, 560px);
+  margin: 1.25rem auto 0;
+  gap: clamp(8px, 2vw, 14px);
+  direction: rtl;
+}
+.palace-page .palace-count .palace-frame {
+  display: flex;
+  min-width: 0;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 5px;
+  text-align: center;
+}
+.palace-page .palace-count .tick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.palace-page .palace-count .tick small {
+  display: block;
+  font-family: var(--invite-font-ar, "Amiri"), serif;
+  font-size: .72rem;
+  line-height: 1.3;
+}
+.floral-frame {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.floral-frame .ff-corner {
+  position: absolute;
+  display: block;
+  width: clamp(76px, 10vw, 132px);
+  height: auto;
+  opacity: .9;
+  transform-origin: center;
+}
+.floral-frame .ff-tl { top: 0; left: 0; }
+.floral-frame .ff-tr { top: 0; right: 0; transform: scaleX(-1); }
+.floral-frame .ff-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.floral-frame .ff-br { bottom: 0; right: 0; transform: scale(-1); }
+
+@media (max-width: 640px) {
+  .palace-page .palace-count {
+    width: min(100%, 100%);
+    gap: 6px;
+    margin-top: 1rem;
+  }
+  .palace-page .palace-count .palace-frame {
+    min-height: 76px;
+    padding: 9px 3px;
+    border-width: 1px;
+  }
+  .palace-page .palace-count .tick { font-size: clamp(1.35rem, 7vw, 1.8rem); }
+  .palace-page .palace-count .tick small { font-size: .68rem; }
+  .floral-frame .ff-corner {
+    width: clamp(58px, 17vw, 82px);
+    opacity: .78;
+  }
+  .floral-frame .ff-tl { top: 5px; left: 3px; }
+  .floral-frame .ff-tr { top: 5px; right: 3px; }
+  .floral-frame .ff-bl { bottom: 5px; left: 3px; }
+  .floral-frame .ff-br { bottom: 5px; right: 3px; }
+}
+@media (max-width: 360px) {
+  .palace-page .palace-count { gap: 4px; }
+  .palace-page .palace-count .palace-frame { min-height: 70px; padding-inline: 1px; }
+  .floral-frame .ff-corner { width: 54px; opacity: .7; }
+}
