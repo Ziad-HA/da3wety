@@ -7,6 +7,7 @@ import "./romance.css"
 import "./templates-clean.css"
 import "./intro-motion.css"
 import "./premium-experience.css"
+import "./invite-polish.css"
 
 // بعد أي نشر جديد، صفحة مفتوحة من قبله ممكن تطلب ملف قديم — نعمل تحديث مرة واحدة.
 window.addEventListener("vite:preloadError", (event) => {

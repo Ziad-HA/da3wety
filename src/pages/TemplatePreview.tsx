@@ -10,6 +10,7 @@ import { Invitation } from "../components/Invitation"
 import { PalaceInvite, palaceIntro } from "../components/PalaceInvite"
 import { OpeningEnvelope } from "../components/OpeningEnvelope"
 import { RomanticPetals } from "../components/RomanticPetals"
+import { InviteScrollFX } from "../components/InviteScrollFX"
 import { SiteInvite } from "../components/SiteInvite"
 import { ChateauInvite } from "../components/ChateauInvite"
 import { RoyalBlueInvite } from "../components/RoyalBlueInvite"
@@ -314,6 +315,7 @@ export function TemplatePreview() {
           }
         >
           <RomanticPetals />
+          {template.id === "magnolia-ivory" ? <InviteScrollFX variant="ivory" /> : null}
           <div className={`preview-content mx-auto grid w-full ${isSite ? (template.id === "royal-blue" ? "preview-content-site max-w-5xl" : "preview-content-site max-w-6xl") : "max-w-3xl"} justify-items-center gap-5` }>
             {isGarden ? (
               <GardenInvite draft={draft} />

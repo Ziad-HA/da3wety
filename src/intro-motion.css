@@ -179,7 +179,7 @@ button:has(> .env-back) > .invite-kicker-lite { top: 12px; padding: 6px 16px; fo
 .rv.rv-in { opacity: 1; transform: none; }
 
 /* ===== بارالاكس خفيف لخلفية المقدمة ===== */
-.curtain-hero > img, .curtain-hero > video, .palace-hero > .palace-art { scale: 1.14; translate: 0 calc(var(--sy, 0) * .16px); will-change: translate; }
+.curtain-hero > img, .curtain-hero > video, .palace-hero > .palace-art { will-change: transform; }
 
 /* ===== إطار زهور في الأركان ===== */
 .floral-frame { position: fixed; inset: 0; z-index: 28; pointer-events: none; }

@@ -4,6 +4,7 @@ import type { InviteDraft } from "../types"
 import { CurtainHero } from "./Curtain"
 import { InviteAdditions, InviteParents } from "./InviteAdditions"
 import { Invitation } from "./Invitation"
+import { InviteScrollFX, type FxVariant } from "./InviteScrollFX"
 import { PhotoMoments } from "./PhotoMoments"
 import { downloadIcs } from "./SiteInvite"
 import { VenueMap } from "./VenueMap"
@@ -16,6 +17,8 @@ type Props = {
   guestName?: string
   shareUrl: string
 }
+
+const fxVariant: Record<string, FxVariant> = { "burgundy-velvet": "velvet", "pearl-shell": "pearl", "garden-gate": "garden" }
 
 const palette = { paper: "#f8efdc", ink: "#4d101c", gold: "#b8904f", soft: "#7d5a52" }
 
@@ -36,6 +39,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
   }
 
   return (
+    <>
     <div className={`curtain-page theme-${draft.templateId}`} dir={en ? "ltr" : "rtl"} lang={language}>
       <CurtainHero draft={draft} en={en} />
       {guestName ? <p className="curtain-guest">{en ? `Welcome ${guestName}` : `أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا`}</p> : null}
@@ -68,5 +72,7 @@ export function CurtainInvite({ draft, language = "ar", preview = false, inviteI
         <p>{en ? "Having you with us is the best gift." : "وجودكم وسطنا هو أجمل هدية لينا"}</p>
       </section>
     </div>
+    <InviteScrollFX variant={fxVariant[draft.templateId] ?? "velvet"} />
+    </>
   )
 }

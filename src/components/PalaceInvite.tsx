@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { mapLink } from "../lib/maps"
 import type { InviteDraft } from "../types"
 import { InviteAdditions, InviteParents } from "./InviteAdditions"
@@ -6,6 +6,7 @@ import { downloadIcs } from "./SiteInvite"
 import { VenueMap } from "./VenueMap"
 import { PetalRain } from "./PetalRain"
 import { Rings } from "./InviteMotion"
+import { InviteScrollFX } from "./InviteScrollFX"
 import "../palace.css"
 
 const palette = { paper: "#1c120d", ink: "#f3e6d2", gold: "#e8b45a", soft: "#c9b59a" }
@@ -79,7 +80,6 @@ type Props = {
 /** صفحة دعوة «القصر الذهبي» كاملة. */
 export function PalaceInvite({ draft, language = "ar", preview = false, inviteId, guestName = "", shareUrl }: Props) {
   const en = language === "en"
-  const root = useRef<HTMLDivElement>(null)
   const gallery = draft.gallery.split(/\s+/).filter(Boolean)
   const showStory = preview || Boolean(draft.story.trim() || draft.photoOne || draft.photoTwo)
   const shots = gallery.length ? gallery : preview ? ["", ""] : []
@@ -90,18 +90,10 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
   ].filter(([src]) => src)
   const time = draft.time ? new Date(`2000-01-01T${draft.time}:00`).toLocaleTimeString(en ? "en-US" : "ar-EG", { hour: "numeric", minute: "2-digit" }) : ""
 
-  useEffect(() => {
-    const items = root.current?.querySelectorAll(".palace-sec, .palace-shot")
-    if (!items || !("IntersectionObserver" in window)) return
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-on"); observer.unobserve(entry.target) }
-    }), { threshold: 0.08 })
-    items.forEach((item) => { item.classList.add("palace-reveal"); observer.observe(item) })
-    return () => observer.disconnect()
-  }, [shots.length, showStory])
 
   return (
-    <div ref={root} className="palace-page" dir={en ? "ltr" : "rtl"} lang={language}>
+    <>
+    <div className="palace-page" dir={en ? "ltr" : "rtl"} lang={language}>
       <PalaceHero draft={draft} en={en} />
       {guestName ? <p className="palace-guest">{en ? `Welcome ${guestName}` : `أهلًا ${guestName}، مستنيينك تشاركنا فرحتنا`}</p> : null}
       <InviteParents draft={draft} language={language} preview={preview} palette={palette} />
@@ -156,5 +148,7 @@ export function PalaceInvite({ draft, language = "ar", preview = false, inviteId
         <strong>{draft.groom} {en ? "&" : "و"} {draft.bride}</strong>
       </footer>
     </div>
+    <InviteScrollFX variant="gold" />
+    </>
   )
 }

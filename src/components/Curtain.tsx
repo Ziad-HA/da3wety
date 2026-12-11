@@ -18,6 +18,12 @@ const OPEN_MS = 1800
 
 const initial = (name: string) => Array.from(name.trim())[0] ?? "♡"
 
+/** تاريخ الفرح تحت جملة الدعوة في شاشة الفتح (من غير أسامي). */
+const openingDate = (date: string, en: boolean) => {
+  const value = new Date(`${date}T00:00:00`)
+  return date && !Number.isNaN(value.getTime()) ? new Intl.DateTimeFormat(en ? "en-GB" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }).format(value) : ""
+}
+
 type OpeningProps = { draft: InviteDraft; onOpen: () => void; onComplete: () => void; en?: boolean; guestName?: string }
 
 const welcome = (name: string | undefined, en: boolean) => name ? <p className="invite-welcome">{en ? `Welcome ${name}` : `أهلًا ${name}`}</p> : null
@@ -64,7 +70,10 @@ export function VideoOpening({ draft, intro, onOpen, onComplete, en = false, gue
       <div className="curtain-invite">
         <span className="invite-kicker">You are invited</span>
         {welcome(guestName, en)}
-        {draft.groom && draft.bride ? <p>{draft.occasion || "فرح"} <b>{draft.groom}</b> و <b>{draft.bride}</b></p> : null}
+        <p className="opening-line">
+          {en ? "With love, we invite you to share the most beautiful moments of our lives" : "بكل الحب ندعوكم لمشاركتنا أجمل لحظات العمر"}
+          {openingDate(draft.date, en) ? <small>{openingDate(draft.date, en)}</small> : null}
+        </p>
         <button type="button" className="curtain-seal" onClick={start} aria-label={en ? "Tap to enter" : "اضغط للدخول"}>
           <b>{initial(draft.groom)}<small>❦</small>{initial(draft.bride)}</b>
           {open ? <SealBurst /> : null}

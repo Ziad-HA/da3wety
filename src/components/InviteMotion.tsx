@@ -9,15 +9,6 @@ export function InviteMotion() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (reduce) return
-    const root = document.documentElement
-    let frame = 0
-    const onScroll = () => {
-      if (frame) return
-      frame = requestAnimationFrame(() => { frame = 0; root.style.setProperty("--sy", String(Math.min(window.scrollY, 900))) })
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    onScroll()
-
     const seen = new WeakSet<Element>()
     const observer = "IntersectionObserver" in window
       ? new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -27,7 +18,7 @@ export function InviteMotion() {
     const scan = () => {
       let i = 0
       document.querySelectorAll(SELECTORS).forEach((el) => {
-        if (seen.has(el) || !observer) return
+        if (seen.has(el) || !observer || el.closest("[data-fx]")) return
         seen.add(el)
         const rect = el.getBoundingClientRect()
         if (rect.top < window.innerHeight * 0.9) return // اللي ظاهر من الأول مش بنخبيه
@@ -38,7 +29,7 @@ export function InviteMotion() {
     scan()
     const timer = window.setInterval(scan, 1200) // أقسام بتظهر بعد الفتح
     const safety = window.setTimeout(() => document.querySelectorAll(".rv:not(.rv-in)").forEach((el) => el.classList.add("rv-in")), 20000)
-    return () => { window.removeEventListener("scroll", onScroll); window.clearInterval(timer); window.clearTimeout(safety); observer?.disconnect(); root.style.removeProperty("--sy") }
+    return () => { window.clearInterval(timer); window.clearTimeout(safety); observer?.disconnect() }
   }, [])
   return null
 }

@@ -1,0 +1,66 @@
+/* تلميع الدعوات الخمس: ستارة عنابية، محارة، بوابة الجنينة، القصر الذهبي، ماجنوليا.
+   الحركة نفسها في components/InviteScrollFX.tsx (GSAP). هنا الشكل بس. */
+
+/* ---------- ألوان كل دعوة ---------- */
+.palace-page { --fx-g1: #e8b45a; --fx-g2: #a8661c; --fx-glow: rgba(232,180,90,.38); }
+.theme-burgundy-velvet { --fx-g1: #e0bd78; --fx-g2: #a8782f; --fx-glow: rgba(224,189,120,.36); --fx-card-a: rgba(96,20,40,.8); --fx-card-b: rgba(44,7,17,.9); --fx-line: rgba(224,189,120,.36); }
+.theme-pearl-shell { --fx-g1: #f2c9ad; --fx-g2: #b87a62; --fx-glow: rgba(242,201,173,.34); --fx-card-a: rgba(118,70,86,.74); --fx-card-b: rgba(72,38,52,.86); --fx-line: rgba(242,201,173,.42); }
+.theme-garden-gate { --fx-g1: #e6d49a; --fx-g2: #9a8240; --fx-glow: rgba(230,212,154,.34); --fx-card-a: rgba(48,78,56,.76); --fx-card-b: rgba(22,42,28,.9); --fx-line: rgba(230,212,154,.4); }
+
+/* ---------- عناصر الحركة المشتركة ---------- */
+.fx-progress { position: fixed; inset: 0 0 auto 0; z-index: 90; height: 3px; pointer-events: none; background: linear-gradient(90deg, #a8661c, #f5c162, #fff3c4, #f5c162); box-shadow: 0 0 10px rgba(245,193,98,.55); }
+.fx-dust { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.fx-dust i { position: absolute; border-radius: 50%; background: var(--fx-dust, #f5c162); box-shadow: 0 0 8px 1px var(--fx-dust, #f5c162); opacity: 0; }
+
+/* ---------- شاشة الفتح: سطر الدعوة بدل الأسامي ---------- */
+.video-opening .curtain-invite > p.opening-line { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 310px; margin: 2px auto 8px; font-size: clamp(19px, 5.4vw, 25px); line-height: 1.75; }
+.video-opening .curtain-invite > p.opening-line small { display: inline-flex; align-items: center; gap: 10px; font-family: "El Messiri", "Cairo", sans-serif; font-size: 15px; letter-spacing: .05em; color: #f0d39a; text-shadow: 0 2px 10px #000; }
+.video-opening .curtain-invite > p.opening-line small::before, .video-opening .curtain-invite > p.opening-line small::after { content: "✦"; font-size: 9px; color: #f0d39a; }
+
+/* ---------- ستارة / محارة / جنينة: أقسام الصفحة ---------- */
+html body .curtain-page { gap: 34px; }
+html body .curtain-page :is(.curtain-panel, .curtain-closing) {
+  position: relative; padding: 36px 22px 32px; border: 0; border-radius: 26px;
+  background: linear-gradient(165deg, var(--fx-card-a, rgba(60,8,18,.7)), var(--fx-card-b, rgba(30,4,10,.85)));
+  box-shadow: 0 24px 50px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+}
+html body .curtain-page :is(.curtain-panel, .curtain-closing)::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--fx-line, rgba(217,180,107,.35)); border-radius: 19px; pointer-events: none; }
+html body .curtain-page :is(.curtain-panel, .curtain-closing)::after { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 1px; background: linear-gradient(90deg, transparent, var(--fx-g1, #e0bd78), transparent); pointer-events: none; }
+html body .curtain-page .curtain-guest { border: 0; border-radius: 999px; padding: 12px 18px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.07), transparent); }
+
+html body .curtain-page .curtain-actions > * { cursor: pointer; border-color: var(--fx-g1, #d9b46b); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+html body .curtain-page .curtain-actions > :first-child { border-color: transparent; background: linear-gradient(100deg, var(--fx-g2, #a8782f), var(--fx-g1, #e0bd78), var(--fx-g2, #a8782f)); color: #2a1807; }
+html body .curtain-page .curtain-actions > :is(:hover, :focus-visible), html body .curtain-extra > a:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 10px 22px -10px var(--fx-glow, rgba(224,189,120,.4)); }
+html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--fx-g1, #e0bd78); outline-offset: 3px; }
+
+/* ---------- القصر الذهبي ---------- */
+.palace-page .palace-sec { background: radial-gradient(ellipse 85% 55% at 50% 38%, rgba(232,180,90,.09), transparent 72%); }
+.palace-page .palace-orn::before, .palace-page .palace-orn::after { width: calc(60px * var(--o, 1)); }
+.palace-page .palace-count .palace-frame { padding: 16px 0 12px; background: linear-gradient(170deg, rgba(232,180,90,.14), rgba(232,180,90,.02)); }
+.palace-page .palace-shot:not(:has(img)) { aspect-ratio: 16 / 10; background: repeating-linear-gradient(135deg, #2a1a10 0 12px, #331f13 12px 24px); }
+.palace-page .palace-btn { transition: transform .25s ease, filter .25s ease; }
+.palace-page .palace-btn:is(:hover, :focus-visible) { transform: translateY(-2px); filter: brightness(1.1); }
+.palace-page :is(a, button):focus-visible { outline: 2px solid #f5c162; outline-offset: 3px; }
+
+/* ---------- ماجنوليا ---------- */
+.magnolia-ivory-page .invite-additions button, .magnolia-ivory-page .invite-additions a { transition: transform .25s ease, box-shadow .25s ease; }
+.magnolia-ivory-page .invite-additions :is(button, a):is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(122,31,56,.5); }
+.magnolia-ivory-page :is(a, button):focus-visible { outline: 2px solid #a87832; outline-offset: 3px; }
+
+/* ---------- نبض دبوس الخريطة (كل الدعوات) ---------- */
+.venue-pulse { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- حركات CSS بس لو الضيف مش مقفّل الحركة ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.palace-page h2, .curtain-page :is(.curtain-panel, .curtain-closing) h2) {
+    background: linear-gradient(100deg, var(--fx-g1, #e8b45a) 32%, #fff7da 50%, var(--fx-g1, #e8b45a) 68%) 100% 0 / 260% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none;
+    filter: drop-shadow(0 0 12px var(--fx-glow, rgba(232,180,90,.35)));
+    animation: fx-shimmer 6.5s linear infinite;
+  }
+  html body :is(.palace-page h2, .curtain-page :is(.curtain-panel, .curtain-closing) h2)::after { -webkit-text-fill-color: var(--fx-g1, #e8b45a); }
+  .venue-pulse { animation: venue-pulse 2.6s ease-out infinite; }
+}
+@keyframes fx-shimmer { to { background-position: 0 0; } }
+@keyframes venue-pulse { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-progress, .fx-dust { display: none; } }

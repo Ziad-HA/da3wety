@@ -35,7 +35,7 @@ export function VenueMap({ draft }: { draft: InviteDraft }) {
           <path d={border} fill="var(--venue-accent)" fillOpacity=".16" stroke="var(--venue-accent)" strokeWidth="1.1" strokeLinejoin="round"/>
           <path d={nile} fill="none" stroke="var(--venue-accent)" strokeOpacity=".55" strokeWidth=".8" strokeLinejoin="round"/>
           <g transform={`translate(${x} ${y})`}>
-            <circle r="5.2" fill="var(--venue-accent)" opacity=".22"/><path d="M0 0C-2 -4 -6 -6 -6 -9.5C-6 -13 -2 -14 0 -11C2 -14 6 -13 6 -9.5C6 -6 2 -4 0 0Z" fill="var(--venue-accent)" stroke="white" strokeWidth=".8"/>
+            <circle className="venue-pulse" r="5.2" fill="var(--venue-accent)" opacity=".22"/><path d="M0 0C-2 -4 -6 -6 -6 -9.5C-6 -13 -2 -14 0 -11C2 -14 6 -13 6 -9.5C6 -6 2 -4 0 0Z" fill="var(--venue-accent)" stroke="white" strokeWidth=".8"/>
           </g>
         </svg>
       </div>
