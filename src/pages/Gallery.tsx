@@ -65,7 +65,10 @@ export function Gallery() {
               <div className="px-0.5 pb-1 pt-2 sm:px-2 sm:pt-4">
                 <h3 className="truncate text-[11px] font-extrabold text-[#4a2d33] sm:text-base">{template.name}</h3>
                 <p className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-[1.45] text-[#90777d] sm:min-h-10 sm:text-xs sm:leading-5">{template.blurb}</p>
-                <Link to={`/editor/${template.id}`} onClick={clearDraft} className="mt-2 flex min-h-10 items-center justify-center rounded-xl bg-[#fff0f2] px-1.5 text-[11px] font-extrabold text-[#a64257] transition hover:bg-[#a64257] hover:text-white active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Start editing" : "ابدأ التعديل"} <span className="mr-1">←</span></Link>
+                <div className="mt-2 flex gap-1.5">
+                  <Link to={`/preview/${template.id}`} className="flex min-h-10 flex-1 items-center justify-center rounded-xl border border-[#e8c8cf] bg-white px-1.5 text-[11px] font-extrabold text-[#4a2d33] transition hover:border-[#a64257] hover:text-[#a64257] active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Preview" : "معاينة"}</Link>
+                  <Link to={`/editor/${template.id}`} onClick={clearDraft} className="flex min-h-10 flex-[1.4] items-center justify-center rounded-xl bg-[#fff0f2] px-1.5 text-[11px] font-extrabold text-[#a64257] transition hover:bg-[#a64257] hover:text-white active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Start editing" : "ابدأ التعديل"} <span className="mr-1">←</span></Link>
+                </div>
               </div>
             </article>
           ))}
