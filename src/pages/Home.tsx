@@ -1,5 +1,8 @@
 import { BeforeAfter } from "../components/BeforeAfter"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
 import { Link } from "react-router-dom"
 import { CurtainHero } from "../components/Curtain"
 import { InviteThumb } from "../components/InviteThumb"
@@ -9,9 +12,25 @@ import { packages } from "../config"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
 import { useLanguage } from "../lib/language"
 
+gsap.registerPlugin(useGSAP, ScrollTrigger)
+
 export function Home() {
   const { isEnglish } = useLanguage()
   const heroDraft = { ...draftFor(getTemplate("burgundy-velvet")!), groom: "محمد", bride: "سلمى", venue: "قصر رويال ماكسيم", date: new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10) }
+
+  const heroRef = useRef<HTMLElement>(null)
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.timeline({ defaults: { ease: "power3.out", duration: 0.8 } })
+        .from("[data-hero-copy] > *", { autoAlpha: 0, y: 24, stagger: 0.1 })
+        .from("[data-hero-phone]", { autoAlpha: 0, y: 40 }, 0.2)
+        .from("[data-hero-chip]", { autoAlpha: 0, scale: 0.9, stagger: 0.15, duration: 0.5 }, "-=0.3")
+      const scroll = { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: true }
+      gsap.to("[data-hero-visual]", { y: -40, ease: "none", scrollTrigger: scroll })
+      gsap.to(".hero-rose", { y: 60, ease: "none", scrollTrigger: { ...scroll } })
+    })
+  }, { scope: heroRef })
 
   useEffect(() => {
     document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي — da3wety"
@@ -20,14 +39,14 @@ export function Home() {
   return (
     <>
     <main id="main" className="da3-home overflow-hidden bg-[#fffdfa] text-[#38252b]">
-      <section className="hero-romance relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_8%_12%,#f7e6e9_0%,transparent_36%),radial-gradient(ellipse_at_92%_75%,#f5eee5_0%,transparent_34%),linear-gradient(135deg,#fffaf8_0%,#fff7f6_52%,#fffdfa_100%)]">
+      <section ref={heroRef} data-gsap-hero className="hero-romance relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_8%_12%,#f7e6e9_0%,transparent_36%),radial-gradient(ellipse_at_92%_75%,#f5eee5_0%,transparent_34%),linear-gradient(135deg,#fffaf8_0%,#fff7f6_52%,#fffdfa_100%)]">
         <div aria-hidden="true" className="hero-romance-decor">
           <img src="/cards/magnolia-rose.webp" alt="" className="hero-rose hero-rose-top" />
           <img src="/cards/magnolia-rose.webp" alt="" className="hero-rose hero-rose-bottom" />
           {Array.from({ length: 3 }, (_, i) => <span key={i} className="hero-petal" style={{ left: `${(i * 97 + 7) % 100}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${11 + (i % 4) * 2}s` }} />)}
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-5 sm:gap-12 sm:pb-20 sm:pt-16 md:grid-cols-[1.02fr_.98fr] md:gap-14 md:py-24">
-          <div className="order-1 text-center md:text-right">
+          <div data-hero-copy className="order-1 text-center md:text-right">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.12em] text-[#a65a69] sm:text-xs">{isEnglish ? "MADE FOR YOUR LOVE STORY" : "صُنعت في مصر · لقصص الحب"}</p>
             <h1 className="mx-auto mt-4 max-w-2xl font-display text-[2.65rem] leading-[1.28] text-[#422b32] sm:mt-5 sm:text-6xl md:mx-0 md:text-[4.2rem]">
               {isEnglish ? "Beautiful invitations" : "دعوات بجمال حلو"}
@@ -45,20 +64,20 @@ export function Home() {
             </div>
           </div>
 
-          <div className="relative order-2 mx-auto flex min-h-[340px] w-full max-w-[430px] items-center justify-center sm:min-h-[500px] md:order-2 md:min-h-[570px]">
+          <div data-hero-visual className="relative order-2 mx-auto flex min-h-[340px] w-full max-w-[430px] items-center justify-center sm:min-h-[500px] md:order-2 md:min-h-[570px]">
             <div aria-hidden="true" className="absolute h-[270px] w-[270px] rounded-full bg-[radial-gradient(circle,#f1d9de_0%,rgba(241,217,222,.45)_55%,transparent_76%)] sm:h-[430px] sm:w-[430px]" />
-            <div className="relative z-10 w-[min(220px,62vw)] rotate-[1deg] rounded-[2rem] border-[7px] border-[#30282a] bg-[#30282a] p-1.5 shadow-[0_35px_80px_rgba(74,45,51,.22)] sm:w-[min(290px,70vw)]">
+            <div data-hero-phone className="relative z-10 w-[min(220px,62vw)] rotate-[1deg] rounded-[2rem] border-[7px] border-[#30282a] bg-[#30282a] p-1.5 shadow-[0_35px_80px_rgba(74,45,51,.22)] sm:w-[min(290px,70vw)]">
               <div className="overflow-hidden rounded-[1.45rem] bg-[#fffaf7]">
                 <div className="hero-card-screen hero-top">
                   <CurtainHero draft={heroDraft} still />
                 </div>
               </div>
             </div>
-            <div className="absolute -left-1 top-[17%] z-20 hidden sm:block rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-left-2 sm:px-4">
+            <div data-hero-chip className="absolute -left-1 top-[36%] z-20 hidden sm:block md:hidden lg:block lg:-left-16 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:px-4">
               <p className="text-[11px] font-bold text-[#a94e62] sm:text-[11px]">{isEnglish ? "A personal invitation" : "دعوة خاصة لكل ضيف"}</p>
               <p className="mt-1 text-[11px] text-[#9b8589]">{isEnglish ? "With their name" : "باسمه وتفاصيل فرحتكم"}</p>
             </div>
-            <div className="absolute -right-1 bottom-[15%] z-20 hidden sm:block rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:-right-3 sm:px-4">
+            <div data-hero-chip className="absolute -right-1 bottom-[28%] z-20 hidden sm:block md:hidden lg:block lg:-right-16 rounded-2xl border border-[#f0dce1] bg-white/95 px-3 py-2.5 shadow-[0_12px_35px_rgba(74,45,51,.09)] sm:px-4">
               <p className="text-[11px] text-[#9b8589]">{isEnglish ? "Guest responses" : "تأكيد الحضور"}</p>
               <p className="mt-0.5 text-sm font-bold text-[#a94e62]">{isEnglish ? "Easy to follow" : "كل الردود في مكان واحد"}</p>
             </div>
