@@ -35,7 +35,7 @@ export function SiteChrome() {
 
     const observe = (element: HTMLElement, delay: number) => {
       // re-observe anything still hidden (StrictMode runs this effect twice in dev)
-      if (element.classList.contains("motion-visible")) return
+      if (element.classList.contains("motion-visible") || element.dataset.motionItem === "true") return
       element.dataset.motionItem = "true"
       element.style.setProperty("--motion-delay", delay + "ms")
       revealObserver.observe(element)
@@ -45,7 +45,7 @@ export function SiteChrome() {
       root.querySelectorAll<HTMLElement>("main").forEach((main) => {
         main.dataset.motionPage = "true"
         main.querySelectorAll<HTMLElement>("section:not([data-gsap-hero])").forEach((section) => {
-          if (!section.classList.contains("motion-visible")) {
+          if (!section.classList.contains("motion-visible") && section.dataset.motionSection !== "true") {
             section.dataset.motionSection = "true"
             revealObserver.observe(section)
           }
@@ -66,7 +66,7 @@ export function SiteChrome() {
       })
 
       const footer = root.querySelector<HTMLElement>("footer")
-      if (footer && !footer.classList.contains("motion-visible")) {
+      if (footer && !footer.classList.contains("motion-visible") && footer.dataset.motionSection !== "true") {
         footer.dataset.motionSection = "true"
         revealObserver.observe(footer)
         Array.from(footer.querySelectorAll<HTMLElement>(":scope > div > div > div")).forEach((item, index) => observe(item, 100 + index * 45))
@@ -81,6 +81,7 @@ export function SiteChrome() {
 
   return (
     <div className={siteFont ? "site-romance da3-sans" : "site-romance"} dir={isEnglish ? "ltr" : "rtl"}>
+      <div className="site-scroll-progress" aria-hidden="true" />
       <a className="skip" href="#main">{isEnglish ? "Skip to content" : "تخطي إلى المحتوى"}</a>
       <Header />
       <Suspense fallback={<main className="min-h-[70dvh]" aria-busy="true" />}>
