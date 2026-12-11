@@ -21,17 +21,14 @@ export default async function handler(req: Req, res: Res) {
     return
   }
   const m = await metaFor(code)
-  const names = m ? `${String(m.groom).slice(0, 40)} و${String(m.bride).slice(0, 40)}` : ""
   const id = m?.templateId
   const tpl = id && TEMPLATES.has(id) ? id : "da3wety"
   const couple = Boolean(m) && COUPLE.has(tpl)
-  // v بيتغير مع الأسامي أو التاريخ عشان واتساب ما يحتفظش بصورة قديمة
-  const version = m ? createHash("sha1").update(`2|${tpl}|${m.groom}|${m.bride}|${m.date}`).digest("hex").slice(0, 10) : ""
+  // v بيتغير مع بيانات الدعوة عشان واتساب ما يحتفظش بصورة قديمة
+  const version = m ? createHash("sha1").update(`3|${tpl}|${m.groom}|${m.bride}|${m.date}`).digest("hex").slice(0, 10) : ""
   const image = couple && m ? `${origin}/api/og-image?code=${encodeURIComponent(code)}&v=${version}` : `${origin}/og/${tpl}.jpg`
   const title = "فرحتنا مش هتكمل غير بيكم 🥹🤍"
-  const desc = names
-    ? `مستنيينكم في فرحنا 💍✨ ${names}${m?.venue ? ` — ${String(m.venue).slice(0, 60)}` : ""} 💌`
-    : "مستنيينكم في فرحنا 💍✨"
+  const desc = "مستنيينكم 💍✨"
   const tags = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
@@ -41,12 +38,12 @@ export default async function handler(req: Req, res: Res) {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:url" content="${esc(`${origin}/i/${code}`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-  ].join("\n    ")
+  ].join("\\n    ")
   html = html
-    .replace(/\s*<meta\s+(?:property="og:|name="twitter:)[^>]*>/g, "")
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(desc)}" />`)
-    .replace("</head>", `    ${tags}\n  </head>`)
+    .replace(/\\s*<meta\\s+(?:property="og:|name="twitter:)[^>]*>/g, "")
+    .replace(/<title>[\\s\\S]*?<\\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/<meta\\s+name="description"[\\s\\S]*?\\/>/, `<meta name="description" content="${esc(desc)}" />`)
+    .replace("</head>", `    ${tags}\\n  </head>`)
   res.setHeader("Content-Type", "text/html; charset=utf-8")
   res.setHeader("X-Robots-Tag", "noindex, nofollow")
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600")
