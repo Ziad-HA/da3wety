@@ -1,0 +1,90 @@
+/* DA3WETY — restrained site-wide motion polish.
+   Invitation artwork keeps its own animation system. */
+
+.site-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background: linear-gradient(90deg, #a64257 0%, #d7ad72 48%, #f0d9b0 100%);
+  box-shadow: 0 1px 8px rgba(166, 66, 87, .22);
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-scroll-progress {
+    animation: da3-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes da3-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* Tactile feedback for controls without changing their layout. */
+.site-romance :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-romance :where(button, .btn-gold, .btn-dark, .btn-ghost):active {
+  transform: translateY(1px) scale(.985);
+}
+
+.site-romance :where(button, a):focus-visible {
+  outline: 2px solid #a64257;
+  outline-offset: 4px;
+}
+
+/* Artwork gets a small gallery-style response on pointer devices only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site-romance main article:has(.gallery-design-frame) .gallery-design-frame {
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .site-romance main article:has(.gallery-design-frame) .invite-frame {
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 650ms ease;
+  }
+
+  .site-romance main article:has(.gallery-design-frame):hover .invite-frame {
+    transform: scale(1.025);
+    filter: saturate(1.035);
+  }
+
+  .site-romance main article:has(.gallery-design-frame) button,
+  .site-romance main article:has(.gallery-design-frame) a {
+    transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease;
+  }
+
+  .site-romance .da3-site-header nav a {
+    transition: color 200ms ease, background-color 200ms ease, transform 200ms ease;
+  }
+
+  .site-romance .da3-site-header nav a:hover {
+    transform: translateY(-1px);
+  }
+
+  .site-romance .da3-site-header > div > a:first-child img {
+    transition: transform 350ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .site-romance .da3-site-header > div > a:first-child:hover img {
+    transform: translateY(-1px) scale(1.025);
+  }
+}
+
+/* Avoid accidental animation of public invitation canvases and admin/editor tools. */
+@media (prefers-reduced-motion: reduce) {
+  .site-scroll-progress { display: none; }
+  .site-romance main article:has(.gallery-design-frame) .invite-frame,
+  .site-romance .da3-site-header nav a,
+  .site-romance .da3-site-header > div > a:first-child img {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .site-romance :where(button, a, [role="button"]):active { transform: none; }
+}
