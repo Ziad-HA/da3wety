@@ -69,7 +69,7 @@ html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--
 /* Countdown alignment and responsive floral frame */
 .palace-page .palace-sec { width: 100%; box-sizing: border-box; }
 .palace-page .palace-count {
-  transform: translateX(-50px);
+  transform: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
@@ -77,6 +77,7 @@ html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--
   box-sizing: border-box;
   width: min(100%, 420px);
   margin: 1.25rem auto 0;
+  justify-self: center;
   gap: clamp(8px, 2vw, 14px);
   direction: rtl;
 }
@@ -128,7 +129,9 @@ html body .curtain-page :is(a, button):focus-visible { outline: 2px solid var(--
 
 @media (max-width: 640px) {
   .palace-page .palace-count {
-    width: min(100%, 100%);
+    width: 100%;
+    transform: none;
+    margin-inline: auto;
     gap: 6px;
     margin-top: 1rem;
   }
