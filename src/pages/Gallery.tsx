@@ -36,7 +36,7 @@ export function Gallery() {
     const previousCanonical = canonical?.getAttribute("href") ?? null
     if (canonical) canonical.setAttribute("href", "https://da3wety.vercel.app/templates")
     const restore = [
-      setMeta('meta[name="description"]', "اختار دعوتك من تصميمات دعوتي للأفراح والخطوبة: الستارة العنابية، ظرف الماجنوليا، محارة اللؤلؤ، بوابة الجنينة، القصر الذهبي، الزمردة الإسلامية، الوردي الهادي والكحلي الملكي. دعوة فرح إلكترونية بـ300 جنيه مرة واحدة، والدفع بفودافون كاش أو إنستاباي."),
+      setMeta('meta[name="description"]', "اختار دعوتك من تصميمات دعوتي للأفراح والخطوبة: الستارة العنابية، ظرف الماجنوليا، محارة اللؤلؤ، بوابة الجنينة والقصر الذهبي. دعوة فرح إلكترونية بـ300 جنيه مرة واحدة، والدفع بفودافون كاش أو إنستاباي."),
       setMeta('meta[property="og:title"]', "تصميمات الدعوات — دعوتي"),
       setMeta('meta[property="og:description"]', "اختار تصميم دعوة فرحك أو خطوبتك، خصّصه بنفسك، وشاركه مع ضيوفك برابط واحد."),
       setMeta('meta[property="og:url"]', "https://da3wety.vercel.app/templates"),
