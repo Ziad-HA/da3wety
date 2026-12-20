@@ -33,7 +33,7 @@ export function Home() {
   }, { scope: heroRef })
 
   useEffect(() => {
-    document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي — da3wety"
+    document.title = isEnglish ? "Da3wety — Digital Wedding Invitations" : "دعوتي | دعوة فرح إلكترونية ودعوات خطوبة رقمية — Da3wety"
   }, [isEnglish])
 
   return (

@@ -36,7 +36,7 @@ export function Gallery() {
     const previousCanonical = canonical?.getAttribute("href") ?? null
     if (canonical) canonical.setAttribute("href", "https://da3wety.vercel.app/templates")
     const restore = [
-      setMeta('meta[name="description"]', "اختار دعوتك من تصميمات دعوتي للأفراح والخطوبة: الستارة العنابية، ظرف الماجنوليا، محارة اللؤلؤ، بوابة الجنينة والقصر الذهبي. 300 جنيه مرة واحدة، والدفع بفودافون كاش أو إنستاباي."),
+      setMeta('meta[name="description"]', "اختار دعوتك من تصميمات دعوتي للأفراح والخطوبة: الستارة العنابية، ظرف الماجنوليا، محارة اللؤلؤ، بوابة الجنينة، القصر الذهبي، الزمردة الإسلامية، الوردي الهادي والكحلي الملكي. دعوة فرح إلكترونية بـ300 جنيه مرة واحدة، والدفع بفودافون كاش أو إنستاباي."),
       setMeta('meta[property="og:title"]', "تصميمات الدعوات — دعوتي"),
       setMeta('meta[property="og:description"]', "اختار تصميم دعوة فرحك أو خطوبتك، خصّصه بنفسك، وشاركه مع ضيوفك برابط واحد."),
       setMeta('meta[property="og:url"]', "https://da3wety.vercel.app/templates"),
@@ -85,6 +85,7 @@ export function Gallery() {
               </div>
               <div className="px-0.5 pb-1 pt-2 sm:px-2 sm:pt-4">
                 <h3 className="truncate text-[11px] font-extrabold text-[#4a2d33] sm:text-base">{template.name}</h3>
+                <p className="mt-1 text-[11px] font-extrabold text-[#a64257] sm:text-xs">{isEnglish ? "Invitation price: 300 EGP" : "سعر الدعوة: 300 جنيه"}</p>
                 <p className="mt-1 line-clamp-2 min-h-8 text-[11px] leading-[1.45] text-[#90777d] sm:min-h-10 sm:text-xs sm:leading-5">{template.blurb}</p>
                 <div className="mt-2 flex gap-1.5">
                   <Link to={`/preview/${template.id}`} className="flex min-h-10 flex-1 items-center justify-center rounded-xl border border-[#e8c8cf] bg-white px-1.5 text-[11px] font-extrabold text-[#4a2d33] transition hover:border-[#a64257] hover:text-[#a64257] active:scale-[.98] sm:rounded-full sm:text-sm">{isEnglish ? "Preview" : "معاينة"}</Link>
