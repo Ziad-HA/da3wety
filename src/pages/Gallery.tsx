@@ -25,7 +25,28 @@ export function Gallery() {
   }
 
   useEffect(() => {
-    document.title = isEnglish ? "Invitation designs — Da3wety" : "تصميمات الدعوات — دعوتي"
+    document.title = isEnglish ? "Invitation designs — Da3wety" : "تصميمات الدعوات — دعوتي | دعوات أفراح وخطوبة رقمية"
+    const setMeta = (selector: string, value: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector)
+      const previous = el?.getAttribute("content") ?? null
+      if (el) el.setAttribute("content", value)
+      return () => { if (el && previous !== null) el.setAttribute("content", previous) }
+    }
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    const previousCanonical = canonical?.getAttribute("href") ?? null
+    if (canonical) canonical.setAttribute("href", "https://da3wety.vercel.app/templates")
+    const restore = [
+      setMeta('meta[name="description"]', "اختار دعوتك من تصميمات دعوتي للأفراح والخطوبة: الستارة العنابية، ظرف الماجنوليا، محارة اللؤلؤ، بوابة الجنينة والقصر الذهبي. 300 جنيه مرة واحدة، والدفع بفودافون كاش أو إنستاباي."),
+      setMeta('meta[property="og:title"]', "تصميمات الدعوات — دعوتي"),
+      setMeta('meta[property="og:description"]', "اختار تصميم دعوة فرحك أو خطوبتك، خصّصه بنفسك، وشاركه مع ضيوفك برابط واحد."),
+      setMeta('meta[property="og:url"]', "https://da3wety.vercel.app/templates"),
+      setMeta('meta[name="twitter:title"]', "تصميمات الدعوات — دعوتي"),
+      setMeta('meta[name="twitter:description"]', "اختار تصميم دعوة فرحك أو خطوبتك، خصّصه بنفسك، وشاركه مع ضيوفك برابط واحد."),
+    ]
+    return () => {
+      restore.forEach((fn) => fn())
+      if (canonical && previousCanonical !== null) canonical.setAttribute("href", previousCanonical)
+    }
   }, [isEnglish])
 
   return (

@@ -8,7 +8,7 @@ import { CurtainHero } from "../components/Curtain"
 import { InviteThumb } from "../components/InviteThumb"
 import { IconCheck, IconMusic, IconPin, IconReplies, IconUserCard } from "../components/Icons"
 import { Reviews } from "../components/Reviews"
-import { packages } from "../config"
+import { packages, site } from "../config"
 import { activeTemplates, draftFor, faqs, getTemplate } from "../data"
 import { useLanguage } from "../lib/language"
 
@@ -49,7 +49,7 @@ export function Home() {
           <div data-hero-copy className="order-1 text-center md:text-right">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.12em] text-[#a65a69] sm:text-xs">{isEnglish ? "MADE FOR YOUR LOVE STORY" : "صُنعت في مصر · لقصص الحب"}</p>
             <h1 className="mx-auto mt-4 max-w-2xl font-display text-[2.65rem] leading-[1.28] text-[#422b32] sm:mt-5 sm:text-6xl md:mx-0 md:text-[4.2rem]">
-              {isEnglish ? "Beautiful invitations" : "دعوات بجمال حلو"}
+              {isEnglish ? "Beautiful invitations" : "دعوات حلوة"}
               <span className="block text-[#a94e62]">{isEnglish ? "for your love story." : "قد قصة حبكم."}</span>
             </h1>
             <p className="mx-auto mt-4 hidden max-w-xl text-sm sm:block leading-8 text-[#806b70] sm:mt-6 sm:text-base sm:leading-9 md:mx-0">
@@ -93,6 +93,15 @@ export function Home() {
             </div>
       </div>
 
+      <section aria-label={isEnglish ? "Why Da3wety" : "ليه دعوتي"} className="border-b border-[#f0dce1] bg-white/70 px-4 py-4">
+        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-[11px] font-bold text-[#806b70] sm:text-xs">
+          <li className="inline-flex items-center gap-1.5"><IconCheck className="h-3.5 w-3.5 text-[#a64257]" />{isEnglish ? "Pay with Vodafone Cash or InstaPay" : "الدفع بفودافون كاش أو إنستاباي"}</li>
+          <li className="inline-flex items-center gap-1.5"><IconCheck className="h-3.5 w-3.5 text-[#a64257]" />{isEnglish ? "No app needed, and guests need no account" : "من غير أبليكيشن، وضيوفك مش محتاجين حساب"}</li>
+          <li className="inline-flex items-center gap-1.5"><IconCheck className="h-3.5 w-3.5 text-[#a64257]" />{isEnglish ? "RSVP from inside the invitation" : "تأكيد الحضور من جوه الدعوة"}</li>
+          <li><a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(isEnglish ? "Hello, I need help with Da3wety" : "السلام عليكم، محتاج مساعدة من دعوتي")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-extrabold text-[#247747] underline-offset-4 hover:underline">{isEnglish ? "WhatsApp support" : "مساعدة على واتساب"} <span dir="ltr">01276390301</span></a></li>
+        </ul>
+      </section>
+
       <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-bold tracking-[.16em] text-[#b36a78] sm:text-xs">{isEnglish ? "HOW IT WORKS" : "إزاي بتشتغل"}</p>
@@ -101,7 +110,7 @@ export function Home() {
         <ol className="steps-line mt-8 grid sm:mt-14 sm:grid-cols-3 sm:gap-6">
           {[
             ["01", "صمم دعوتك", "ارفع صورتكم، اكتب التاريخ والمكان، وضيف كلمتين من القلب. وشوف الدعوة بتتركب قدامك في المعاينة."],
-            ["02", "ابعت لكل ضيف لينك خاص", "كل ضيف بيفتح دعوة بترحب بيه باسمه. اتشارك على واتساب بضغطة واحدة — من غير أبليكيشن."],
+            ["02", "ابعت لكل ضيف لينك خاص", "كل ضيف بيفتح دعوة بترحب بيه باسمه. تتشارك على واتساب بضغطة واحدة — من غير أبليكيشن."],
             ["03", "تابع مين جاي", "شوف اللي فاتح الدعوة واللي رد لحظة بلحظة. وعدد المؤكدين بيزيد كل ما حد يقول حاضر."],
           ].map(([number,title,description]) => (
             <li key={number} className="step-item">

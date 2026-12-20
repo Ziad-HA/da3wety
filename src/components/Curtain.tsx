@@ -148,7 +148,7 @@ export function CurtainHero({ draft, en = false, still = false }: { draft: Invit
     <section className="curtain-hero" dir={en ? "ltr" : "rtl"} style={{ fontFamily: `"${en ? draft.englishFont || "Cormorant Garamond" : draft.arabicFont || "Amiri"}", serif` }}>
       {theme.video && !still
         ? <video src={theme.video} poster={theme.poster} autoPlay muted playsInline preload="auto" aria-hidden="true" />
-        : <img src={theme.poster} alt="" />}
+        : <img src={theme.poster} alt={still ? (en ? "Preview of a Da3wety digital wedding invitation design" : "معاينة تصميم دعوة زفاف رقمية من دعوتي") : ""} />}
       {still ? null : <PetalRain />}
       <header>
         <span>{en ? "Together with their families" : "بمشاركة العائلتين"}</span>

@@ -12,6 +12,10 @@
       "destination": "/api/invite-page?code=:code"
     },
     {
+      "source": "/templates",
+      "destination": "/templates/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
